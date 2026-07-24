@@ -48,6 +48,32 @@ function logEvent(evt) {
   return entry;
 }
 
+// ── Notes widget store — shared "quick notes" data for the floating widget that's
+// embedded across every page in the kit (GitHub Pages + local). Since GitHub Pages is a
+// different origin than this local server, cookies/localStorage can't sync between them —
+// this tiny JSON-file API is the actual sync point: every page polls/writes here when the
+// local server is reachable, and falls back to localStorage solo-mode otherwise. ──
+const notesFile = path.join(dataDir, 'notes.json');
+function loadNotes() {
+  try {
+    return JSON.parse(fs.readFileSync(notesFile, 'utf8'));
+  } catch (_) {
+    return { notes: [], updatedAt: null };
+  }
+}
+function saveNotes(notes) {
+  const data = { notes, updatedAt: new Date().toISOString() };
+  fs.writeFileSync(notesFile, JSON.stringify(data, null, 2));
+  return data;
+}
+app.get('/api/notes', (req, res) => {
+  res.json({ ok: true, ...loadNotes() });
+});
+app.post('/api/notes', (req, res) => {
+  const notes = Array.isArray(req.body?.notes) ? req.body.notes : [];
+  res.json({ ok: true, ...saveNotes(notes) });
+});
+
 // ── Credits store (simple JSON file — one process, low write volume) ──
 function loadCredits() {
   try {
