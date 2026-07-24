@@ -183,7 +183,7 @@
   <button class="lightbox-close" id="lightboxClose">×</button>
   <div class="lightbox-img-wrap">
     <button class="lightbox-nav prev" id="lightboxPrev">‹</button>
-    <div class="lightbox-img-scroll" id="lightboxImgScroll"><img id="lightboxImg" src="" alt="Prévia"></div>
+    <div class="lightbox-img-scroll" id="lightboxImgScroll"><img id="lightboxImg" src="" alt="Prévia" draggable="false"></div>
     <button class="lightbox-nav next" id="lightboxNext">›</button>
     <div><a class="lightbox-dl" id="lightboxDl" download>⬇ Baixar imagem</a></div>
     <div class="lightbox-count" id="lightboxCount"></div>
@@ -340,12 +340,19 @@
   }
   function dragEnd() { if (isDragging) { isDragging = false; applyTransform(); } }
 
-  lightboxImg.addEventListener('mousedown', e => { e.preventDefault(); dragStart(e.clientX, e.clientY); });
-  window.addEventListener('mousemove', e => dragMove(e.clientX, e.clientY));
-  window.addEventListener('mouseup', dragEnd);
-  lightboxImg.addEventListener('touchstart', e => { const t = e.touches[0]; dragStart(t.clientX, t.clientY); }, { passive: true });
-  lightboxImg.addEventListener('touchmove', e => { const t = e.touches[0]; dragMove(t.clientX, t.clientY); }, { passive: true });
-  lightboxImg.addEventListener('touchend', dragEnd);
+  lightboxImg.addEventListener('dragstart', e => e.preventDefault());
+  lightboxImg.addEventListener('pointerdown', e => {
+    if (scale <= 1) return;
+    e.preventDefault();
+    try { lightboxImg.setPointerCapture(e.pointerId); } catch (err) {}
+    dragStart(e.clientX, e.clientY);
+  });
+  lightboxImg.addEventListener('pointermove', e => dragMove(e.clientX, e.clientY));
+  lightboxImg.addEventListener('pointerup', e => {
+    dragEnd();
+    try { lightboxImg.releasePointerCapture(e.pointerId); } catch (err) {}
+  });
+  lightboxImg.addEventListener('pointercancel', dragEnd);
 
   lightboxImg.addEventListener('click', () => {
     if (dragMoved) { dragMoved = false; return; } // foi um arraste, não um clique

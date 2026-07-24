@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<script src="../theme.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Troca de Cor Local — sem IA generativa</title>
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0eb; --surface: #fff; --accent: #8b6f47; --accent2: #c4a882;
+    --text: #2c2417; --muted: #9b8e82; --border: #e8ddd4; --shadow: rgba(139,111,71,0.12);
+    --success: #4a7c59; --success-bg: #eef6f1; --danger: #c0392b; --danger-bg: #fdf2f0;
+    --hover-tint: #f5ede2; --hover-tint2: #fdf5eb; --btn-hover: #7a5e38;
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1712; --surface: #262019; --accent: #d9b26e; --accent2: #a9855a;
+    --text: #f0e9df; --muted: #a89a89; --border: #3a3226; --shadow: rgba(0,0,0,0.35);
+    --success: #7fc496; --success-bg: #1e2f24; --danger: #e07a6a; --danger-bg: #3a201f;
+    --hover-tint: #33291c; --hover-tint2: #33291c; --btn-hover: #e6c384;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--text); min-height: 100vh; padding: 40px 20px 60px; transition: background-color .25s ease, color .25s ease; }
+  button,input,select,textarea { font-family: inherit; }
+  .max-w { max-width: 1080px; margin: 0 auto; }
+
+  .theme-toggle { position: fixed; top: 16px; right: 16px; z-index: 200; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer; box-shadow: 0 2px 10px var(--shadow); transition: all .15s; }
+  .theme-toggle:hover { border-color: var(--accent2); color: var(--accent); transform: translateY(-1px) rotate(15deg); }
+  .theme-toggle svg { display: block; }
+  .theme-toggle .i-moon { display: none; }
+  :root[data-theme="dark"] .theme-toggle .i-sun { display: none; }
+  :root[data-theme="dark"] .theme-toggle .i-moon { display: block; }
+
+  .back-link { position: fixed; top: 16px; left: 16px; z-index: 200; display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 500; color: var(--muted); text-decoration: none; padding: 7px 13px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); box-shadow: 0 2px 10px var(--shadow); transition: all .15s; }
+  .back-link:hover { color: var(--accent); border-color: var(--accent2); background: var(--hover-tint); }
+
+  h1 { font-family: 'Playfair Display', serif; font-size: 1.9rem; text-align: center; margin-bottom: 6px; }
+  .subtitle { text-align: center; color: var(--muted); font-size: 0.88rem; margin-bottom: 20px; }
+  .badge-row { display: flex; justify-content: center; margin-bottom: 28px; }
+  .badge-local { display: inline-flex; align-items: center; gap: 7px; background: var(--hover-tint2); border: 1px solid var(--accent2); color: var(--accent); padding: 5px 13px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+
+  .layout { display: grid; grid-template-columns: 300px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .card { background: var(--surface); border-radius: 16px; padding: 22px; box-shadow: 0 4px 24px var(--shadow); margin-bottom: 18px; }
+  .glabel { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+  .field { margin-bottom: 14px; } .field:last-child{margin-bottom:0}
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+
+  .seg { display: flex; gap: 5px; flex-wrap: wrap; }
+  .seg button { flex: 1; min-width: 0; padding: 9px 6px; border-radius: 8px; border: 1px solid var(--border); background: var(--hover-tint2); color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer; transition: .12s; }
+  .seg button.on { border-color: var(--accent2); color: var(--text); background: var(--hover-tint); }
+
+  .slider { display: flex; align-items: center; gap: 10px; }
+  .slider input { flex: 1; accent-color: var(--accent); }
+  .slider .val { width: 40px; text-align: right; color: var(--muted); font-size: 12px; }
+
+  .upload-area { border: 2px dashed var(--accent2); border-radius: 12px; padding: 30px 20px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; background: var(--hover-tint2); }
+  .upload-area:hover, .upload-area.drag-over { background: var(--hover-tint); border-color: var(--accent); }
+  .upload-area input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-icon { font-size: 1.8rem; margin-bottom: 6px; }
+  .upload-text { color: var(--muted); font-size: 0.82rem; }
+  .upload-text strong { color: var(--accent); }
+
+  .btn { width: 100%; padding: 12px 16px; border: none; border-radius: 10px; cursor: pointer; font-size: 0.88rem; font-weight: 600; transition: all 0.2s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--btn-hover); }
+  .btn-primary:disabled { background: var(--muted); cursor: not-allowed; opacity: 0.55; }
+  .btn-outline { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .btn-outline:hover { background: var(--hover-tint2); }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+  .btn-row .btn { margin-top: 0; }
+
+  .pick { display: flex; align-items: center; gap: 8px; }
+  .pick input[type=color] { width: 40px; height: 34px; padding: 2px; border: 1px solid var(--border); border-radius: 7px; background: var(--hover-tint2); cursor: pointer; }
+
+  .stage-wrap { background: var(--surface); border-radius: 16px; box-shadow: 0 4px 24px var(--shadow); padding: 16px; display: flex; flex-direction: column; align-items: center; }
+  .canvas-wrap { position: relative; max-width: 100%; border-radius: 10px; overflow: hidden; background: repeating-conic-gradient(var(--hover-tint2) 0% 25%, var(--surface) 0% 50%) 50% / 20px 20px; }
+  canvas { display: block; max-width: 100%; height: auto; cursor: crosshair; }
+  .stage-empty { padding: 90px 40px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+  .stage-hint { font-size: 0.72rem; color: var(--muted); margin-top: 10px; text-align: center; line-height: 1.5; }
+
+  .status-line { font-size: 0.76rem; color: var(--muted); margin-top: 10px; min-height: 16px; text-align: center; }
+  .status-line.error { color: var(--danger); }
+  .status-line.ok { color: var(--success); }
+
+  .hint { font-size: 10.5px; color: var(--muted); line-height: 1.5; margin-top: 8px; }
+  .spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<button class="theme-toggle" id="themeToggle" title="Alternar modo escuro/claro" aria-label="Alternar tema">
+  <svg class="i-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+  <svg class="i-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+<script>document.getElementById('themeToggle').addEventListener('click', function(){ DrossiTheme.toggle(); });</script>
+<a class="back-link" href="../index.html">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11 7H3M7 3L3 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Voltar ao hub
+</a>
+
+<div class="max-w">
+  <h1>Troca de Cor Local</h1>
+  <p class="subtitle">Sem IA generativa — seleciona a peça e troca só a cor, preservando sombra e textura</p>
+  <div class="badge-row">
+    <span class="badge-local"><span class="badge-dot"></span> Roda no seu navegador · sem enviar a foto pra nenhum servidor</span>
+  </div>
+
+  <div class="layout">
+    <aside>
+      <div class="card">
+        <div class="glabel">Imagem</div>
+        <div class="upload-area" id="uploadArea">
+          <input type="file" id="fileInput" accept="image/*">
+          <div class="upload-icon">🖼️</div>
+          <div class="upload-text"><strong>Clique ou arraste</strong> a foto do produto</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="glabel">Modo de seleção</div>
+        <div class="field">
+          <div class="seg" id="modeSeg">
+            <button data-mode="color" class="on">Por cor</button>
+            <button data-mode="ia">IA (objeto)</button>
+          </div>
+        </div>
+
+        <div id="colorControls">
+          <div class="field">
+            <label>Tolerância</label>
+            <div class="slider"><input type="range" id="tolerance" min="4" max="120" value="32"><div class="val" id="toleranceV">32</div></div>
+          </div>
+          <div class="field">
+            <label>Clique no preview</label>
+            <div class="seg" id="clickModeSeg">
+              <button data-cm="new" class="on">Nova</button>
+              <button data-cm="add">Somar</button>
+              <button data-cm="sub">Subtrair</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="iaControls" style="display:none">
+          <div class="field" id="iaLoadWrap">
+            <button class="btn btn-outline" id="btnLoadModel">Carregar modelo de IA (~40 MB, uma vez)</button>
+            <div class="hint">Baixa uma vez e fica em cache no navegador. Depois disso, roda offline e de graça.</div>
+          </div>
+          <div class="field" id="iaClickHint" style="display:none">
+            <label>Clique no preview</label>
+            <div class="seg" id="iaClickModeSeg">
+              <button data-cm="pos" class="on">+ Incluir</button>
+              <button data-cm="neg">− Excluir</button>
+            </div>
+            <div class="hint">Clique na peça pra incluir. Se a seleção pegar algo a mais, clique em "Excluir" e depois no ponto errado.</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-outline" id="btnClearSel">Limpar seleção</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="glabel">Nova cor</div>
+        <div class="field">
+          <label>Cor de destino</label>
+          <div class="pick"><input type="color" id="targetColor" value="#6e0405"></div>
+        </div>
+        <div class="field">
+          <label>Intensidade da troca</label>
+          <div class="slider"><input type="range" id="strength" min="0" max="100" value="100"><div class="val" id="strengthV">100</div></div>
+        </div>
+        <button class="btn btn-primary" id="btnApply" disabled>Aplicar cor na seleção</button>
+        <div class="btn-row">
+          <button class="btn btn-outline" id="btnUndo" disabled>Desfazer</button>
+          <button class="btn btn-outline" id="btnReset" disabled>Reiniciar foto</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <button class="btn btn-primary" id="btnDownload" disabled>⬇ Baixar imagem</button>
+      </div>
+    </aside>
+
+    <div class="stage-wrap">
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="stage-empty" id="stageEmpty">Envie uma foto pra começar</div>
+        <canvas id="viewCanvas" style="display:none"></canvas>
+      </div>
+      <div class="status-line" id="statusLine"></div>
+      <div class="stage-hint">A seleção aparece destacada em vermelho translúcido sobre a foto. Ajuste, depois escolha a cor e aplique.</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  const $=s=>document.querySelector(s);
+  const uploadArea=$('#uploadArea'),fileInput=$('#fileInput'),stageEmpty=$('#stageEmpty'),viewCanvas=$('#viewCanvas');
+  const statusLine=$('#statusLine');
+  const btnApply=$('#btnApply'),btnUndo=$('#btnUndo'),btnReset=$('#btnReset'),btnDownload=$('#btnDownload'),btnClearSel=$('#btnClearSel');
+  const vctx=viewCanvas.getContext('2d',{willReadFrequently:true});
+
+  let srcCanvas=document.createElement('canvas');
+  let sctx=srcCanvas.getContext('2d',{willReadFrequently:true});
+  let W=0,H=0;
+  let mask=null; // Uint8Array W*H, 1 = selecionado
+  let undoStack=[]; // ImageData snapshots
+  let originalDataUrl=null;
+  let showOverlay=true; // false logo após aplicar cor, pra mostrar o resultado real
+  let mode='color'; // color | ia
+  let colorClickMode='new'; // new | add | sub
+  let iaClickMode='pos'; // pos | neg
+  let iaPoints=[]; // {x,y,label}
+
+  function setStatus(text,type){ statusLine.textContent=text||''; statusLine.className='status-line'+(type?(' '+type):''); }
+
+  function loadImageToCanvas(dataUrl){
+    const img=new Image();
+    img.onload=()=>{
+      const MAXD=1400;
+      const scale=Math.min(1, MAXD/Math.max(img.naturalWidth,img.naturalHeight));
+      W=Math.round(img.naturalWidth*scale); H=Math.round(img.naturalHeight*scale);
+      srcCanvas.width=W; srcCanvas.height=H;
+      sctx.drawImage(img,0,0,W,H);
+      viewCanvas.width=W; viewCanvas.height=H;
+      stageEmpty.style.display='none'; viewCanvas.style.display='block';
+      mask=new Uint8Array(W*H);
+      showOverlay=true;
+      undoStack=[];
+      iaPoints=[];
+      _samEmbeddings=null;
+      redraw();
+      btnDownload.disabled=false; btnReset.disabled=false; btnApply.disabled=true; btnUndo.disabled=true;
+      setStatus('Foto carregada · '+W+'×'+H+'px','ok');
+    };
+    img.src=dataUrl;
+  }
+  function readFile(f){ const r=new FileReader(); r.onload=()=>{originalDataUrl=r.result; loadImageToCanvas(r.result);}; r.readAsDataURL(f); }
+  fileInput.addEventListener('change',e=>{ if(e.target.files[0]) readFile(e.target.files[0]); });
+  uploadArea.addEventListener('dragover',e=>{e.preventDefault();uploadArea.classList.add('drag-over');});
+  uploadArea.addEventListener('dragleave',()=>uploadArea.classList.remove('drag-over'));
+  uploadArea.addEventListener('drop',e=>{e.preventDefault();uploadArea.classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f)readFile(f);});
+
+  function redraw(){
+    vctx.clearRect(0,0,W,H);
+    vctx.drawImage(srcCanvas,0,0);
+    if(mask&&showOverlay){
+      const img=vctx.getImageData(0,0,W,H);
+      const d=img.data;
+      for(let p=0;p<mask.length;p++){
+        if(mask[p]){ const i=p*4; d[i]=Math.min(255,d[i]*0.55+255*0.45); d[i+1]=Math.round(d[i+1]*0.55); d[i+2]=Math.round(d[i+2]*0.55); }
+      }
+      vctx.putImageData(img,0,0);
+    }
+    const hasSel=mask&&mask.some(v=>v);
+    btnApply.disabled=!hasSel;
+  }
+
+  /* ===== Modo por cor: flood fill por distância de cor ===== */
+  function floodFill(startX,startY,tolerance){
+    const img=sctx.getImageData(0,0,W,H).data;
+    const idx=(x,y)=>(y*W+x)*4;
+    const si=idx(startX,startY);
+    const r0=img[si],g0=img[si+1],b0=img[si+2];
+    const tol2=tolerance*tolerance*3;
+    const visited=new Uint8Array(W*H);
+    const out=new Uint8Array(W*H);
+    const stack=[startX,startY];
+    while(stack.length){
+      const y=stack.pop(),x=stack.pop();
+      if(x<0||y<0||x>=W||y>=H)continue;
+      const p=y*W+x; if(visited[p])continue; visited[p]=1;
+      const i=p*4; const dr=img[i]-r0,dg=img[i+1]-g0,db=img[i+2]-b0;
+      if(dr*dr+dg*dg+db*db<=tol2){ out[p]=1; stack.push(x+1,y,x-1,y,x,y+1,x,y-1); }
+    }
+    return out;
+  }
+  function applyMaskOp(newMask,op){
+    if(op==='new') mask=newMask;
+    else if(op==='add') for(let p=0;p<mask.length;p++) mask[p]=mask[p]||newMask[p];
+    else if(op==='sub') for(let p=0;p<mask.length;p++) if(newMask[p]) mask[p]=0;
+  }
+
+  viewCanvas.addEventListener('click',e=>{
+    if(!W)return;
+    const rect=viewCanvas.getBoundingClientRect();
+    const x=Math.round((e.clientX-rect.left)/rect.width*W);
+    const y=Math.round((e.clientY-rect.top)/rect.height*H);
+    if(x<0||y<0||x>=W||y>=H)return;
+    if(mode==='color'){
+      const tol=+$('#tolerance').value;
+      const fm=floodFill(x,y,tol);
+      applyMaskOp(fm,colorClickMode);
+      showOverlay=true;
+      redraw();
+    } else {
+      iaClickPoint(x,y, iaClickMode==='pos'?1:0);
+    }
+  });
+
+  $('#tolerance').addEventListener('input',e=>{$('#toleranceV').textContent=e.target.value;});
+  $('#strength').addEventListener('input',e=>{$('#strengthV').textContent=e.target.value;});
+
+  document.querySelectorAll('#clickModeSeg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#clickModeSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');colorClickMode=b.dataset.cm;
+  }));
+  document.querySelectorAll('#iaClickModeSeg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#iaClickModeSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');iaClickMode=b.dataset.cm;
+  }));
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    mode=b.dataset.mode;
+    $('#colorControls').style.display=mode==='color'?'block':'none';
+    $('#iaControls').style.display=mode==='ia'?'block':'none';
+  }));
+
+  btnClearSel.addEventListener('click',()=>{ if(!W)return; mask=new Uint8Array(W*H); iaPoints=[]; showOverlay=true; redraw(); });
+
+  /* ===== Recolorir preservando luminosidade (HSL) ===== */
+  function hexToRgb(hex){const n=parseInt(hex.replace('#',''),16);return[(n>>16)&255,(n>>8)&255,n&255];}
+  function rgbToHsl(r,g,b){r/=255;g/=255;b/=255;const max=Math.max(r,g,b),min=Math.min(r,g,b);let h=0,s=0;const l=(max+min)/2;const d=max-min;
+    if(d!==0){s=d/(1-Math.abs(2*l-1));switch(max){case r:h=((g-b)/d)%6;break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}h*=60;if(h<0)h+=360;}
+    return[h,s,l];}
+  function hslToRgb(h,s,l){const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;let r,g,b;
+    if(h<60){r=c;g=x;b=0;}else if(h<120){r=x;g=c;b=0;}else if(h<180){r=0;g=c;b=x;}else if(h<240){r=0;g=x;b=c;}else if(h<300){r=x;g=0;b=c;}else{r=c;g=0;b=x;}
+    return[Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];}
+
+  btnApply.addEventListener('click',()=>{
+    if(!mask)return;
+    undoStack.push(sctx.getImageData(0,0,W,H));
+    btnUndo.disabled=false;
+    const [tr,tg,tb]=hexToRgb($('#targetColor').value);
+    const [th,ts]=rgbToHsl(tr,tg,tb);
+    const strength=+$('#strength').value/100;
+    const imgD=sctx.getImageData(0,0,W,H);
+    const d=imgD.data;
+    for(let p=0;p<mask.length;p++){
+      if(!mask[p])continue;
+      const i=p*4;
+      const [,,l]=rgbToHsl(d[i],d[i+1],d[i+2]);
+      const [nr,ng,nb]=hslToRgb(th,ts,l);
+      d[i]=Math.round(d[i]+(nr-d[i])*strength);
+      d[i+1]=Math.round(d[i+1]+(ng-d[i+1])*strength);
+      d[i+2]=Math.round(d[i+2]+(nb-d[i+2])*strength);
+    }
+    sctx.putImageData(imgD,0,0);
+    /* limpa o destaque de seleção pra revelar o resultado real — a máscara em si
+       fica preservada até o próximo clique, só o realce visual (tingido) some. */
+    showOverlay=false;
+    redraw();
+    setStatus('Cor aplicada. Clique em outro ponto pra selecionar de novo.','ok');
+  });
+
+  btnUndo.addEventListener('click',()=>{
+    const prev=undoStack.pop();
+    if(!prev)return;
+    sctx.putImageData(prev,0,0);
+    btnUndo.disabled=undoStack.length===0;
+    redraw();
+  });
+  btnReset.addEventListener('click',()=>{ if(originalDataUrl) loadImageToCanvas(originalDataUrl); });
+
+  btnDownload.addEventListener('click',()=>{
+    const a=document.createElement('a');
+    a.href=srcCanvas.toDataURL('image/png');
+    a.download='cor_trocada_'+Date.now()+'.png';
+    a.click();
+  });
+
+  /* ===== Modo IA: SlimSAM via transformers.js — 100% local, sem servidor ===== */
+  let _sam=null,_samProcessor=null,_samEmbeddings=null,_samImg=null,_samLoading=false;
+  const btnLoadModel=$('#btnLoadModel'),iaClickHint=$('#iaClickHint');
+
+  btnLoadModel.addEventListener('click',async()=>{
+    if(_samLoading||_sam)return;
+    _samLoading=true;
+    btnLoadModel.disabled=true;
+    btnLoadModel.innerHTML='<span class="spinner"></span> Baixando modelo…';
+    setStatus('Baixando modelo de IA (primeira vez só, ~40MB)…');
+    try{
+      const {SamModel,AutoProcessor}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.0');
+      const modelId='Xenova/slimsam-77-uniform';
+      _samProcessor=await AutoProcessor.from_pretrained(modelId);
+      try{
+        _sam=await SamModel.from_pretrained(modelId,{dtype:'fp16',device:'webgpu'});
+      }catch(e){
+        console.warn('WebGPU indisponível, usando CPU/wasm:',e);
+        _sam=await SamModel.from_pretrained(modelId,{dtype:'fp32'});
+      }
+      btnLoadModel.textContent='Modelo carregado ✓';
+      iaClickHint.style.display='block';
+      setStatus('Modelo de IA pronto. Clique na peça na foto.','ok');
+    }catch(err){
+      console.error(err);
+      btnLoadModel.disabled=false;
+      btnLoadModel.textContent='Falha ao carregar — tentar de novo';
+      setStatus('Não consegui carregar o modelo de IA: '+(err.message||err),'error');
+    }
+    _samLoading=false;
+  });
+
+  async function ensureEmbeddings(){
+    const {RawImage}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.0');
+    if(_samImg===srcCanvas.toDataURL()&&_samEmbeddings)return;
+    setStatus('Analisando a imagem (uma vez por foto)…');
+    const raw=await RawImage.fromCanvas(srcCanvas);
+    _samProcessed=await _samProcessor(raw);
+    _samEmbeddings=await _sam.get_image_embeddings(_samProcessed);
+    _samImg=srcCanvas.toDataURL();
+    setStatus('Pronto. Clique na peça.','ok');
+  }
+  let _samProcessed=null;
+  async function iaClickPoint(x,y,label){
+    if(!_sam){ setStatus('Carregue o modelo de IA primeiro.','error'); return; }
+    iaPoints.push({x,y,label});
+    setStatus('<span class="spinner"></span> Calculando seleção…'.replace(/<[^>]+>/g,'')+' Calculando seleção…');
+    try{
+      const {Tensor}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.0');
+      await ensureEmbeddings();
+      // O decodificador do SAM opera numa resolução interna fixa (reshaped_input_sizes,
+      // ex: 1024×1024) — os pontos de clique precisam ser reescalados da resolução
+      // original da imagem pra essa resolução interna antes de ir pro modelo.
+      const [origH,origW]=_samProcessed.original_sizes[0];
+      const [reH,reW]=_samProcessed.reshaped_input_sizes[0];
+      const scaledPts=iaPoints.flatMap(p=>[p.x*(reW/origW), p.y*(reH/origH)]);
+      const input_points=new Tensor('float32',scaledPts,[1,1,iaPoints.length,2]);
+      const input_labels=new Tensor('int64',iaPoints.map(p=>BigInt(p.label)),[1,1,iaPoints.length]);
+      const out=await _sam({...(_samEmbeddings),input_points,input_labels});
+      const masks=await _samProcessor.post_process_masks(out.pred_masks,_samProcessed.original_sizes,_samProcessed.reshaped_input_sizes);
+      const scores=out.iou_scores.data;
+      let best=0; for(let i=1;i<scores.length;i++) if(scores[i]>scores[best]) best=i;
+      const m=masks[0]; // [1, numMasks, H, W]
+      const mh=m.dims[2], mw=m.dims[3];
+      const newMask=new Uint8Array(W*H);
+      for(let y=0;y<H;y++){
+        const sy=Math.min(mh-1,Math.round(y/H*mh));
+        for(let x=0;x<W;x++){
+          const sx=Math.min(mw-1,Math.round(x/W*mw));
+          newMask[y*W+x]=m.data[best*mh*mw+sy*mw+sx]?1:0;
+        }
+      }
+      mask=newMask;
+      showOverlay=true;
+      redraw();
+      setStatus('Seleção da IA atualizada · '+iaPoints.length+' ponto(s).','ok');
+    }catch(err){
+      console.error(err);
+      setStatus('Erro ao rodar a IA: '+(err.message||err),'error');
+    }
+  }
+</script>
+</body>
+</html>
