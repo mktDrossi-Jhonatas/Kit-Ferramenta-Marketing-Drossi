@@ -195,6 +195,37 @@ footer { text-align:center; padding:24px; font-size:.75rem; color:var(--muted); 
       <div class="prompt-drawer" id="drawer-fundo"><div class="prompt-box" id="prompt-fundo"></div></div>
     </div>
 
+    <!-- CARD: PESSOA INTERAGINDO COM O PRODUTO -->
+    <div class="prompt-card">
+      <div class="card-top">
+        <div class="card-tag">Lifestyle · Pessoa</div>
+        <div class="card-title">Pessoa Interagindo com o Produto</div>
+        <div class="card-model">Gemini Flash · requer imagem de apoio</div>
+      </div>
+      <div class="img-area" id="area-pessoa">
+        <img class="main-img" id="main-pessoa" src="" alt="Resultado" onclick="openLightbox('pessoa')">
+        <div class="zoom-hint">🔍 ampliar</div>
+        <div class="thumb-wrap">
+          <div class="thumb-label" id="thumb-label-pessoa">Apoio</div>
+          <img class="thumb-img" id="thumb-pessoa" src="" alt="Input" onclick="swapImages('pessoa')">
+        </div>
+      </div>
+      <div class="carousel-bar" id="bar-pessoa">
+        <button class="arr-btn" onclick="goSlide('pessoa',-1)"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M8 2.5L4.5 6.5 8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="dot-btn" onclick="setSlide('pessoa',0)"></button>
+        <button class="dot-btn" onclick="setSlide('pessoa',1)"></button>
+        <button class="arr-btn" onclick="goSlide('pessoa',1)"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M5 2.5L8.5 6.5 5 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="card-actions">
+        <span class="usage-hint">🖼️ Envie a foto do produto no ambiente</span>
+        <div class="btn-group">
+          <button class="action-btn btn-expand" onclick="togglePrompt('pessoa',this)"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4.5l4.5 4 4.5-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver prompt</button>
+          <button class="action-btn btn-copy" onclick="copyPrompt('pessoa',this)"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="4" y="4" width="7" height="8" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M9 4V3a.9.9 0 0 0-.9-.9H3a.9.9 0 0 0-.9.9v7a.9.9 0 0 0 .9.9h1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> Copiar</button>
+        </div>
+      </div>
+      <div class="prompt-drawer" id="drawer-pessoa"><div class="prompt-box" id="prompt-pessoa"></div></div>
+    </div>
+
     <!-- CARD: TEXTURA DE ESTOFADO (mesmo tamanho dos outros) -->
     <div class="prompt-card">
       <div class="card-top">
@@ -238,6 +269,23 @@ footer { text-align:center; padding:24px; font-size:.75rem; color:var(--muted); 
       <div class="prompt-drawer" id="drawer-textura"><div class="prompt-box" id="prompt-textura"></div></div>
     </div>
 
+    <!-- CARD: RENDER DE ESTUDIO (FUNDO INFINITO) -->
+    <div class="prompt-card">
+      <div class="card-top">
+        <div class="card-tag">Produto · Estúdio</div>
+        <div class="card-title">Render de Estúdio (Fundo Infinito)</div>
+        <div class="card-model">Gemini Flash · requer imagem de apoio</div>
+      </div>
+      <div class="card-actions">
+        <span class="usage-hint">🖼️ Envie a foto do produto</span>
+        <div class="btn-group">
+          <button class="action-btn btn-expand" onclick="togglePrompt('estudio',this)"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 4.5l4.5 4 4.5-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Ver prompt</button>
+          <button class="action-btn btn-copy" onclick="copyPrompt('estudio',this)"><svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="4" y="4" width="7" height="8" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M9 4V3a.9.9 0 0 0-.9-.9H3a.9.9 0 0 0-.9.9v7a.9.9 0 0 0 .9.9h1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg> Copiar</button>
+        </div>
+      </div>
+      <div class="prompt-drawer" id="drawer-estudio"><div class="prompt-box" id="prompt-estudio"></div></div>
+    </div>
+
   </div>
 </main>
 
@@ -257,6 +305,7 @@ footer { text-align:center; padding:24px; font-size:.75rem; color:var(--muted); 
 // Procure no seu arquivo atual por "const slides = {" e "const promptsData = {",
 // e cole aqui os valores completos com as imagens (que ja estao em base64).
 // =================================================================
+const PESSOA_BASE = './imagens/pessoa/';
 const slides = {
   croqui: [
     {
@@ -292,11 +341,27 @@ const slides = {
       resultLabel: "Resultado",
       inputLabel:  "Apoio · Kit 3"
     }
+  ],
+  pessoa: [
+    {
+      result: PESSOA_BASE + "exemplo1-resultado.jpg",
+      input:  PESSOA_BASE + "exemplo1-apoio.jpg",
+      resultLabel: "Resultado",
+      inputLabel:  "Apoio"
+    },
+    {
+      result: PESSOA_BASE + "exemplo2-resultado.jpg",
+      input:  PESSOA_BASE + "exemplo2-apoio.jpg",
+      resultLabel: "Resultado",
+      inputLabel:  "Apoio"
+    }
   ]
 };
 const promptsData = {
   croqui: "You are a professional technical furniture sketch artist.\n\u00a0\nYour task:\n1. Analyze the product image provided CAREFULLY\n2. Create a clean technical sketch of the furniture piece in isometric/3D perspective\n3. Capture ONLY the actual structural and design elements visible in the reference image\n4. DO NOT ADD any lines, details, seams, or features that don't clearly exist in the original product\n5. Be minimal and precise - less is better than too much\n\u00a0\nTECHNICAL SPECIFICATIONS:\n\u00a0\nDrawing Style:\n- Professional technical sketch / architectural drawing style\n- Clean, precise outlines ONLY\n- Line-based drawing (NOT hand-drawn or sketchy)\n- White background only\n- Black lines for all elements\n\u00a0\nLine Work:\n- Primary outlines: 1.5-2px black lines\n- Secondary contours for depth: 0.75-1px black lines\n- Minimal internal details - only obvious structural elements\n- NO double lines or duplicated edges\n- No filled areas, no colors, no textures\n- No gradient or shadowing\n\u00a0\nWhat to Include:\n- Main structural outline (frame boundaries)\n- Cushions as simple shapes (only if clearly visible)\n- Cushion wrinkles/folds ONLY if they're obvious structural features\n- Backrest outline\n- Arm structure\n- Base/feet as shown\n- Seat depth definition (minimal lines)\n\u00a0\nWhat to EXCLUDE:\n- Measurement numbers or dimensions\n- Dimension lines or arrows\n- Scale indicators\n- Color or material representation\n- Textures or patterns\n- Shading or shadows\n- Hand-drawn appearance\n- Subtle interior seams or stitching lines\n- Lines that don't represent actual structural elements\n- Any modifications to the original product design\n- ANY details not clearly visible in the reference image\n\u00a0\nPerspective:\n- Maintain a clear 3/4 isometric view\n- Adapt the angle to best show the product's characteristics\n- Ensure all key features are visible and understandable\n- Use proper convergence lines for depth\n\u00a0\nOutput Format:\n- SVG or clean HTML/CSS vector format\n- High quality, print-ready\n- Suitable for catalogs, presentations, and technical documentation\n\u00a0\nRemember: This is a TECHNICAL DRAWING, not an artistic rendering. Focus on clarity, precision, and professional presentation.",
-  fundo:  "Generate a single cohesive, photo-realistic lifestyle scene where the furniture\ncollection shown in the provided image is naturally part of the environment\nfrom the beginning \u2014 not composited or placed on top of a background.\n\nThe scene should feel like the furniture was always there when the photo was taken.\nApply natural shadows beneath and around each piece that match the ambient light\ndirection of the scene. The furniture should interact with the environment through\nrealistic light reflections, soft cast shadows on the floor and walls, and slight\ndepth-of-field blur on background elements.\n\nFURNITURE ARRANGEMENT:\n- The provided image may contain one or more furniture pieces (a full collection/kit)\n- If the image shows multiple pieces, arrange them naturally together as a cohesive\nseating area, as interior designers would place them in a real living room\n- The arrangement must feel organic and functional, not like a catalog grid layout\n- All pieces from the image must appear in the final scene, fully visible\nand unobstructed\n- Maintain consistent scale and proportion between all pieces, relative to\neach other and to the environment\n\nENVIRONMENT: Place the furniture in a warm, cozy and inviting living room interior.\nThe scene must include:\n- A warm beige or off-white wall with a vertical slatted wood panel (ripado)\naccent wall behind or beside the furniture\n- A soft, thick area rug in neutral tones (beige, cream, or light grey)\nunderneath the furniture\n- 2 to 3 framed wall art pieces or abstract paintings on the wall,\nwith thin natural wood or black frames\n- Natural green plants: one large floor plant (such as a fiddle leaf fig\nor monstera) in a ceramic pot, and one or two smaller plants on side surfaces\n- A low wooden coffee table placed exclusively in front of the furniture,\ncompletely outside the furniture's silhouette\n- Warm ambient lighting: a floor lamp or pendant light casting soft golden light\n\nCRITICAL RESTRICTIONS \u2014 STRICTLY ENFORCED:\n- Every piece of furniture must appear EXACTLY as in the reference image,\ncompletely clean and unaltered on its surface\n- DO NOT place any object, fabric, blanket, throw, pillow, cushion, clothing,\nor any item of any kind ON TOP of or DRAPED OVER any furniture piece\n- DO NOT add any cushions or pillows that were not already present\nin the original product image\n- Every furniture surface must remain completely clean, empty and identical\nto the reference image at all times\n- NO object, plant, furniture, or decorative item may appear in front of,\noverlap, or partially cover any furniture piece's silhouette at any point\n- Plants must be placed only to the sides or behind the furniture, never in front\n- The coffee table must stay completely outside and in front of the\nfurniture's silhouette, never overlapping it\n- If any element cannot fit without touching or overlapping the furniture,\nremove that element entirely\n- All furniture pieces must be 100% fully visible, completely unobstructed,\nwith their entire surfaces clean and untouched\n\nPRODUCT RESTRICTIONS:\n- Do NOT change anything about the furniture: preserve the exact shape, color,\nfabric texture, stitching details, size proportions, and all physical\ncharacteristics of every piece exactly as shown in the reference image\n- Do NOT recolor, reshape, or modify any furniture piece in any way\n- Do NOT add anything to any piece that was not in the original image\n\nThe final image must look like a professional interior lifestyle product photo,\nwith natural warm lighting, soft golden tones, and a cozy sophisticated aesthetic.\nHigh resolution, sharp product focus, photo-realistic."
+  fundo:  "Generate a single cohesive, photo-realistic lifestyle scene where the furniture\ncollection shown in the provided image is naturally part of the environment\nfrom the beginning \u2014 not composited or placed on top of a background.\n\nThe scene should feel like the furniture was always there when the photo was taken.\nApply natural shadows beneath and around each piece that match the ambient light\ndirection of the scene. The furniture should interact with the environment through\nrealistic light reflections, soft cast shadows on the floor and walls, and slight\ndepth-of-field blur on background elements.\n\nFURNITURE ARRANGEMENT:\n- The provided image may contain one or more furniture pieces (a full collection/kit)\n- If the image shows multiple pieces, arrange them naturally together as a cohesive\nseating area, as interior designers would place them in a real living room\n- The arrangement must feel organic and functional, not like a catalog grid layout\n- All pieces from the image must appear in the final scene, fully visible\nand unobstructed\n- Maintain consistent scale and proportion between all pieces, relative to\neach other and to the environment\n\nENVIRONMENT: Place the furniture in a warm, cozy and inviting living room interior.\nThe scene must include:\n- A warm beige or off-white wall with a vertical slatted wood panel (ripado)\naccent wall behind or beside the furniture\n- A soft, thick area rug in neutral tones (beige, cream, or light grey)\nunderneath the furniture\n- 2 to 3 framed wall art pieces or abstract paintings on the wall,\nwith thin natural wood or black frames\n- Natural green plants: one large floor plant (such as a fiddle leaf fig\nor monstera) in a ceramic pot, and one or two smaller plants on side surfaces\n- A low wooden coffee table placed exclusively in front of the furniture,\ncompletely outside the furniture's silhouette\n- Warm ambient lighting: a floor lamp or pendant light casting soft golden light\n\nCRITICAL RESTRICTIONS \u2014 STRICTLY ENFORCED:\n- Every piece of furniture must appear EXACTLY as in the reference image,\ncompletely clean and unaltered on its surface\n- DO NOT place any object, fabric, blanket, throw, pillow, cushion, clothing,\nor any item of any kind ON TOP of or DRAPED OVER any furniture piece\n- DO NOT add any cushions or pillows that were not already present\nin the original product image\n- Every furniture surface must remain completely clean, empty and identical\nto the reference image at all times\n- NO object, plant, furniture, or decorative item may appear in front of,\noverlap, or partially cover any furniture piece's silhouette at any point\n- Plants must be placed only to the sides or behind the furniture, never in front\n- The coffee table must stay completely outside and in front of the\nfurniture's silhouette, never overlapping it\n- If any element cannot fit without touching or overlapping the furniture,\nremove that element entirely\n- All furniture pieces must be 100% fully visible, completely unobstructed,\nwith their entire surfaces clean and untouched\n\nPRODUCT RESTRICTIONS:\n- Do NOT change anything about the furniture: preserve the exact shape, color,\nfabric texture, stitching details, size proportions, and all physical\ncharacteristics of every piece exactly as shown in the reference image\n- Do NOT recolor, reshape, or modify any furniture piece in any way\n- Do NOT add anything to any piece that was not in the original image\n\nThe final image must look like a professional interior lifestyle product photo,\nwith natural warm lighting, soft golden tones, and a cozy sophisticated aesthetic.\nHigh resolution, sharp product focus, photo-realistic.",
+  pessoa: "Usando a imagem de referência fornecida (produto em ambiente), mantenha exatamente a forma, proporções, cor e acabamento do [PRODUTO]. Não altere o produto de nenhuma forma — apenas adicione a presença natural de uma pessoa interagindo com ele.\n\nFotografia lifestyle premium de uma pessoa adulta, roupa casual elegante em tons neutros, calçando [tênis casual / mocassim / sapatilha], servindo uma bebida / organizando objetos sobre o [PRODUTO] em ambiente residencial sofisticado, expressão natural e serena, luz natural suave lateral, foco nítido no produto e levemente suave na figura humana (profundidade de campo rasa, f/2.8), enquadramento que mostra a interação real e cotidiana com a peça, mantendo a escala e proporções do [PRODUTO] realistas e fiéis às dimensões reais de um móvel residencial, composição estilo campanha de marca (Article, West Elm, Crate & Barrel), cores quentes e neutras, momento candid sem pose forçada, fotografia editorial de estilo de vida\n--negative: pessoa sentada ou apoiada de forma não natural no produto, pés descalços, sem calçado, apenas de meia, pose robótica, olhando pra câmera de forma forçada, luz de estúdio dura, excesso de saturação",
+  estudio: "Transform this furniture product photo into a professional CGI-quality studio render.\n\nCAMERA ANGLE & PERSPECTIVE \u2014 FIXED \u2014 DO NOT ALTER:\n- Render the product in a 3/4 front-right perspective: camera positioned approximately 25\u00b0 to the right of center, elevated ~10\u201315\u00b0 above eye level\n- The front face of the product must be the dominant visible surface, with only a narrow sliver of the right side showing\n- This is NOT a side view and NOT a straight front view \u2014 it is a subtle 3/4 angle that leans heavily toward the front\n- Do NOT render the product front-facing (0\u00b0) or in a wide side angle\n- Do NOT rotate, straighten, or reframe the product in any other direction\n- This angle must be maintained exactly, regardless of how the reference photo is positioned\n\nFRAMING & COMPOSITION \u2014 THIS IS THE MOST IMPORTANT INSTRUCTION:\n- The product must be the clear focal point, filling the frame proportionally to its natural shape \u2014 vertical pieces (chairs, armchairs, lamps) should occupy ~70\u201375% of image height; horizontal/low pieces (consoles, sideboards, racks, benches) should occupy ~75\u201385% of image width, with proportional height\n- The product should be centered, with balanced breathing room on all sides\n- Margins should scale naturally to the product's proportions \u2014 roughly 12\u201315% on the shorter dimension, 10\u201315% on the longer dimension\n- Camera distance: medium shot \u2014 close enough to see material and texture detail, far enough to show the full product (including all legs/base) and generous white space\n- The composition must feel balanced and editorial \u2014 NOT zoomed in, NOT distant\n- Reference framing: like a premium e-commerce product photo on Amazon Luxury or MercadoLivre Premium\n\nBACKGROUND:\n- Perfect infinity cove (fundo infinito) \u2014 pure white, seamless floor-to-wall transition\n- Zero visible horizon line or seam\n- Extremely subtle, soft reflection on the floor beneath the product (very low opacity)\n- No shadows on walls \u2014 only a soft, diffused ground shadow directly under the product\n\nLIGHTING:\n- Professional 3-point studio lighting setup\n- Key light: large soft area light from upper-left, gentle highlights on surfaces and materials\n- Fill light: soft diffused right-side light, eliminating harsh shadows\n- Rim light: subtle backlight to create clean edge separation from the white background\n- Mood: bright, airy, luxury product photography \u2014 Restoration Hardware / BoConcept catalog style\n- All materials (fabric, wood, metal, lacquer, glass) must look natural and true-to-life \u2014 no harsh specular highlights, no artificial gloss added\n- Light temperature: warm neutral white (~5000\u20135500K)\n\nPRODUCT \u2014 DO NOT ALTER:\n- Preserve 100% of the original shape, silhouette, proportions and structure\n- Keep all original materials, colors, textures and finishes exactly as photographed (fabric, wood, metal, lacquer, glass, etc.)\n- Keep legs, frame, hardware and structural elements exactly as they are \u2014 same color, material and finish\n- Do NOT retouch, smooth, or alter any surface, upholstery, or material texture\n- Do NOT change any design details, decorative elements, or proportions between components (e.g., shelf spacing, armrest height, cushion shape)\n\nOUTPUT:\n- Sharp, clean, commercial product photo quality\n- Minimum 1000x1000px square format (or proportional aspect ratio matching the product's natural orientation)\n- Final result must look like a high-end e-commerce or catalog photo"
 };
 // =================================================================
 
@@ -335,7 +400,7 @@ function copyTexturaPrompt(btn) {
   });
 }
 
-const cardIdx = { croqui: 0, fundo: 0 };
+const cardIdx = { croqui: 0, fundo: 0, pessoa: 0 };
 
 function renderSlide(id) {
   const s = slides[id][cardIdx[id]];

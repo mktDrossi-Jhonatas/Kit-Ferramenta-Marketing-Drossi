@@ -17,7 +17,7 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-seri
 button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:none}
 input,select,textarea{font-family:inherit;font-size:12.5px}
 ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#2c2c31;border-radius:9px}
-.app{display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh;min-height:0}
+.app{display:grid;grid-template-rows:auto auto 1fr;height:100vh;height:100dvh;min-height:0}
 .topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 20px;min-height:56px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#111113,#0d0d0e)}
 .hub-back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;border:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:600;text-decoration:none;background:var(--panel);transition:.15s}
 .hub-back:hover{color:var(--brass);border-color:var(--brass-dim);background:#211d15}
@@ -26,6 +26,20 @@ input,select,textarea{font-family:inherit;font-size:12.5px}
 .spacer{flex:1}
 .tabs{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px}
 .tabs button{padding:6px 14px;border-radius:7px;color:var(--muted);font-weight:600;font-size:12px}.tabs button.on{background:var(--panel-2);color:var(--ink)}
+.molde-bar{display:flex;align-items:center;gap:8px;padding:9px 20px;border-bottom:1px solid var(--line);background:#0d0d0e;overflow-x:auto}
+.molde-tabs{display:flex;gap:6px;align-items:center}
+.molde-tab{display:flex;align-items:center;gap:7px;padding:6px 6px 6px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;transition:.15s}
+.molde-tab:hover{border-color:var(--brass-dim)}
+.molde-tab.on{background:var(--panel-2);color:var(--ink);border-color:var(--brass-dim)}
+.molde-tab input{background:transparent;border:none;outline:none;color:inherit;font:inherit;font-weight:600;width:auto;min-width:20px;max-width:140px}
+.molde-tab .mt-del{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:13px;line-height:1;flex:none}
+.molde-tab .mt-del:hover{background:#3a1414;color:#e07a6a}
+.molde-add{display:flex;gap:6px;flex:none}
+.molde-add button{padding:6px 12px;border-radius:9px;border:1px dashed var(--line);background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap}
+.molde-add button:hover{border-color:var(--brass-dim);color:var(--brass)}
+.molde-varcolor{display:flex;align-items:center;gap:8px;flex:none;margin-left:6px;padding-left:14px;border-left:1px solid var(--line)}
+.molde-varcolor span{font-size:11.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.molde-varcolor input[type=color]{width:30px;height:26px;padding:2px;border:1px solid var(--line);border-radius:7px;background:var(--panel-2);cursor:pointer}
 .btn{padding:8px 16px;border-radius:9px;font-weight:600;font-size:12.5px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);transition:.15s}
 .btn:hover{border-color:#3a3a40}
 .btn.gold{background:linear-gradient(180deg,#d4b06a,#bd964f);color:#1a1509;border-color:#a9853f;box-shadow:0 4px 18px rgba(201,164,92,.22)}
@@ -51,8 +65,14 @@ textarea.inp{resize:vertical;min-height:44px;line-height:1.35}
 .drop.has{padding:0;border-style:solid;overflow:hidden;position:relative}.drop.has img{width:100%;height:96px;object-fit:cover;display:block}
 .drop .rm{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.6);border-radius:6px;padding:3px 7px;font-size:11px;color:#fff}
 .feat-item{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px;margin-bottom:8px}
+.feat-item.previewing{border-color:var(--brass)}
 .feat-head{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:11px;color:var(--muted);font-weight:600}
+.feat-head.previewing{color:var(--brass)}
 .feat-head .del{margin-left:auto;color:var(--faint);font-size:16px;line-height:1}.feat-head .del:hover{color:#e07a7a}
+.feat-head .eye{background:none;border:none;padding:0;cursor:pointer;font-size:13px;line-height:1;opacity:.45;filter:grayscale(1)}
+.feat-head .eye:hover{opacity:.8}
+.feat-head .eye.on{opacity:1;filter:none}
+.feat-head .eye:disabled{opacity:.2;cursor:not-allowed;filter:grayscale(1)}
 .hint{font-size:10.5px;color:var(--faint);line-height:1.4;margin-top:8px}
 .stage-view{overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,#161618,#0b0b0c 60%);position:relative}
 .stage-scaler{position:absolute;transform-origin:top left;box-shadow:0 30px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.04)}
@@ -233,8 +253,10 @@ textarea.inp{resize:vertical;min-height:44px;line-height:1.35}
     <div id="compose-tools" style="display:flex;gap:10px;align-items:center">
       <select id="ratio" class="inp" style="width:auto" title="Formato da imagem"><option value="1:1">Quadrado 1:1</option><option value="4:5">Feed 4:5</option><option value="9:16">Story 9:16</option></select>
       <button class="btn gold" id="export" title="Baixar a arte como PNG">↓ Exportar PNG</button>
+      <button class="btn" id="exportAll" title="Gera o PNG de cada molde (com suas variações) em sequência">⇊ Exportar todos os moldes</button>
     </div>
   </div>
+  <div class="molde-bar" id="moldeBar"></div>
   <div class="main" id="compose">
     <aside class="panel" id="controls"></aside>
     <div class="panel-scrim" id="panelScrim"></div>
@@ -276,7 +298,7 @@ const THEMES={
 };
 const S={
  view:'compose',template:'editorial',ratio:'1:1',theme:'bordo',
- bg:null,bgZoom:114,bgX:50,bgY:50,grain:10,scrim:58,scrimColor:'dark',align:'left',bandTone:'light',
+ bg:null,bgZoom:114,bgX:50,bgY:50,bgMirror:false,bgFlipX:false,grain:10,scrim:58,scrimColor:'dark',align:'left',bandTone:'light',
  variationsEnabled:false,variations:[],
  blur:20,textScale:100,headScale:100,accentC:null,inkC:null,bandBgC:null,bandInkC:null,
  ctaStyle:'solid',orgIntensity:60,shadowInt:100,boldCaptions:false,
@@ -293,6 +315,87 @@ const S={
  brandOn:true,brandPos:'tl',brandColor:'#ffffff',
  features:[{title:'Apoio de cabeça',desc:'ajuste em 3 posições',x:22,y:34,side:'right'},{title:'Porta-copos',desc:'praticidade integrada',x:22,y:56,side:'right'},{title:'Couro premium',desc:'toque macio e durável',x:22,y:78,side:'right'}]
 };
+/* ========== MOLDES — cada "molde" é uma cópia completa de S (modelo, tema,
+   textos, posição, cores, variações...). Trocar de molde salva o estado atual
+   naquele slot e carrega o do slot escolhido — assim dá pra ter vários
+   designs completos em paralelo sem precisar reconfigurar do zero toda vez. */
+const cloneState=s=>JSON.parse(JSON.stringify(s));
+const DEFAULT_STATE=cloneState(S);
+let MOLDES=[{id:Date.now(),name:'Molde 1',state:cloneState(S)}];
+let activeMolde=0;
+/* previewVar: qual variação (índice em S.variations) está sendo exibida no
+   preview/palco agora. null = mostra a imagem/cor principal. É estado só de
+   visualização (não entra no molde, não é exportado) — por isso fica fora de S. */
+let previewVar=null;
+function saveActiveMolde(){MOLDES[activeMolde].state=cloneState(S);}
+function applyStateToS(state){Object.keys(S).forEach(k=>delete S[k]);Object.assign(S,cloneState(state));}
+function loadMolde(idx){
+  if(idx===activeMolde)return;
+  saveActiveMolde();
+  activeMolde=idx;
+  previewVar=null;
+  applyStateToS(MOLDES[idx].state);
+  renderMoldeTabs();controls();render();fit();
+}
+function addMolde(duplicate){
+  saveActiveMolde();
+  const n=MOLDES.length+1;
+  MOLDES.push({id:Date.now()+Math.random(),name:'Molde '+n,state:duplicate?cloneState(S):cloneState(DEFAULT_STATE)});
+  loadMolde(MOLDES.length-1);
+}
+function deleteMolde(idx){
+  if(MOLDES.length<=1)return;
+  if(!confirm(`Excluir "${MOLDES[idx].name}"? As variações dele também serão perdidas.`))return;
+  MOLDES.splice(idx,1);
+  if(activeMolde>=MOLDES.length)activeMolde=MOLDES.length-1;
+  else if(activeMolde>idx)activeMolde--;
+  else if(activeMolde===idx){previewVar=null;applyStateToS(MOLDES[activeMolde].state);controls();render();fit();}
+  renderMoldeTabs();
+}
+function renderMoldeTabs(){
+  const bar=$('#moldeBar');if(!bar)return;
+  bar.innerHTML='';
+  const tabs=el('div','molde-tabs');
+  MOLDES.forEach((m,i)=>{
+    const t=el('div','molde-tab'+(i===activeMolde?' on':''));
+    const nm=el('input');nm.value=m.name;nm.size=Math.max(4,m.name.length);
+    nm.onclick=e=>e.stopPropagation();
+    nm.oninput=()=>{nm.size=Math.max(4,nm.value.length);};
+    nm.onchange=()=>{m.name=nm.value.trim()||m.name;};
+    const del=el('span','mt-del','×');del.title='Excluir molde';
+    del.onclick=e=>{e.stopPropagation();deleteMolde(i);};
+    t.append(nm,del);
+    t.onclick=()=>loadMolde(i);
+    tabs.append(t);
+  });
+  bar.append(tabs);
+  const add=el('div','molde-add');
+  const b1=el('button','','+ Novo molde');b1.onclick=()=>addMolde(false);
+  const b2=el('button','','⎘ Duplicar atual');b2.onclick=()=>addMolde(true);
+  add.append(b1,b2);
+  const gcp=el('div','molde-varcolor');
+  gcp.append(el('span',null,'Cor da principal (todos os moldes)'));
+  const inpP=el('input');inpP.type='color';inpP.id='moldeAccentP';inpP.value=mainAcc();
+  inpP.title='Aplica essa cor de acento na imagem principal de TODOS os moldes de uma vez';
+  inpP.oninput=()=>{moldeStates().forEach(st=>{st.accentC=inpP.value;});render();controls();};
+  gcp.append(inpP);
+  bar.append(gcp);
+  if(anyVariationAcrossMoldes()){
+    const gc=el('div','molde-varcolor');
+    gc.append(el('span',null,'Cor das variações (todos os moldes)'));
+    const inp=el('input');inp.type='color';inp.value=mainAcc();
+    inp.title='Aplica essa cor de acento em todas as variações de TODOS os moldes de uma vez';
+    inp.oninput=()=>{moldeStates().forEach(st=>{st.variations.forEach(v=>{if(v.img)v.accentC=inp.value;});});render();controls();};
+    gc.append(inp);
+    bar.append(gc);
+  }
+  bar.append(add);
+}
+/* Retorna o estado "vivo" de cada molde: o ativo é o próprio S (referência
+   direta), os demais são os objetos guardados em MOLDES — mutar qualquer um
+   deles aqui já é o suficiente, sem precisar clonar/salvar de volta. */
+function moldeStates(){return MOLDES.map((m,i)=>i===activeMolde?S:m.state);}
+function anyVariationAcrossMoldes(){return moldeStates().some(st=>st.variationsEnabled&&st.variations.some(v=>v.img));}
 const RATIOS={'1:1':[1080,1080],'4:5':[1080,1350],'9:16':[1080,1920]};
 const TPL=[['minimal','Minimal'],['spec','Número'],['hairline','Detalhes'],['editorial','Editorial'],['split','Faixa'],['organic','Orgânico'],['aura','Hero'],['palette','Paleta']];
 const HEAD={minimal:9.4,spec:21,hairline:5.4,editorial:10.4,split:6.2,organic:9,aura:12.5,palette:1};
@@ -301,7 +404,15 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const esc=s=>(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
 const nl=s=>esc(s).replace(/\n/g,'<br>');
 const readImg=(f,cb)=>{const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f);};
-const acc=()=>S.accentC||THEMES[S.theme].accent;
+function previewingVar(){return previewVar!=null?S.variations[previewVar]:null;}
+/* mainAcc(): cor de acento "real" da principal — usada nos controles de UI
+   (pickers, barra de moldes) que sempre editam/refletem o estado de verdade,
+   nunca a variação que está sendo pré-visualizada no palco.
+   acc(): cor efetiva do PALCO — usada só no render() — se uma variação está
+   em preview, mostra a cor dela; senão cai pra mainAcc(). */
+const mainAcc=()=>S.accentC||THEMES[S.theme].accent;
+const acc=()=>{const pv=previewingVar();if(pv)return pv.accentC||THEMES[S.theme].accent;return mainAcc();};
+function bgSrc(){const pv=previewingVar();return(pv&&pv.img)?pv.img:S.bg;}
 const hs=b=>(b*S.headScale/100).toFixed(2)+'em';
 function hexRgba(hex,a){let c=hex.replace('#','');if(c.length===3)c=c[0]+c[0]+c[1]+c[1]+c[2]+c[2];const n=parseInt(c,16);return`rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;}
 
@@ -313,10 +424,12 @@ function controls(){
   d.innerHTML=S.bg?`<img src="${S.bg}"><div class="rm" id="rmImg">remover</div>`:'📷 Enviar foto do produto';
   gI.append(d);
   if(S.bg){
-    gI.append(sl('Zoom',S.bgZoom,100,300,v=>{S.bgZoom=v;bgApply();render();},'sZ'));
+    gI.append(sl('Zoom',S.bgZoom,30,300,v=>{S.bgZoom=v;bgApply();render();},'sZ'));
     gI.append(sl('Horizontal',S.bgX,0,100,v=>{S.bgX=v;bgApply();render();},'sX'));
     gI.append(sl('Vertical',S.bgY,0,100,v=>{S.bgY=v;bgApply();render();},'sY'));
-    gI.append(el('div','hint','Arraste no preview para mover · Scroll para zoom. Horizontal/Vertical funcionam mesmo sem zoom — nos extremos a imagem pode sair do enquadro, revelando fundo branco.'));
+    gI.append(fld('Inverter imagem',seg([['off','Normal'],['on','Espelhado']],S.bgFlipX?'on':'off',v=>{S.bgFlipX=v==='on';bgApply();render();})));
+    gI.append(fld('Fora do enquadro',seg([['white','Fundo branco'],['mirror','Reflexo']],S.bgMirror?'mirror':'white',v=>{S.bgMirror=v==='mirror';bgApply();render();})));
+    gI.append(el('div','hint','Arraste no preview para mover · Scroll para zoom. Horizontal/Vertical funcionam mesmo sem zoom — nos extremos a imagem pode sair do enquadro.'));
   }
   c.append(gI);
   c.append(variationsUI());
@@ -402,7 +515,7 @@ function controls(){
   gA.append(sl('Tamanho do título',S.headScale,70,145,v=>{S.headScale=v;render();}));
   if(T==='minimal'||T==='spec'||T==='hairline'||T==='organic'||T==='aura')gA.append(sl('Sombra do texto',S.shadowInt,0,160,v=>{S.shadowInt=v;render();}));
   gA.append(fld('Negrito nas legendas',seg([['off','Normal'],['on','Negrito']],S.boldCaptions?'on':'off',v=>{S.boldCaptions=v==='on';render();})));
-  gA.append(pick('Cor de acento',acc(),v=>{S.accentC=v;render();},()=>{S.accentC=null;render();controls();}));
+  gA.append(pick('Cor de acento',mainAcc(),v=>{S.accentC=v;render();},()=>{S.accentC=null;render();controls();}));
   if(T!=='split'&&T!=='palette')gA.append(pick('Cor do texto',S.inkC||(S.scrimColor==='dark'?'#ffffff':'#181a1e'),v=>{S.inkC=v;render();},()=>{S.inkC=null;render();controls();}));
   if(T==='split'){const t=THEMES[S.theme];const light=S.bandTone==='light';
     gA.append(pick('Fundo da faixa',S.bandBgC||(light?t.band:t.darkBand),v=>{S.bandBgC=v;render();},()=>{S.bandBgC=null;render();controls();}));
@@ -417,7 +530,7 @@ function controls(){
 function activeVariants(){
   const extra=S.variations.filter(v=>v.img);
   if(!S.variationsEnabled||extra.length===0)return null;
-  return[{name:'Principal',img:S.bg},...extra.map(v=>({name:v.name||'Variação',img:v.img}))];
+  return[{name:'Principal',img:S.bg,accentC:S.accentC},...extra.map(v=>({name:v.name||'Variação',img:v.img,accentC:v.accentC!=null?v.accentC:S.accentC}))];
 }
 function updateExportLabel(){
   const btn=$('#export');if(!btn)return;
@@ -442,20 +555,26 @@ function variationsUI(){
   g.append(el('div','glabel',S.variationsEnabled?`Variações <span class="add" id="addVar">+ adicionar</span>`:'Variações'));
   g.append(seg([['off','Desativado'],['on','Ativado']],S.variationsEnabled?'on':'off',v=>{
     S.variationsEnabled=v==='on';
-    if(S.variationsEnabled&&S.variations.length===0)S.variations.push({id:Date.now(),name:'Variação 1',img:null});
-    controls();
+    if(S.variationsEnabled&&S.variations.length===0)S.variations.push({id:Date.now(),name:'Variação 1',img:null,accentC:null});
+    previewVar=null;
+    controls();renderMoldeTabs();
   }));
   if(S.variationsEnabled){
-    g.append(el('div','hint','Envie fotos do mesmo produto em outras cores/versões. Ao exportar, a mesma arte (texto, layout, tudo) é gerada automaticamente para cada foto, junto com a principal.'));
+    g.append(el('div','hint','Envie fotos do mesmo produto em outras cores/versões. Ao exportar, a mesma arte (texto, layout, tudo) é gerada automaticamente para cada foto, junto com a principal. Clique no 👁 pra ver como cada uma fica no preview.'));
+    const mainHd=el('div','feat-head'+(previewVar===null?' previewing':''),`Principal<button class="eye${previewVar===null?' on':''}" data-previewvar="main" title="Ver a imagem principal no preview">👁</button>`);
+    g.append(mainHd);
     S.variations.forEach((v,i)=>{
-      const it=el('div','feat-item');
-      const hd=el('div','feat-head',`Variação ${i+1}<button class="del" data-delvar="${i}">×</button>`);
+      const it=el('div','feat-item'+(previewVar===i?' previewing':''));
+      const hd=el('div','feat-head',`Variação ${i+1}<button class="eye${previewVar===i?' on':''}" data-previewvar="${i}" ${v.img?'':'disabled'} title="Ver esta variação no preview">👁</button><button class="del" data-delvar="${i}">×</button>`);
       const lab=el('input','inp');lab.value=v.name;lab.placeholder='Nome (ex: Cinza)';lab.style.marginBottom='6px';
       lab.oninput=()=>{v.name=lab.value;updateExportLabel();};
       const drop=el('div','drop'+(v.img?' has':''));
       drop.dataset.varIdx=i;
       drop.innerHTML=v.img?`<img src="${v.img}"><div class="rm" data-rmvar="${i}">remover</div>`:'📷 Enviar foto desta variação';
       it.append(hd,lab,drop);
+      const colorRow=el('div');colorRow.style.marginTop='7px';
+      colorRow.append(pick('Cor de acento desta variação',v.accentC||mainAcc(),val=>{v.accentC=val;render();},()=>{v.accentC=null;render();controls();}));
+      it.append(colorRow);
       g.append(it);
     });
     if(S.variations.length===0)g.append(el('div','hint','Nenhuma variação adicionada ainda.'));
@@ -507,22 +626,23 @@ function bindUI(){
     dp.ondrop=e=>{e.preventDefault();dp.style.borderColor='';const f=e.dataTransfer.files[0];if(f)readImg(f,x=>{S.paletteColors[i].img=x;controls();render();});};
   });
   document.querySelectorAll('[data-rmpal]').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.rmpal;S.paletteColors[i].img=null;controls();render();});
-  const addVar=$('#addVar');if(addVar)addVar.onclick=()=>{S.variations.push({id:Date.now()+Math.random(),name:'Variação '+(S.variations.length+1),img:null});controls();};
-  document.querySelectorAll('[data-delvar]').forEach(b=>b.onclick=e=>{e.stopPropagation();S.variations.splice(+b.dataset.delvar,1);controls();});
+  const addVar=$('#addVar');if(addVar)addVar.onclick=()=>{S.variations.push({id:Date.now()+Math.random(),name:'Variação '+(S.variations.length+1),img:null,accentC:null});controls();renderMoldeTabs();};
+  document.querySelectorAll('[data-delvar]').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.delvar;S.variations.splice(i,1);if(previewVar===i)previewVar=null;else if(previewVar!=null&&previewVar>i)previewVar--;controls();renderMoldeTabs();});
+  document.querySelectorAll('[data-previewvar]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(b.disabled)return;previewVar=b.dataset.previewvar==='main'?null:+b.dataset.previewvar;render();controls();});
   document.querySelectorAll('[data-var-idx]').forEach(dp=>{
     const i=+dp.dataset.varIdx;
     dp.onclick=e=>{if(e.target.dataset.rmvar!==undefined)return;varFileTarget=i;$('#fileVariation').click();};
     dp.ondragover=e=>{e.preventDefault();dp.style.borderColor='var(--brass)';};
     dp.ondragleave=()=>dp.style.borderColor='';
-    dp.ondrop=e=>{e.preventDefault();dp.style.borderColor='';const f=e.dataTransfer.files[0];if(f)readImg(f,x=>{S.variations[i].img=x;controls();});};
+    dp.ondrop=e=>{e.preventDefault();dp.style.borderColor='';const f=e.dataTransfer.files[0];if(f)readImg(f,x=>{S.variations[i].img=x;controls();render();renderMoldeTabs();});};
   });
-  document.querySelectorAll('[data-rmvar]').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.rmvar;S.variations[i].img=null;controls();});
+  document.querySelectorAll('[data-rmvar]').forEach(b=>b.onclick=e=>{e.stopPropagation();const i=+b.dataset.rmvar;S.variations[i].img=null;if(previewVar===i)previewVar=null;controls();render();renderMoldeTabs();});
 }
 $('#fileMain').onchange=e=>{const f=e.target.files[0];if(f)readImg(f,d=>{S.bg=d;controls();render();});e.target.value='';};
 let palFileTarget=null;
 $('#filePalette').onchange=e=>{const f=e.target.files[0];if(f&&palFileTarget!=null){const idx=palFileTarget;readImg(f,d=>{S.paletteColors[idx].img=d;controls();render();});}e.target.value='';palFileTarget=null;};
 let varFileTarget=null;
-$('#fileVariation').onchange=e=>{const f=e.target.files[0];if(f&&varFileTarget!=null){const idx=varFileTarget;readImg(f,d=>{S.variations[idx].img=d;controls();});}e.target.value='';varFileTarget=null;};
+$('#fileVariation').onchange=e=>{const f=e.target.files[0];if(f&&varFileTarget!=null){const idx=varFileTarget;readImg(f,d=>{S.variations[idx].img=d;controls();render();renderMoldeTabs();});}e.target.value='';varFileTarget=null;};
 
 /* ========== DRAG-TO-PAN + SCROLL-TO-ZOOM ========== */
 let _pan=false,_px=0,_py=0,_bx=0,_by=0;
@@ -542,39 +662,87 @@ stage.addEventListener('pointermove',e=>{
 stage.addEventListener('pointerup',()=>{if(!_pan)return;_pan=false;stage.style.cursor=S.bg?'grab':'default';});
 stage.addEventListener('wheel',e=>{
   if(!S.bg)return;e.preventDefault();
-  S.bgZoom=Math.max(100,Math.min(300,S.bgZoom+(e.deltaY>0?-10:10)));
+  S.bgZoom=Math.max(30,Math.min(300,S.bgZoom+(e.deltaY>0?-10:10)));
   bgApply();render();syncSliders();
 },{passive:false});
 function syncSliders(){const z=$('#sZ'),zv=$('#sZV'),x=$('#sX'),xv=$('#sXV'),y=$('#sY'),yv=$('#sYV');if(z){z.value=S.bgZoom;zv.textContent=S.bgZoom;}if(x){x.value=Math.round(S.bgX);xv.textContent=Math.round(S.bgX);}if(y){y.value=Math.round(S.bgY);yv.textContent=Math.round(S.bgY);}}
 
 /* ========== BG APPLY — uses real <img> for WYSIWYG export ========== */
+/* Modo espelho: em vez de um <img> só, monta um mosaico 3x3 da mesma imagem
+   (as 8 vizinhas espelhadas horizontal/verticalmente) e aplica o pan/zoom no
+   mosaico inteiro — assim, quando a imagem sai do enquadro, o que aparece na
+   borda é o reflexo dela mesma, não fundo branco. O deslocamento máximo (±80%)
+   cabe dentro do anel de vizinhas, então nunca "acaba" o mosaico. */
 function bgApply(){
   const wrap=$('#stageBg');
   if(!S.bg){wrap.innerHTML='';stage.style.cursor='default';return;}
-  let img=wrap.querySelector('img');
-  if(!img){img=document.createElement('img');wrap.appendChild(img);}
-  if(img.getAttribute('src')!==S.bg) img.src=S.bg;
-  img.style.objectPosition='50% 50%';
-  img.style.transformOrigin='50% 50%';
-  const dx=(S.bgX-50)/100*160,dy=(S.bgY-50)/100*160;
-  img.style.transform=`translate(${dx}%,${dy}%) scale(${S.bgZoom/100})`;
+  const[stW,stH]=RATIOS[S.ratio];
+  const dxPx=(S.bgX-50)/100*1.6*stW, dyPx=(S.bgY-50)/100*1.6*stH;
+  const flip=S.bgFlipX?' scaleX(-1)':'';
+  const tf=`translate(${dxPx}px,${dyPx}px) scale(${S.bgZoom/100})${flip}`;
+
+  if(S.bgMirror){
+    let grid=wrap.querySelector('#bgMirrorGrid');
+    if(!grid||wrap.querySelector('img:not(#bgMirrorGrid img)')){
+      wrap.innerHTML='';
+      grid=document.createElement('div'); grid.id='bgMirrorGrid';
+      grid.style.cssText=`position:absolute;left:${-stW}px;top:${-stH}px;width:${stW*3}px;height:${stH*3}px;transform-origin:50% 50%`;
+      /* ladrilhos posicionados em px inteiros (não %/1fr) com 1px de sobreposição,
+         pra evitar a fresta branca de arredondamento de subpixel entre eles */
+      const flips=['scaleX(-1) scaleY(-1)','scaleY(-1)','scaleX(-1) scaleY(-1)','scaleX(-1)','none','scaleX(-1)','scaleX(-1) scaleY(-1)','scaleY(-1)','scaleX(-1) scaleY(-1)'];
+      let i=0;
+      for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+        const im=document.createElement('img');
+        im.style.cssText=`position:absolute;display:block;left:${c*stW-1}px;top:${r*stH-1}px;width:${stW+2}px;height:${stH+2}px;object-fit:cover;object-position:50% 50%;transform:${flips[i++]}`;
+        grid.appendChild(im);
+      }
+      wrap.appendChild(grid);
+    }
+    const src=bgSrc();
+    grid.querySelectorAll('img').forEach(im=>{ if(im.getAttribute('src')!==src) im.src=src; });
+    grid.style.transform=tf;
+  } else {
+    const src=bgSrc();
+    let img=wrap.querySelector('img');
+    if(!img||wrap.querySelector('#bgMirrorGrid')){ wrap.innerHTML=''; img=document.createElement('img'); wrap.appendChild(img); }
+    if(img.getAttribute('src')!==src) img.src=src;
+    img.style.objectPosition='50% 50%';
+    img.style.transformOrigin='50% 50%';
+    img.style.transform=tf;
+  }
   stage.style.cursor=_pan?'grabbing':'grab';
 }
 
 function fit(){const[w,h]=RATIOS[S.ratio];const st=$('#stage');st.style.width=w+'px';st.style.height=h+'px';st.style.fontSize=(w/1080*10*S.textScale/100)+'px';const v=$('#stageView').getBoundingClientRect();const s=Math.min((v.width-64)/w,(v.height-64)/h);const sc=$('#scaler');sc.style.left=((v.width-w*s)/2)+'px';sc.style.top=((v.height-h*s)/2)+'px';sc.style.transform=`scale(${s})`;}
 
-/* glass panel — uses background-image (blurred, so minor position diffs invisible) */
+/* glass panel — replica exata do #stageBg (mesmo mosaico de reflexo/fundo branco
+   fora do enquadro), só que embrulhada num container com filter:blur — assim o
+   painel de vidro sempre embaça o MESMO conteúdo que aparece atrás dele. */
 function glass(rect,isLiquid){
   const st=`left:${rect.l||0};top:${rect.t||0};width:${rect.w||'100%'};height:${rect.h||'100%'}`;
   const liq=isLiquid?' liquid':'';
   if(!S.bg)return`<div class="glassL${liq}" style="${st}"><div class="gt" style="background:rgba(20,20,22,.5)"></div></div>`;
   const t=THEMES[S.theme];const dark=S.scrimColor==='dark';const tint=dark?t.gtD:t.gtL;const br=dark?.72:1.14;
-  /* glass bg: full-stage-size element positioned to align with stage bg, then clipped by parent overflow:hidden */
   const[cw,ch]=RATIOS[S.ratio];
   const warp=isLiquid?'url(#glassWarp) ':'';
-  const gbSt=`left:${rect.l?'-'+rect.l:'0'};top:${rect.t?'-'+rect.t:'0'};width:${cw}px;height:${ch}px;background-image:url(${S.bg});background-size:cover;background-position:${S.bgX}% ${S.bgY}%;transform:scale(${(S.bgZoom/100)*(isLiquid?1.03:1)});transform-origin:${S.bgX}% ${S.bgY}%;filter:${warp}blur(${S.blur}px) saturate(1.35) brightness(${br})`;
+  const gbWrapSt=`left:${rect.l?'-'+rect.l:'0'};top:${rect.t?'-'+rect.t:'0'};width:${cw}px;height:${ch}px;background:#fff;filter:${warp}blur(${S.blur}px) saturate(1.35) brightness(${br})`;
+  const dxPx=(S.bgX-50)/100*1.6*cw, dyPx=(S.bgY-50)/100*1.6*ch;
+  const flip=S.bgFlipX?' scaleX(-1)':'';
+  const tf=`translate(${dxPx}px,${dyPx}px) scale(${(S.bgZoom/100)*(isLiquid?1.03:1)})${flip}`;
+  const src=bgSrc();
+  let inner;
+  if(S.bgMirror){
+    const flips=['scaleX(-1) scaleY(-1)','scaleY(-1)','scaleX(-1) scaleY(-1)','scaleX(-1)','none','scaleX(-1)','scaleX(-1) scaleY(-1)','scaleY(-1)','scaleX(-1) scaleY(-1)'];
+    let tiles='';let i=0;
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+      tiles+=`<img src="${src}" style="position:absolute;left:${c*cw-1}px;top:${r*ch-1}px;width:${cw+2}px;height:${ch+2}px;object-fit:cover;object-position:50% 50%;transform:${flips[i++]}">`;
+    }
+    inner=`<div style="position:absolute;left:${-cw}px;top:${-ch}px;width:${cw*3}px;height:${ch*3}px;transform:${tf};transform-origin:50% 50%">${tiles}</div>`;
+  } else {
+    inner=`<img src="${src}" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform:${tf};transform-origin:50% 50%">`;
+  }
   return`<div class="glassL${liq}" style="${st}">
-    <div class="gb" style="${gbSt}"></div>
+    <div class="gb" style="${gbWrapSt}">${inner}</div>
     <div class="gt" style="background:${tint}"></div></div>`;
 }
 
@@ -713,6 +881,15 @@ function render(){
   if(T==='hairline')bindHairDrag();
   if(T==='palette')bindPaletteDrag();
   if(T==='editorial')fitEditorialPanel();
+  syncMoldeBarColors();
+}
+/* Mantém o mostrador de cor da barra de moldes em dia — S.accentC pode mudar
+   por vários caminhos (picker da Estética, troca de tema, troca de molde,
+   reset "tema"...) e nem todos passavam por renderMoldeTabs(); em vez de
+   remendar cada ponto, sincroniza aqui, toda vez que a tela é redesenhada. */
+function syncMoldeBarColors(){
+  const inpP=document.getElementById('moldeAccentP');
+  if(inpP)inpP.value=mainAcc();
 }
 /* Auto-shrinks the editorial text block to fit its panel instead of overflowing when copy/features grow */
 function fitEditorialPanel(){
@@ -826,42 +1003,81 @@ function sanitizeVarName(s){
   const noAccents=(s||'variacao').normalize('NFD').replace(/\p{M}/gu,'');
   return noAccents.replace(/[^a-zA-Z0-9-]+/g,'_').replace(/^_+|_+$/g,'')||'variacao';
 }
-$('#export').onclick=async()=>{
-  if(!S.bg){alert('Envie a foto do produto primeiro.');return;}
-  const btn=$('#export');
-  if(btn.disabled)return;
-  const lab=btn.textContent;btn.disabled=true;btn.style.opacity=.6;btn.style.pointerEvents='none';
-  /* ensure fonts are preloaded */
+/* Exporta as variações do molde ATUALMENTE carregado em S. moldePrefix (opcional)
+   entra no nome do arquivo — usado pelo "Exportar todos os moldes" pra diferenciar
+   os PNGs de cada molde. */
+async function exportCurrentVariants(moldePrefix,onProgress){
+  if(!S.bg)return;
   if(!_fontReady)await preloadFonts();
   const stg=$('#stage'),sc=$('#scaler'),tf=sc.style.transform;
   sc.style.transform='scale(1)';
-  const variants=activeVariants()||[{name:null,img:S.bg}];
-  const originalBg=S.bg;
+  const variants=activeVariants()||[{name:null,img:S.bg,accentC:S.accentC}];
+  const originalBg=S.bg,originalAccent=S.accentC;
+  const originalPreviewVar=previewVar;previewVar=null;
   try{
     await document.fonts.ready;
     for(let i=0;i<variants.length;i++){
       const variant=variants[i];
-      btn.textContent=variants.length>1?`Gerando ${i+1}/${variants.length}…`:'Gerando…';
-      if(variant.img!==S.bg){S.bg=variant.img;bgApply();render();}
+      if(onProgress)onProgress(i+1,variants.length);
+      let changed=false;
+      if(variant.img!==S.bg){S.bg=variant.img;changed=true;}
+      if(variant.accentC!==S.accentC){S.accentC=variant.accentC;changed=true;}
+      if(changed){bgApply();render();}
       await new Promise(r=>setTimeout(r,150));
       const opts={pixelRatio:2,cacheBust:true,skipAutoScale:true};
       if(_fontCSS) opts.fontEmbedCSS=_fontCSS;
       const url=await htmlToImage.toPng(stg,opts);
       const a=document.createElement('a');
-      const suffix=variant.name?`_${sanitizeVarName(variant.name)}`:'';
-      a.download=`drossi_${S.template}${suffix}_${S.ratio.replace(':','x')}.png`;a.href=url;a.click();
+      const varSuffix=variant.name?`_${sanitizeVarName(variant.name)}`:'';
+      const moldeSuffix=moldePrefix?`_${sanitizeVarName(moldePrefix)}`:'';
+      a.download=`drossi_${S.template}${moldeSuffix}${varSuffix}_${S.ratio.replace(':','x')}.png`;a.href=url;a.click();
       if(i<variants.length-1)await new Promise(r=>setTimeout(r,300));
     }
+  }finally{
+    previewVar=originalPreviewVar;
+    S.bg=originalBg;S.accentC=originalAccent;
+    bgApply();render();
+    sc.style.transform=tf;
+  }
+}
+$('#export').onclick=async()=>{
+  if(!S.bg){alert('Envie a foto do produto primeiro.');return;}
+  const btn=$('#export');
+  if(btn.disabled)return;
+  btn.disabled=true;btn.style.opacity=.6;btn.style.pointerEvents='none';
+  try{
+    await exportCurrentVariants(null,(i,n)=>{btn.textContent=n>1?`Gerando ${i}/${n}…`:'Gerando…';});
   }catch(err){alert('Falha ao exportar. Verifique a conexão.');console.error(err);}
-  if(S.bg!==originalBg){S.bg=originalBg;bgApply();render();}
-  sc.style.transform=tf;btn.disabled=false;btn.style.opacity='';btn.style.pointerEvents='';
+  btn.disabled=false;btn.style.opacity='';btn.style.pointerEvents='';
   updateExportLabel();
+};
+$('#exportAll').onclick=async()=>{
+  const btn=$('#exportAll');
+  if(btn.disabled)return;
+  saveActiveMolde();
+  if(!MOLDES.some(m=>m.state.bg)){alert('Nenhum molde tem foto enviada ainda.');return;}
+  const lab=btn.textContent;btn.disabled=true;btn.style.opacity=.6;btn.style.pointerEvents='none';
+  const originalActive=activeMolde;previewVar=null;
+  try{
+    for(let mi=0;mi<MOLDES.length;mi++){
+      const m=MOLDES[mi];
+      if(!m.state.bg)continue;
+      applyStateToS(m.state);controls();render();fit();
+      await new Promise(r=>setTimeout(r,50));
+      await exportCurrentVariants(m.name,(i,n)=>{btn.textContent=`${m.name}: ${i}/${n}…`;});
+      m.state=cloneState(S);
+    }
+  }catch(err){alert('Falha ao exportar. Verifique a conexão.');console.error(err);}
+  activeMolde=originalActive;
+  applyStateToS(MOLDES[activeMolde].state);
+  renderMoldeTabs();controls();render();fit();
+  btn.disabled=false;btn.textContent=lab;btn.style.opacity='';btn.style.pointerEvents='';
 };
 $('#ratio').onchange=e=>{S.ratio=e.target.value;fit();render();};
 function setPanel(open){$('#controls').classList.toggle('open',open);$('#panelScrim').classList.toggle('open',open);}
 $('#panelToggle').onclick=()=>setPanel(!$('#controls').classList.contains('open'));
 $('#panelScrim').onclick=()=>setPanel(false);
-document.querySelectorAll('#viewtabs button').forEach(b=>{b.onclick=()=>{document.querySelectorAll('#viewtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=b.dataset.view;$('#compose').style.display=v==='compose'?'grid':'none';$('#promptsView').style.display=v==='prompts'?'block':'none';$('#compose-tools').style.display=v==='compose'?'flex':'none';if(v==='compose')setTimeout(fit,10);};});
+document.querySelectorAll('#viewtabs button').forEach(b=>{b.onclick=()=>{document.querySelectorAll('#viewtabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const v=b.dataset.view;$('#compose').style.display=v==='compose'?'grid':'none';$('#promptsView').style.display=v==='prompts'?'block':'none';$('#compose-tools').style.display=v==='compose'?'flex':'none';$('#moldeBar').style.display=v==='compose'?'flex':'none';if(v==='compose')setTimeout(fit,10);};});
 
 const PROMPTS=[
  {tag:'Meta-prompt · Space',title:'Diretor de arte d Rossi',desc:'Cole como instrução do Space no Freepik. Depois escreva só o briefing curto.',
@@ -887,7 +1103,7 @@ function buildPrompts(){const v=$('#promptsView');v.innerHTML=`<h2>Prompts IA ·
  PROMPTS.forEach((p,i)=>{const c=el('div','pcard');c.innerHTML=`<div class="ph"><span class="tag">${p.tag}</span><b>${p.title}</b></div><p>${p.desc}</p><pre>${esc(p.body)}</pre><button class="btn copy" data-c="${i}">Copiar</button><div class="clear"></div>`;v.append(c);});
  v.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(PROMPTS[+b.dataset.c].body);b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar',1200);});}
 
-controls();buildPrompts();fit();render();
+controls();buildPrompts();fit();render();renderMoldeTabs();
 window.addEventListener('resize',fit);
 window.addEventListener('load',fit);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit).catch(()=>{});

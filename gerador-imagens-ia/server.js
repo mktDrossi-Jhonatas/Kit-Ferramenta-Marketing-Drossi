@@ -16,6 +16,7 @@ const MAGNIFIC_API_KEY = process.env.MAGNIFIC_API_KEY || '';
 const MAGNIFIC_FLOWS = {
   ambiente: process.env.MAGNIFIC_FLOW_ID_AMBIENTE || process.env.MAGNIFIC_FLOW_ID || '',
   cor_textura: process.env.MAGNIFIC_FLOW_ID_COR_TEXTURA || '',
+  substituir_produto: process.env.MAGNIFIC_FLOW_ID_SUBSTITUIR_PRODUTO || '',
 };
 const CREDIT_COST_PER_RUN = Number(process.env.CREDIT_COST_PER_RUN) || 87;
 const DEFAULT_CREDIT_LIMIT = process.env.DEFAULT_CREDIT_LIMIT === '' || process.env.DEFAULT_CREDIT_LIMIT == null
@@ -309,7 +310,7 @@ app.post('/credits/:ip/reset', (req, res) => {
   res.json({ ok: true, entry: { ip, ...entry } });
 });
 
-app.get(['/index.html', '/logs.html', '/catalogo.html', '/cor-textura.html', '/'], (req, res, next) => { logEvent({ event: 'visit', ip: getClientIp(req), file: req.path }); next(); });
+app.get(['/index.html', '/logs.html', '/catalogo.html', '/cor-textura.html', '/substituir-produto.html', '/'], (req, res, next) => { logEvent({ event: 'visit', ip: getClientIp(req), file: req.path }); next(); });
 app.use('/', express.static(process.cwd()));
 
 function getLocalIp() {

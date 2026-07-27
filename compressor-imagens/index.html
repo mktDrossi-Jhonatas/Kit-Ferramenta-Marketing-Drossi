@@ -414,6 +414,15 @@
       <input type="checkbox" id="autoDetectBg" checked style="accent-color:var(--indigo-600);width:15px;height:15px">
       Detectar fundo infinito e renomear
     </label>
+    <label style="display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--slate-500)">
+      Formato de saída:
+      <select id="outputFormat" style="border:1px solid var(--slate-200);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--slate-800);background:var(--surface);cursor:pointer">
+        <option value="auto">Automático</option>
+        <option value="jpeg">JPEG</option>
+        <option value="png">PNG</option>
+        <option value="webp">WEBP</option>
+      </select>
+    </label>
     <div class="spacer"></div>
     <button id="btnClearAll" class="btn btn-ghost">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -447,6 +456,7 @@
       <li><span class="info-bullet"></span>O tamanho alvo é <strong>≈ 1 000 KB</strong> — nunca vai chegar a 200–300 KB.</li>
       <li><span class="info-bullet"></span>A resolução é reduzida para <strong>≈ 2 400 px</strong> no lado maior — nunca para 1 000 × 1 000.</li>
       <li><span class="info-bullet"></span>Imagens já dentro dos limites são <strong>marcadas como "sem alteração"</strong> e podem ser baixadas normalmente.</li>
+      <li><span class="info-bullet"></span>Use <strong>"Formato de saída"</strong> para converter todas as imagens pra JPEG, PNG ou WEBP — mesmo as que já estão dentro do limite de tamanho são convertidas se o formato pedido for diferente do original.</li>
       <li><span class="info-bullet"></span>Todo o processamento é feito <strong>localmente no seu navegador</strong> — nenhuma imagem é enviada.</li>
       <li><span class="info-bullet"></span>Clique no <strong>nome do card</strong> para renomear individualmente. Marque o <strong>checkbox</strong> em vários cards e use <em>Renomear selecionadas</em> para renomear em cadeia.</li>
       <li><span class="info-bullet"></span>Ao comprimir, a ferramenta detecta se a foto tem <strong>fundo infinito (branco)</strong> pelas bordas da imagem e renomeia automaticamente — as demais ficam como <strong>"Ambientada"</strong>. Renomeações manuais não são sobrescritas. Desative em <em>"Detectar fundo infinito e renomear"</em> se preferir.</li>
@@ -477,6 +487,7 @@
   let items      = [];          // ImageFile[]
   let selected   = new Set();  // ids
   const processing = new Set();
+  let outputFormat = 'auto';   // 'auto' | 'jpeg' | 'png' | 'webp'
 
   // ─── DOM ──────────────────────────────────────────────────────────────────
   const dropzone       = document.getElementById('dropzone');
@@ -497,6 +508,8 @@
   const btnCancelChain = document.getElementById('btnCancelChain');
   const btnClearAll    = document.getElementById('btnClearAll');
   const autoDetectBg   = document.getElementById('autoDetectBg');
+  const outputFormatEl = document.getElementById('outputFormat');
+  outputFormatEl.addEventListener('change', () => { outputFormat = outputFormatEl.value; });
 
   // ─── Dropzone ─────────────────────────────────────────────────────────────
   dropzone.addEventListener('click', () => fileInput.click());
@@ -594,19 +607,32 @@
     } catch (_) {}
   }
 
+  const FORMAT_MIME = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' };
+  function matchesOutputFormat(fileType) {
+    const norm = fileType === 'image/jpg' ? 'image/jpeg' : fileType;
+    return norm === FORMAT_MIME[outputFormat];
+  }
+  function resolveMime(item, needsSize) {
+    if (outputFormat !== 'auto') return FORMAT_MIME[outputFormat];
+    return (item.file.type === 'image/png' && !needsSize) ? 'image/png' : 'image/jpeg';
+  }
+
   async function compressImage(item) {
     const img = await loadImage(item.previewUrl);
-    const needsDim = Math.max(img.naturalWidth, img.naturalHeight) > MAX_DIM;
-    const needsSize = item.originalSize > MAX_SIZE_BYTES;
-    if (!needsDim && !needsSize) return null;
-    const mime = (item.file.type === 'image/png' && !needsSize) ? 'image/png' : 'image/jpeg';
+    const needsDim    = Math.max(img.naturalWidth, img.naturalHeight) > MAX_DIM;
+    const needsSize   = item.originalSize > MAX_SIZE_BYTES;
+    const needsFormat = outputFormat !== 'auto' && !matchesOutputFormat(item.file.type);
+    if (!needsDim && !needsSize && !needsFormat) return null;
+    const mime = resolveMime(item, needsSize);
     const { width: tw, height: th } = calcDimensions(img.naturalWidth, img.naturalHeight);
     const canvas = document.createElement('canvas');
     canvas.width = tw; canvas.height = th;
     const ctx = canvas.getContext('2d');
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, 0, 0, tw, th);
-    if (!needsSize) return { blob: await canvasToBlob(canvas, mime, QUALITY_START), width: tw, height: th };
+    // PNG é sem perda — o parâmetro de qualidade não reduz o tamanho, então
+    // não faz sentido tentar o loop de qualidade nesse formato.
+    if (!needsSize || mime === 'image/png') return { blob: await canvasToBlob(canvas, mime, QUALITY_START), width: tw, height: th };
     let quality = QUALITY_START, blob = await canvasToBlob(canvas, mime, quality);
     while (blob.size > TARGET_SIZE_BYTES && quality > QUALITY_FLOOR) {
       quality = Math.max(quality - QUALITY_STEP, QUALITY_FLOOR);
@@ -644,7 +670,11 @@
   // ─── Download ─────────────────────────────────────────────────────────────
   function getFilename(item) {
     const base = (item.customName || item.originalName).replace(/\.[^.]+$/, '');
-    const ext  = (item.compressedBlob && item.compressedBlob.type === 'image/png') ? 'png' : 'jpg';
+    let ext = 'jpg';
+    if (item.compressedBlob) {
+      if (item.compressedBlob.type === 'image/png') ext = 'png';
+      else if (item.compressedBlob.type === 'image/webp') ext = 'webp';
+    }
     return `${base}_comprimido.${ext}`;
   }
 
