@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estrutura das Pastas</title>
+<style>
+:root{--bg:#f3f3f2;--sf:#fff;--sf2:#ececea;--bd:#dcdcd9;--tx:#1f1f20;--mu:#6b6b6e;--ac:#9b3b45;--ok:#2f7a4d;--wa:#a36a14}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1c1d;--sf:#252526;--sf2:#2e2e30;--bd:#3a3a3d;--tx:#ececec;--mu:#9a9a9f;--ac:#c2646e;--ok:#5fbf86;--wa:#d9a24a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif;padding:24px 28px 60px}
+h1{margin:0 0 4px;font-size:20px}.sub{color:var(--mu);margin:0 0 16px;font-size:13px}.sub code{background:var(--sf2);padding:1px 5px;border-radius:4px}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input,button{font:inherit;color:inherit}input{padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);min-width:260px}
+button{border:1px solid var(--bd);background:var(--sf);border-radius:8px;padding:7px 12px;cursor:pointer;transition:.15s}button:hover{border-color:var(--ac)}
+.leg{display:flex;gap:14px;color:var(--mu);font-size:12.5px;margin-left:auto}.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.arv{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 16px}
+details{margin-left:18px;border-left:1px dashed var(--bd);padding-left:12px}.arv>details{margin-left:0;border:0;padding:0}
+summary{cursor:pointer;padding:4px 0;display:flex;gap:8px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:6px;height:6px;border-right:1.8px solid var(--mu);border-bottom:1.8px solid var(--mu);transform:rotate(-45deg);transition:transform .15s;flex:none;margin-right:2px}
+details[open]>summary::before{transform:rotate(45deg)}
+.n{font-weight:600}.niv{font-size:10.5px;color:var(--mu);border:1px solid var(--bd);border-radius:4px;padding:0 5px}
+.cnt{margin-left:auto;color:var(--mu);font-size:12px}
+.falta{color:var(--wa)}
+.pr{display:flex;gap:8px;align-items:center;padding:4px 8px;margin-left:18px;border-radius:8px;font-size:13px}
+.pr:hover{background:var(--sf2)}.pr a{color:inherit;text-decoration:none;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pr a:hover{color:var(--ac)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--bd)}.dot.ok{background:var(--ok)}.dot.pl{background:var(--wa)}
+.arq{margin-left:18px;color:var(--mu);font-size:12px;padding:1px 8px;font-family:Consolas,monospace}
+.tag{font-size:10.5px;border:1px solid var(--bd);border-radius:4px;padding:0 4px;color:var(--mu)}
+.vazio{color:var(--mu);padding:20px;text-align:center}
+</style>
+</head>
+<body>
+<h1 id="tit">Estrutura das pastas</h1>
+<p class="sub">Padrão do servidor, mas guardado <b>só aqui no computador</b>: <code>Tipo / Modelo / Base / Tecido / Cor</code>. Nada é enviado ao FTP.<br>Raiz: <code id="raiz"></code></p>
+<div class="barra"><input id="q" placeholder="Buscar pasta ou produto"><button id="abrir">Expandir tudo</button><button id="fechar">Recolher tudo</button><button id="rec">Atualizar</button>
+<span class="leg"><span><i style="background:var(--ok)"></i>pasta criada no disco</span><span><i style="background:var(--wa)"></i>ainda não existe no disco</span></span></div>
+<div class="arv" id="arv"></div>
+<script src="/chute.js"></script>
+<script>
+const PROJ=new URLSearchParams(location.search).has('projecao'),EMB=window!==window.top;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sem=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const NIV=['Tipo','Modelo','Base','Tecido','Cor'];
+const nomePasta=s=>sem(s).replace(/[<>:"/\\|?*]/g,' ').replace(/\s+/g,' ').trim().replace(/[. ]+$/,'');
+let D=null,aberto=new Set();
+
+function montar(){
+  const raiz={f:{},p:[],disco:false,arq:[]};
+  // 1) o que existe no disco
+  const andar=(no,d)=>{if(!d)return;no.disco=true;no.arq=d.arquivos||[];for(const [n,v] of Object.entries(d.filhos||{})){const f=no.f[n]??={f:{},p:[],disco:false,arq:[]};andar(f,v)}};
+  andar(raiz,D.disco);
+  // 2) o que está planejado pelos produtos identificados
+  let semId=0;
+  D.produtos.forEach(p=>{let i=p.ident;p.palpite=false;if(!i||!i.tipo){if(!PROJ){semId++;return}i=chuteProduto({nome:p.titulo,aba:p.aba});p.palpite=true}
+    // com variações no anúncio, cada cor vira uma pasta; o produto aparece em todas
+    const cores=(p.cores&&p.cores.length)?p.cores.map(c=>c.cor):[i.cor];
+    cores.forEach(cor=>{let n=raiz;[i.tipo,i.modelo,i.base,i.tecido,cor].forEach(c=>{const nome=nomePasta(c)||'(falta)';n=n.f[nome]??={f:{},p:[],disco:false,arq:[]}});n.p.push(p)})});
+  return{raiz,semId};
+}
+function conta(n){let a=n.arq.length,p=n.p.length;for(const f of Object.values(n.f)){const c=conta(f);a+=c.a;p+=c.p}return{a,p}}
+function html(n,niv,caminho){
+  return Object.entries(n.f).sort((a,b)=>a[0].localeCompare(b[0],'pt')).map(([nome,v])=>{
+    const c=conta(v),id=caminho+'/'+nome,q=$('#q').value.trim().toLowerCase();
+    const casa=!q||sem(id+JSON.stringify(v.p.map(p=>p.titulo))).toLowerCase().includes(sem(q));
+    if(!casa)return'';
+    const prods=v.p.map(p=>`<div class="pr"><i class="dot ${p.etapas&&Object.keys(p.etapas).length&&['fotos','ident','fundo','detalhes','croqui'].every(k=>p.etapas[k]==='aprovado')?'ok':''}"></i><a href="/#${p.id}" target="${EMB?'_top':'_blank'}" title="Abrir no site">${esc(p.titulo)}</a><span class="tag">${p.aba} · ${p.ref}${p.kit?' · kit':''}</span>${p.palpite?'<span class="tag" style="color:var(--wa);border-color:var(--wa)">palpite</span>':'<span class="tag" style="color:var(--ok);border-color:var(--ok)">confirmado</span>'}</div>`).join('');
+    const arq=v.arq.map(a=>`<div class="arq">${esc(a)}</div>`).join('');
+    return`<details data-id="${esc(id)}" ${aberto.has(id)||q?'open':''}><summary><i class="dot ${v.disco?'ok':'pl'}"></i><span class="n ${nome==='(falta)'?'falta':''}">${esc(nome)}</span><span class="niv">${NIV[niv]||'Arquivos'}</span><span class="cnt">${c.p?c.p+' produto(s)':''}${c.p&&c.a?' · ':''}${c.a?c.a+' arquivo(s)':''}</span></summary>${html(v,niv+1,id)}${prods}${arq}</details>`}).join('');
+}
+function pintar(){
+  const {raiz,semId}=montar();const h=html(raiz,0,'');
+  $('#arv').innerHTML=(h||'<div class="vazio">Nada ainda. Preencha a etapa 2 de um produto no site para ele aparecer aqui.</div>')+(semId?`<div class="vazio" style="padding-top:10px">${semId} produtos ainda sem identificação</div>`:'');
+  $('#arv').querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{d.open?aberto.add(d.dataset.id):aberto.delete(d.dataset.id)}));
+}
+async function carregar(){D=await (await fetch('/api/estrutura')).json();$('#raiz').textContent=D.raiz;pintar()}
+$('#q').oninput=pintar;$('#rec').onclick=carregar;
+$('#abrir').onclick=()=>{document.querySelectorAll('#arv details').forEach(d=>{d.open=true;aberto.add(d.dataset.id)})};
+$('#fechar').onclick=()=>{aberto.clear();document.querySelectorAll('#arv details').forEach(d=>d.open=false)};
+if(PROJ)$('#tit').textContent='Como a estrutura vai ficar (projeção)';
+carregar();setInterval(()=>{if(!document.hidden&&!$('#q').value)carregar()},8000);
+</script>
+</body>
+</html>

@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Correção de Fotos Antigas</title>
+<style>
+:root{--bg:#f3f3f2;--sf:#fff;--sf2:#ececea;--bd:#dcdcd9;--tx:#1f1f20;--mu:#6b6b6e;--ac:#9b3b45;--ac2:#7d2e37;--ok:#2f7a4d;--wa:#a36a14;--er:#a32d3a;--sh:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.05)}
+@media(prefers-color-scheme:dark){:root:not([data-t=l]){--bg:#1c1c1d;--sf:#252526;--sf2:#2e2e30;--bd:#3a3a3d;--tx:#ececec;--mu:#9a9a9f;--ac:#c2646e;--ac2:#d27882;--ok:#5fbf86;--wa:#d9a24a;--er:#e0707c;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}}
+:root[data-t=d]{--bg:#1c1c1d;--sf:#252526;--sf2:#2e2e30;--bd:#3a3a3d;--tx:#ececec;--mu:#9a9a9f;--ac:#c2646e;--ac2:#d27882;--ok:#5fbf86;--wa:#d9a24a;--er:#e0707c;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif;display:flex}
+button,input,select,textarea{font:inherit;color:inherit}
+svg.i{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;flex:none}
+
+/* ── lista (esquerda) ── */
+aside.esq{width:290px;flex:none;background:var(--sf);border-right:1px solid var(--bd);display:flex;flex-direction:column;height:100vh}
+aside h1{font-size:15px;margin:0;padding:16px 16px 2px}
+aside .sub{padding:0 16px 12px;color:var(--mu);font-size:12px}
+.tabs{display:flex;gap:4px;margin:0 12px 8px;padding:3px;background:var(--sf2);border-radius:10px}
+.tabs button{flex:1;border:0;background:none;border-radius:8px;padding:6px 6px;cursor:pointer;transition:.15s;font-size:12.5px;color:var(--mu)}
+.tabs button.on{background:var(--sf);color:var(--tx);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#busca{margin:0 12px 8px;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--sf2)}
+.filtro{display:flex;gap:6px;padding:0 12px 8px;font-size:12px}
+.filtro button{border:1px solid var(--bd);background:none;border-radius:999px;padding:2px 10px;cursor:pointer;color:var(--mu)}
+.filtro button.on{border-color:var(--ac);color:var(--ac);background:var(--sf2)}
+#lista{overflow:auto;flex:1;padding:0 8px 12px}
+.it{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px;cursor:pointer;transition:background .15s}
+.it:hover{background:var(--sf2)}.it.on{background:var(--sf2);box-shadow:inset 3px 0 0 var(--ac)}
+.it b{display:block;font-weight:600;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it small{color:var(--mu);display:flex;gap:6px;align-items:center;margin-top:3px}
+.dots{display:inline-flex;gap:3px;margin-left:auto}.dot{width:8px;height:8px;border-radius:50%;background:var(--bd)}
+.dot.ok{background:var(--ok)}.dot.aj{background:var(--wa)}.dot.pd{background:var(--ac)}
+.leg{padding:8px 14px;border-top:1px solid var(--bd);font-size:11px;color:var(--mu);display:flex;gap:10px;flex-wrap:wrap}
+.leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.tag{font-size:10.5px;border:1px solid var(--bd);border-radius:4px;padding:0 4px;color:var(--mu)}
+
+/* ── centro ── */
+main{flex:1;overflow:auto;height:100vh;padding:22px 28px 80px}
+.cont{max-width:1020px;margin:0 auto}
+.vazio{color:var(--mu);margin-top:20vh;text-align:center}
+.topo{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.topo h2{margin:0 0 4px;font-size:19px;line-height:1.25}
+.meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;color:var(--mu);font-size:12.5px}
+.meta a{color:var(--ac);text-decoration:none}
+.tb{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--bd);background:var(--sf);border-radius:8px;padding:7px 12px;cursor:pointer;transition:.15s;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--tx);white-space:nowrap}
+.btn:hover{border-color:var(--ac)}.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}.btn.pri:hover{background:var(--ac2)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn[disabled]{opacity:.5;pointer-events:none}.btn.sm{padding:5px 9px;font-size:12.5px}
+.menu{position:relative}.menu>summary{list-style:none}.menu>summary::-webkit-details-marker{display:none}
+.menu .pop{position:absolute;right:0;top:calc(100% + 6px);z-index:25;min-width:270px;background:var(--sf);border:1px solid var(--bd);border-radius:10px;box-shadow:var(--sh);padding:6px;display:grid;gap:2px}
+.menu .pop button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:6px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.menu .pop button:hover{background:var(--sf2)}.menu .pop button[disabled]{opacity:.45;pointer-events:none}.menu .pop small{color:var(--mu);margin-left:auto}
+.menu .pop hr{border:0;border-top:1px solid var(--bd);margin:4px 0;width:100%}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));margin:16px 0;background:var(--sf);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.st{display:flex;gap:8px;align-items:center;padding:10px 8px;cursor:pointer;border-right:1px solid var(--bd);transition:background .15s;min-width:0}
+.st:last-child{border-right:0}.st:hover{background:var(--sf2)}.st.on{background:var(--sf2);box-shadow:inset 0 -3px 0 var(--ac)}
+.st .nn{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.5px solid var(--bd);color:var(--mu)}
+.st .nn.ok{background:var(--ok);border-color:var(--ok);color:#fff}.st .nn.aj{border-color:var(--wa);color:var(--wa)}.st .nn.pd{border-color:var(--ac);color:var(--ac)}
+.st b{display:block;font-size:12.5px;font-weight:600;line-height:1.2}
+.st small{display:block;color:var(--mu);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st small.ok{color:var(--ok)}.st small.aj{color:var(--wa)}.st small.pd{color:var(--ac)}
+
+/* cartões */
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:18px;box-shadow:var(--sh);animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card h3{margin:0 0 2px;font-size:16px}.card p.d{margin:0 0 14px;color:var(--mu)}
+.sec{margin:20px 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);display:flex;align-items:center;gap:8px}
+.sec::after{content:"";flex:1;border-top:1px solid var(--bd)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.foto{position:relative;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--sf2)}
+.foto img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;cursor:zoom-in}
+.foto .c{padding:8px;display:grid;gap:6px}.foto .n{font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;gap:6px}
+.sel2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sel2 select{font-size:12px;padding:6px 5px;min-width:0}
+.ibs{position:absolute;top:6px;right:6px;display:flex;gap:4px;z-index:2}
+.ib{width:30px;height:30px;border-radius:8px;border:1px solid var(--bd);background:var(--sf);display:grid;place-items:center;cursor:pointer;color:var(--tx);text-decoration:none;padding:0}
+.ib:hover{border-color:var(--ac);color:var(--ac)}
+select,input[type=text],textarea{width:100%;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--sf2)}
+textarea{min-height:84px;resize:vertical}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.f2 label{font-size:12px;color:var(--mu);display:grid;gap:4px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);align-items:center}
+.rod{margin-top:20px;padding-top:14px;border-top:1px solid var(--bd);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rod details{flex:1;min-width:240px}.rod summary{cursor:pointer;color:var(--mu);font-size:12.5px;padding:7px 0}.rod details[open] summary{color:var(--tx)}
+.rod .bts{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.desc{white-space:pre-wrap;max-height:300px;overflow:auto;background:var(--sf2);border-radius:8px;padding:10px;font-size:12.5px}
+.caminho{font-family:JetBrains Mono,Consolas,monospace;font-size:12.5px;background:var(--sf2);padding:8px 10px;border-radius:8px;word-break:break-all}
+.aviso{border-left:3px solid var(--wa);background:var(--sf2);padding:8px 10px;border-radius:6px;margin:8px 0;font-size:12.5px}
+.aviso.er{border-color:var(--er)}.aviso.ok{border-color:var(--ok)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;display:grid;gap:6px;max-width:min(92vw,520px)}
+#toast .aviso{margin:0;background:var(--sf);box-shadow:var(--sh);border:1px solid var(--bd);border-left-width:3px;animation:ent .2s}
+.res{border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:10px;background:var(--sf)}
+.res .rh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.res .rh .ok{color:var(--ok)}.res .rh .er{color:var(--er)}
+.badge{font-size:11.5px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--sf2);border:1px solid var(--bd)}
+.badge.sel{background:var(--ok);border-color:var(--ok);color:#fff}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}.par figure{margin:0;position:relative}.par figcaption{font-size:12px;color:var(--mu);margin-bottom:4px;display:flex;justify-content:space-between;gap:6px}
+.par img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--bd);border-radius:8px;cursor:zoom-in;display:block}
+.par .fa{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.rec-lista{font-size:12px;color:var(--mu);margin-top:6px}
+.lin{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd);font-size:12.5px}.lin:last-child{border:0}.lin b{flex:1}
+dialog{border:1px solid var(--bd);border-radius:14px;background:var(--sf);color:var(--tx);box-shadow:var(--sh);max-width:min(92vw,560px);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.5)}dialog.studio{width:min(98vw,1500px);height:94vh;max-width:none;padding:0;overflow:hidden}dialog.studio[open]{display:flex;flex-direction:column}.sth{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--bd);flex-wrap:wrap}.sth span{color:var(--mu);font-size:12.5px}#stif{flex:1;border:0;width:100%;background:#0c0c0c}
+.mkw{position:relative;background:#fff}.mkw img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.mkov{position:absolute;inset:0;background:rgba(255,0,110,.5);pointer-events:none;-webkit-mask-image:var(--m);mask-image:var(--m);-webkit-mask-mode:luminance;mask-mode:luminance;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.mkt{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--bd)}.mkt label{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--mu)}.mkt .btn.on{border-color:var(--ac);color:var(--ac)}.mkt input[type=range]{width:110px}
+.mkv{position:relative;flex:1;overflow:hidden;background:repeating-conic-gradient(#2a2a2e 0 25%,#232326 0 50%) 0 0/20px 20px;touch-action:none}
+#mkst{position:absolute;left:0;top:0;transform-origin:0 0}#mkst canvas{position:absolute;left:0;top:0;image-rendering:auto}
+#mkcur{position:absolute;border:1.5px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.6);display:none;z-index:3}
+dialog.viewer{width:100vw;height:100vh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:rgba(8,8,10,.97);overflow:hidden}
+dialog.viewer .vz{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
+dialog.viewer .vz img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.5)}
+dialog.viewer .vzb{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(32,32,36,.92);border:1px solid #444;border-radius:12px;padding:6px;z-index:2}
+dialog.viewer .vzb button{border:0;background:#3a3a40;color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px}
+dialog.viewer .vzb button:hover{background:#505058}
+dialog.viewer .vzp{color:#ddd;font-size:12.5px;min-width:46px;text-align:center}
+dialog.amplo{max-width:min(94vw,920px);width:min(94vw,920px)}dialog.zoom{max-width:94vw;padding:8px;background:#fff}dialog.zoom img{max-width:90vw;max-height:88vh;display:block}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:g .8s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+
+.ck{display:inline-flex;gap:5px;align-items:center;border:1px solid var(--bd);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--mu)}.ck.ok{border-color:var(--ok);color:var(--ok)}
+.foto .pos{position:absolute;top:6px;left:6px;z-index:2;background:var(--ac);color:#fff;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12px;font-weight:600}
+.fa{display:flex;gap:6px;flex-wrap:wrap}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.pk label{position:relative;border:1px solid var(--bd);border-radius:8px;overflow:hidden;cursor:pointer;display:block;background:var(--sf2)}
+.pk label.off{opacity:.45;cursor:default}.pk img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;display:block}
+.pk input{position:absolute;top:6px;left:6px;width:18px;height:18px}.pk small{display:block;padding:4px 6px;font-size:11px;color:var(--mu)}
+.pk label:has(input:checked){border-color:var(--ac);box-shadow:0 0 0 2px var(--ac)}
+.mk{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--wa);color:var(--wa);border-radius:999px;padding:2px 4px 2px 10px;font-size:12px;background:var(--sf2)}
+.mk button{border:0;background:none;cursor:pointer;color:inherit;display:grid;place-items:center;padding:2px}
+.mkbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.mkbar .add{border:1px dashed var(--bd);background:none;border-radius:999px;padding:2px 10px;font-size:12px;color:var(--mu);cursor:pointer}.mkbar .add:hover{border-color:var(--wa);color:var(--wa)}
+.it .mkl{color:var(--wa);display:flex;gap:4px;align-items:center;font-size:11.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lote{padding:0 12px 8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.lote .btn{padding:4px 10px;font-size:12px}.lote small{color:var(--mu);font-size:11.5px}
+.fila{display:flex;gap:10px;align-items:center;background:var(--sf2);border:1px solid var(--ac);border-radius:10px;padding:8px 12px;margin:14px 0 0;flex-wrap:wrap;font-size:13px}
+.fila b{color:var(--ac)}.fila .btn{padding:4px 10px;font-size:12px}
+/* ── painel da direita ── */
+.dir{width:290px;flex:none;background:var(--sf);border-left:1px solid var(--bd);height:100vh;display:flex;flex-direction:column}
+body.sem-dir .dir{display:none}
+#adir{display:none;position:fixed;right:10px;top:10px;z-index:30}body.sem-dir #adir{display:grid}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 0 14px;font-weight:600;font-size:13px}
+.dir .tabs{margin:10px 12px 8px}
+.pn{overflow:auto;flex:1;padding:0 14px 16px}
+.bot{display:flex;gap:12px;align-items:center;background:var(--sf2);border-radius:12px;padding:12px;border:1px solid var(--bd)}
+.bot svg{width:64px;height:64px;flex:none;overflow:visible}
+.bot .t{font-weight:600;font-size:13px}.bot .x{color:var(--mu);font-size:12.5px;margin-top:2px}
+.bot .pj{font-size:11.5px;color:var(--mu);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra{height:5px;border-radius:3px;background:var(--bd);margin-top:8px;overflow:hidden}.barra i{display:block;height:100%;background:var(--ac);transition:width .6s}
+.barra.ind i{width:35%!important;animation:ind 1.3s ease-in-out infinite}@keyframes ind{0%{margin-left:-35%}100%{margin-left:100%}}
+.log{font-size:12px;display:grid;gap:7px}.log div{display:grid;grid-template-columns:42px 1fr;gap:6px;animation:ent .25s}.log time{color:var(--mu);font-variant-numeric:tabular-nums}
+.log .cl{color:var(--ac)}
+.pn h4{margin:14px 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--mu)}
+.arv details{margin-left:10px;border-left:1px dashed var(--bd);padding-left:8px}.arv>details{margin-left:0;border:0;padding:0}
+.arv summary{cursor:pointer;padding:3px 0;font-size:12.5px}
+.arv .pr{display:flex;gap:6px;align-items:center;padding:3px 6px;border-radius:6px;cursor:pointer;font-size:12px;margin-left:10px}.arv .pr:hover{background:var(--sf2)}
+.arv .pr b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.arv .falta{color:var(--wa)}
+.bot .olho{animation:pisca 4s infinite;transform-origin:center;transform-box:fill-box}@keyframes pisca{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bot.work .corpo{animation:bal .5s ease-in-out infinite alternate}@keyframes bal{to{transform:translateY(-2px)}}
+.bot.work .eng{animation:gira 2.4s linear infinite;transform-origin:center;transform-box:fill-box}@keyframes gira{to{transform:rotate(360deg)}}
+.bot.wait .mao{animation:tchau .7s ease-in-out infinite alternate;transform-origin:bottom left;transform-box:fill-box}@keyframes tchau{to{transform:rotate(-25deg)}}
+.bot.idle .zz{animation:zz 2.4s infinite}@keyframes zz{0%{opacity:0;transform:translateY(4px)}50%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.bot .zz,.bot .eng,.bot .mao{display:none}.bot.idle .zz{display:block}.bot.work .eng{display:block}.bot.wait .mao{display:block}
+.bot.idle .olho{transform:scaleY(.15)}
+.cred{margin:10px 12px 0;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sf2);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;cursor:default}
+.cred b{font-size:18px;font-variant-numeric:tabular-nums}.cred span{color:var(--mu);font-size:12px}.cred .l{width:100%;font-size:11.5px;color:var(--mu);display:grid;gap:2px;margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}.chip{border:1px solid var(--bd);background:var(--sf2);border-radius:999px;padding:5px 12px;cursor:pointer;transition:.15s;display:inline-flex;gap:6px;align-items:baseline}.chip small{color:var(--mu);font-size:10.5px}.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}.chip.on small{color:#fff;opacity:.8}
+@media(max-width:1180px){.dir{display:none}#adir{display:none!important}}
+@media(max-width:1000px){.st{border-bottom:1px solid var(--bd)}}
+/* ── ajuste geral de margens e espaços ── */
+main{min-width:0;padding:28px 36px 96px}
+#busca{width:calc(100% - 24px)}
+.cont{min-width:0}
+#corpo{display:grid;gap:18px;min-width:0}
+#corpo>.card{margin:0!important}
+.card{padding:22px;min-width:0}
+.card p.d{line-height:1.5}
+.fa{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.grade{gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin-top:6px}
+.grade>*{min-width:0}
+.grade figure{margin:0;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--sf2);position:relative}
+.grade figure figcaption{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:9px 12px;font-size:12px;color:var(--mu)}
+.grade figure img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;cursor:zoom-in}
+.grade figure .fa{margin:0;padding:10px 12px}
+.grade figure>.d{display:grid;place-items:center;aspect-ratio:1;padding:12px;text-align:center}
+.sec{margin:26px 0 10px}
+.topo{margin-bottom:4px}
+.steps{margin:18px 0 20px}
+.rod{margin-top:24px}
+.res{padding:16px;margin-top:14px}
+@media(max-width:820px){body{display:block}aside.esq{width:auto;height:auto;max-height:42vh}main{height:auto;padding:16px}.par{grid-template-columns:1fr}}
+/* ── controle de uso (créditos), sempre visível no topo da área central ── */
+.centro{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh}
+.centro>main{height:auto;min-height:0;flex:1}
+#hud{flex:none;display:flex;justify-content:center;padding:9px 14px;border-bottom:1px solid var(--bd);background:var(--sf)}
+.hud{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.hb{--c:var(--ac);position:relative;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 10px;cursor:pointer;color:var(--tx);border:2px solid var(--c);border-radius:8px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,var(--sf)),var(--sf));
+  box-shadow:0 0 0 2px var(--sf),0 0 0 3px color-mix(in srgb,var(--c) 40%,transparent),0 0 16px color-mix(in srgb,var(--c) 26%,transparent);
+  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;transition:transform .12s,box-shadow .2s}
+.hb:hover{transform:translateY(-1px);box-shadow:0 0 0 2px var(--sf),0 0 0 3px var(--c),0 0 22px color-mix(in srgb,var(--c) 45%,transparent)}
+.hb:active{transform:translateY(1px)}
+.hb.e{--c:var(--ok)}
+.hb .asa{width:30px;height:30px;fill:currentColor;stroke:none;color:var(--c);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c) 70%,transparent));flex:none}
+.hb.e .asa{width:46px}.hb .asa{transform-origin:center}
+.hb.g.bate .asa{animation:gira .8s ease-in-out}
+@keyframes gira{0%{transform:rotateY(0)}100%{transform:rotateY(720deg)}}
+.hb.e.bate .asa{animation:bate .8s ease-out}
+@keyframes bate{0%{transform:scale(1)}25%{transform:scale(1.12,1.3) translateY(-3px)}50%{transform:scale(.96,.82)}75%{transform:scale(1.06,1.12)}100%{transform:none}}
+.hb .tx{display:grid;gap:1px;text-align:left}
+.hb .rot{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.hb b{font-size:22px;line-height:1;letter-spacing:.05em;color:var(--c);text-shadow:0 0 9px color-mix(in srgb,var(--c) 55%,transparent);font-variant-numeric:tabular-nums}
+.hb small{font-size:10.5px;color:var(--mu);margin-left:6px;max-width:150px;line-height:1.25;text-align:left}
+.hb .pop{position:absolute;right:10px;top:-4px;font-size:13px;font-weight:700;color:var(--c);pointer-events:none;animation:sobe 1.3s ease-out forwards;text-shadow:0 0 8px var(--c)}
+@keyframes sobe{0%{opacity:0;transform:translateY(8px)}15%{opacity:1}100%{opacity:0;transform:translateY(-22px)}}
+.uso h3{margin:0 0 4px}.uso .gr{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.uso .gr>div{border:1px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--sf2)}
+.uso .gr b{display:block;font:700 24px ui-monospace,Consolas,monospace;letter-spacing:.04em}.uso .gr span{color:var(--mu);font-size:12px}
+.uso table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 14px}.uso th{text-align:left;color:var(--mu);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding:4px 6px}
+.uso td{padding:5px 6px;border-top:1px solid var(--bd)}.uso td.n,.uso th.n{text-align:right;font-variant-numeric:tabular-nums}
+.uso input[type=number]{width:70px;padding:3px 6px;border:1px solid var(--bd);border-radius:6px;background:var(--sf2);text-align:right}
+.uso .ult{display:grid;gap:3px;font-size:12px;color:var(--mu);margin:4px 0 12px}
+.uso .dia{margin:0 0 12px}.uso .dh2{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:4px 0;color:var(--mu)}.uso .dh2 b{color:var(--tx);font-size:13px}
+.uso .hl{display:grid;grid-template-columns:42px 1fr auto auto;gap:8px;align-items:baseline;font-size:12px;padding:4px 0;border-top:1px solid var(--bd)}
+.uso .hl time{color:var(--mu);font-variant-numeric:tabular-nums}.uso .hl em{font-style:normal;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}.uso .hl .pr2{color:var(--mu);white-space:nowrap}
+.uso .tabs{position:sticky;top:-2px;z-index:2}
+@media(max-width:820px){.centro{height:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+<symbol id="i-re" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12Z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M18 14v6H4V6h6"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+<symbol id="i-zip" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5ZM12 3v6M10 12h2M12 15h2M10 18h2"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4M5 20h14"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></symbol>
+<symbol id="i-chev"viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-side" viewBox="0 0 24 24"><path d="M4 5h16v14H4ZM15 5v14"/></symbol>
+<symbol id="i-moeda" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 4.300a7.700 7.700 0 1 1 0 15.400 7.700 7.700 0 0 1 0-15.400ZM13.200 6.200 8.200 12.900h3.200l-.9 4.900 5.300-7h-3.300Z"/></symbol>
+<symbol id="i-asas" viewBox="0 0 32 24"><g><g><ellipse cx="23.48" cy="16.56" rx="6.75" ry="2.1" transform="rotate(-8 23.48 16.56)"/><ellipse cx="23.32" cy="14.32" rx="7.25" ry="2.1" transform="rotate(-26 23.32 14.32)"/><ellipse cx="21.66" cy="12.81" rx="6.75" ry="2.1" transform="rotate(-44 21.66 12.81)"/><ellipse cx="19.50" cy="12.42" rx="5.75" ry="2.1" transform="rotate(-62 19.50 12.42)"/><ellipse cx="17.54" cy="13.31" rx="4.25" ry="2.1" transform="rotate(-80 17.54 13.31)"/></g><g transform="translate(32 0) scale(-1 1)"><ellipse cx="23.48" cy="16.56" rx="6.75" ry="2.1" transform="rotate(-8 23.48 16.56)"/><ellipse cx="23.32" cy="14.32" rx="7.25" ry="2.1" transform="rotate(-26 23.32 14.32)"/><ellipse cx="21.66" cy="12.81" rx="6.75" ry="2.1" transform="rotate(-44 21.66 12.81)"/><ellipse cx="19.50" cy="12.42" rx="5.75" ry="2.1" transform="rotate(-62 19.50 12.42)"/><ellipse cx="17.54" cy="13.31" rx="4.25" ry="2.1" transform="rotate(-80 17.54 13.31)"/></g></g><path fill-rule="evenodd" style="fill:var(--wa)" d="M11.500 3.200a4.500 1.600 0 1 0 9 0 4.500 1.600 0 1 0-9 0ZM12.900 3.200a3.100.7 0 1 1 6.200 0 3.100.7 0 1 1-6.200 0Z"/></symbol>
+</defs></svg>
+
+<aside class="esq">
+  <h1>Correção de Fotos Antigas</h1>
+  <div class="sub" id="resumo"></div>
+  <div class="lote" id="lote"></div>
+  <div class="tabs" id="tabs"></div>
+  <input id="busca" type="text" placeholder="Buscar ref. ou nome">
+  <div class="filtro" id="filtro"></div>
+  <div id="lista"></div>
+  <div class="leg"><span><i style="background:var(--ok)"></i>aprovado</span><span><i style="background:var(--wa)"></i>ajuste</span><span><i style="background:var(--ac)"></i>aguarda Claude</span><span style="width:100%">Pontos: fotos · identificação · fundo · detalhes · croqui</span></div>
+</aside>
+<div class="centro"><div id="hud"></div><main id="main"><div class="vazio">Escolha um produto na lista.</div></main></div>
+<button class="ib" id="adir" title="Mostrar o painel de atividade"><svg class="i"><use href="#i-side"/></svg></button>
+<aside class="dir">
+  <div class="dh">Painel<button class="ib" id="fdir" title="Esconder o painel"><svg class="i"><use href="#i-side"/></svg></button></div>
+  <div class="cred" id="cred" title="Contagem local: cada execução do flow conta o custo configurado. Não consulta o saldo real da Magnific."></div>
+  <div class="tabs" id="dtabs"><button class="on" data-p="at">Atividade</button><button data-p="ar">Estrutura</button></div>
+  <div class="pn" id="pn"></div>
+</aside>
+<div id="toast"></div>
+<dialog id="dlg"></dialog>
+<dialog id="dlgst" class="studio"></dialog>
+
+<script src="/chute.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const ETAPAS=[['fotos','Fotos'],['ident','Identificação'],['fundo','Fundo infinito'],['ambiente','Ambiente'],['detalhes','Detalhes'],['croqui','Croqui'],['cores','Cores'],['final','Produção final']];
+const TIPOS=[['fundo_infinito','Fundo infinito'],['croqui','Croqui'],['detalhe','Detalhe'],['ambiente','Ambiente'],['modelo','Croqui · modelo / selo'],['ignorar','Ignorar']];
+const ANGULOS=[['','Ângulo?'],['frente','Frente'],['frente45','Frente 45°'],['lado','Lado'],['costas45','Costas 45°'],['costas','Costas'],['outro','Outro']];
+const NOME_ST={aprovado:'Aprovado',ajuste:'Ajuste pedido',pedido:'Aguarda o Claude'};
+const CLS_ST={aprovado:'ok',ajuste:'aj',pedido:'pd'};
+let LISTA=[],ABA='Elisa',SEL=null,P=null,ETAPA='fotos',VER=0,FILTRO='todos',COR='',BANCO={};
+
+const api=async(u,o)=>{const r=await fetch(u,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||r.status);return j};
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sem=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+// avisos viram "toast" no rodapé (não empurram a página)
+function aviso(txt,tipo=''){const d=document.createElement('div');d.className='aviso '+tipo;d.textContent=txt;$('#toast').append(d);setTimeout(()=>d.remove(),tipo==='er'?9000:5000)}
+const guard=(f)=>{try{return f()}catch{return null}};
+
+// ── lista ──
+async function carregarLista(){
+  LISTA=await api('/api/produtos');
+  const abas=[...new Set(LISTA.map(p=>p.aba))];
+  $('#tabs').innerHTML=abas.map(a=>`<button class="${a===ABA?'on':''}" data-a="${a}">${a} <span style="opacity:.6">${LISTA.filter(p=>p.aba===a).length}</span></button>`).join('')+`<button class="${ABA==='__est'?'on':''}" data-a="__est">Estrutura</button>`;
+  $('#tabs').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;ABA=a;if(a==='__est')verEstrutura();carregarLista()};
+  const ok=p=>ETAPAS.every(([k])=>p.etapas[k]==='aprovado');
+  $('#resumo').textContent=`${LISTA.filter(ok).length} de ${LISTA.length} aprovados · ${LISTA.filter(p=>p.baixado).length} baixados`;
+  pintaPainel();pintaLote();
+  const est=ABA==='__est';
+  $('#busca').style.display=est?'none':'';$('#filtro').style.display=est?'none':'';
+  $('#filtro').innerHTML=[['todos','Todos'],['marcados','Marcados'],['baixados','Baixados'],['pend','Pendentes']].map(([v,t])=>`<button class="${FILTRO===v?'on':''}" data-f="${v}">${t}</button>`).join('');
+  $('#filtro').onclick=e=>{const f=e.target.dataset.f;if(f){FILTRO=f;carregarLista()}};
+  if(est){$('#lista').innerHTML='<p style="color:var(--mu);font-size:12.5px;padding:8px 10px">Veja ao lado como as pastas vão ficar para os 117 produtos. Onde você ainda não identificou, aparece o palpite.</p>';return}
+  const q=sem($('#busca').value).toLowerCase();
+  const pass=p=>FILTRO==='todos'||(FILTRO==='marcados'?(p.marcas||[]).length>0:FILTRO==='baixados'?p.baixado:!ok(p));
+  $('#lista').innerHTML=LISTA.filter(p=>p.aba===ABA&&pass(p)&&(!q||sem(p.nome+p.ref).toLowerCase().includes(q))).map(p=>`
+    <button class="it ${p.id===SEL?'on':''}" data-id="${p.id}"><b>${esc(p.titulo||p.nome)}</b>
+    <small>#${p.ref}${p.kit?' <span class="tag">kit</span>':''}${p.baixado?'':'<span class="tag">não baixado</span>'}<span class="dots">${ETAPAS.map(([k,t])=>`<i class="dot ${CLS_ST[p.etapas[k]]||''}" title="${t}: ${NOME_ST[p.etapas[k]]||'pendente'}"></i>`).join('')}</span></small>${(p.marcas||[]).length?`<span class="mkl" title="${esc(p.marcas.join(' · '))}">${ic('flag')} ${esc(p.marcas[0])}${p.marcas.length>1?' +'+(p.marcas.length-1):''}</span>`:''}</button>`).join('')||'<p style="color:var(--mu);font-size:12.5px;padding:8px 10px">Nenhum produto neste filtro.</p>';
+}
+$('#lista').onclick=e=>{const b=e.target.closest('.it');if(b)abrir(b.dataset.id)};
+$('#busca').oninput=carregarLista;
+
+function verEstrutura(){SEL=null;P=null;$('#main').style.padding='0';$('#main').innerHTML='<iframe src="/estrutura.html?projecao=1" style="border:0;width:100%;height:100%"></iframe>'}
+async function abrir(id,manter){
+  $('#main').style.padding='';
+  SEL=id;if(!manter){ETAPA='fotos';TEC=''}
+  P=await api('/api/produto/'+id);
+  if(!VARS().some(v=>v.cor===COR))COR=(VARS()[0]||{}).cor||'';
+  render();await carregarLista();pintaPainel();
+}
+
+api('/api/banco').then(b=>{BANCO=b.tecidos||{}}).catch(()=>{});
+let PTEC={},TEC='';   // banco de prompts de tecido e a escolha atual ("Tecido|Cor" ou vazio = não trocar)
+api('/api/prompts-tecido').then(b=>{PTEC=b}).catch(()=>{});
+function textoTecido(sel){const [t,c]=String(sel||'').split('|');const b=PTEC[t];if(!b)return null;const cor=(b.cores||{})[c]||c;return{nome:t+' · '+c,texto:b.texto.replace('{COR}',cor)}}
+const corBase=()=>(P&&P.estado&&P.estado.corBase)||'';
+const norm=s=>sem(s).toLowerCase().trim();
+// procura a cor do anúncio no banco da ferramenta de troca de cor (mesmo tecido; "Azul Marinho" cai em "Azul")
+function noBanco(cor,tecido){
+  const t=Object.keys(BANCO).find(x=>norm(x)===norm(tecido));if(!t)return{tecido:'',cor:''};
+  const c=norm(cor),achadas=BANCO[t].filter(b=>c===norm(b)||c.startsWith(norm(b)+' '));
+  achadas.sort((a,b)=>b.length-a.length);return{tecido:t,cor:achadas[0]||''};
+}
+const VARS=()=>(P&&P.dados&&P.dados.meta.variacoes)||[];
+function fotosCor(){const v=VARS();return v.length?(v.find(x=>x.cor===COR)||v[0]).fotos:P.dados.meta.fotos}
+function todasFotos(){const v=VARS();return v.length?v.flatMap(x=>x.fotos):P.dados.meta.fotos}
+function chips(){const v=VARS();if(!v.length)return'';
+  return`<div class="chips">${v.map(x=>`<button class="chip ${x.cor===COR?'on':''}" data-cor="${esc(x.cor)}">${esc(x.cor)}<small>${x.cor===corBase()?'cor-base':esc(x.ref_sku||'')}</small></button>`).join('')}</div>`}
+function ligaChips(){document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{COR=b.dataset.cor;render()})}
+function classeDe(f){const c=(P.estado.classes||{})[f.arquivo]||{};return{tipo:c.tipo||f.sugestao||'ignorar',angulo:c.angulo||''}}
+function status(k){return(P.estado.etapas||{})[k]||''}
+
+// ── baixar / abrir pasta ──
+const urlImg=rel=>`/img/${SEL}/${encodeURI(rel)}`;
+const btnBaixar=rel=>`<a class="ib" href="${urlImg(rel)}?baixar=1" download title="Baixar esta foto">${ic('dl')}</a>`;
+const btnPasta=rel=>`<button class="ib" data-rv="${esc(rel)}" title="Mostrar esta foto na pasta (Explorer)">${ic('folder')}</button>`;
+async function abrirPasta(onde,foto){try{await post(`/api/produto/${SEL}/abrir`,{onde,foto});aviso('Aberto no Explorer.','ok')}catch(e){aviso(e.message,'er')}}
+async function baixarZip(escopo){
+  aviso('Preparando o .zip...');
+  try{const r=await fetch(`/api/produto/${SEL}/zip?escopo=${escopo}`);if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.erro||r.status)}
+    const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`${P.produto.ref}_${({novas:'fotos_novas',final:'producao_final'})[escopo]||'pasta_completa'}.zip`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);aviso('Download iniciado.','ok')}
+  catch(e){aviso('Não baixou: '+e.message,'er')}
+}
+document.addEventListener('click',e=>{
+  document.querySelectorAll('details.menu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
+  const a=e.target.closest('[data-ab]');if(a){abrirPasta(a.dataset.ab);a.closest('details')&&(a.closest('details').open=false);return}
+  const r=e.target.closest('[data-rv]');if(r){abrirPasta('foto',r.dataset.rv);return}
+  const z=e.target.closest('[data-zip]');if(z){baixarZip(z.dataset.zip);z.closest('details')&&(z.closest('details').open=false);return}
+  const i=e.target.closest('img[data-z]');if(i)zoom(i.src);
+});
+
+// ── tela do produto ──
+function render(){
+  const p=P.produto,m=$('#main'),nn=(P.novas||[]).length;
+  const passos=ETAPAS.map(([k,t],i)=>{const s=status(k),c=CLS_ST[s]||'';return`<div class="st ${k===ETAPA?'on':''}" data-k="${k}"><span class="nn ${c}">${s==='aprovado'?ic('ok'):i+1}</span><div style="min-width:0"><b>${t}</b><small class="${c}">${NOME_ST[s]||(k==='final'?((itensFinal().length||'nenhuma')+(itensFinal().length===1?' imagem':' imagens')):'Pendente')}</small></div></div>`}).join('');
+  const baixado=P.baixado;
+  m.innerHTML=`<div class="cont"><div class="topo"><div><h2>${esc((P.dados&&P.dados.meta.titulo_site)||p.nome)}</h2>
+    <div class="meta"><span>ref. ${p.ref}${p.kit?' · kit':''}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">${ic('ext')} abrir anúncio</a></div></div>
+    ${baixado?`<div class="tb">
+      <details class="menu"><summary class="btn">${ic('folder')} Abrir pasta ${ic('chev')}</summary><div class="pop">
+        <button data-ab="produto">${ic('folder')} Pasta do produto<small>fotos baixadas</small></button>
+        <button data-ab="novas" ${nn?'':'disabled'}>${ic('folder')} Fotos novas<small>${nn?nn+' arquivo(s)':'ainda não há'}</small></button>
+        <button data-ab="organizado">${ic('folder')} Pasta organizada<small>Tipo/Modelo/Base…</small></button></div></details>
+      <details class="menu"><summary class="btn">${ic('dl')} Baixar ${ic('chev')}</summary><div class="pop">
+        <button data-zip="novas" ${nn?'':'disabled'}>${ic('zip')} Fotos novas (.zip)<small>${nn?nn+' arquivo(s)':'ainda não há'}</small></button>
+        <button data-zip="final" ${itensFinal().length?'':'disabled'}>${ic('zip')} Produção final (.zip)<small>${itensFinal().length?itensFinal().length+' imagem(ns), em ordem':'lista vazia'}</small></button>
+        <button data-zip="produto">${ic('zip')} Pasta completa (.zip)<small>originais + novas</small></button>
+        <hr><span style="padding:4px 10px;color:var(--mu);font-size:12px">Para baixar uma foto só, use o ícone no canto dela.</span></div></details>
+      <button class="btn" id="rebaixar" title="Só confere o que já existe; não sobrescreve nada">${ic('re')} Reconferir</button></div>`:''}</div>
+    ${filaBar()}
+    <div class="mkbar" id="mkbar"></div>
+    <div class="steps">${passos}</div><div id="corpo"></div></div>`;
+  pintaMarcas();
+  if($('#fpular'))$('#fpular').onclick=pularFila;if($('#fsair'))$('#fsair').onclick=sairFila;
+  $('.steps').onclick=e=>{const s=e.target.closest('.st');if(s){ETAPA=s.dataset.k;render()}};
+  const rb=$('#rebaixar');if(rb)rb.onclick=()=>baixar();
+  if(!P.baixado||!P.dados){corpoBaixar();return}
+  ({fotos:vFotos,ident:vIdent,fundo:()=>vGerar('fundo'),ambiente:()=>vGerar('ambiente'),detalhes:vDetalhes,croqui:vCroqui,cores:vCores,final:vFinal})[ETAPA]();
+}
+// ── fila de aprovação: abre sozinho o próximo produto/etapa que precisa do seu OK (croqui fica de fora) ──
+const FILA_ETAPAS=['fotos','ident','fundo','ambiente','detalhes','final'];
+const nomeEtapa=k=>(ETAPAS.find(e=>e[0]===k)||[0,k])[1];
+let FILA=null;                     // {modo:'etapa'|'produto', etapa, pulados:Set}
+const pulado=p=>(p.marcas||[]).some(m=>/deixei para depois/i.test(m))||(FILA&&FILA.pulados.has(p.id));
+const pendentes=etapa=>LISTA.filter(p=>p.baixado&&!pulado(p)&&p.etapas[etapa]!=='aprovado');
+async function irPara(p,etapa){ABA=p.aba;ETAPA=etapa;await abrir(p.id,true)}
+async function iniciarFila(modo){FILA={modo,etapa:FILA_ETAPAS[0],pulados:new Set()};await carregarLista();await proxFila()}
+function sairFila(){FILA=null;if(P)render();pintaLote()}
+async function proxFila(){
+  if(!FILA)return;
+  if(FILA.modo==='produto'){
+    const atual=LISTA.find(p=>p.id===SEL),falta=p=>FILA_ETAPAS.find(k=>p.etapas[k]!=='aprovado');
+    const alvo=(atual&&!pulado(atual)&&falta(atual))?atual:LISTA.find(p=>p.baixado&&!pulado(p)&&falta(p));
+    if(!alvo){FILA=null;aviso('Fila concluída: nada mais pendente (croqui fica para depois).','ok');if(P)render();pintaLote();return}
+    await irPara(alvo,falta(alvo));pintaLote();return;
+  }
+  for(;;){
+    const lista=pendentes(FILA.etapa);
+    if(lista.length){await irPara(lista[0],FILA.etapa);pintaLote();return}
+    const i=FILA_ETAPAS.indexOf(FILA.etapa);
+    if(i+1>=FILA_ETAPAS.length){FILA=null;aviso('Fila concluída: todas as etapas aprovadas (croqui fica para depois).','ok');if(P)render();pintaLote();return}
+    aviso(`${nomeEtapa(FILA.etapa)}: tudo aprovado. Seguindo para ${nomeEtapa(FILA_ETAPAS[i+1])}.`,'ok');FILA.etapa=FILA_ETAPAS[i+1];
+  }
+}
+async function pularFila(){if(!FILA||!SEL)return;FILA.pulados.add(SEL);await proxFila()}
+function filaBar(){
+  if(!FILA)return'';
+  const n=FILA.modo==='etapa'?pendentes(FILA.etapa).length:LISTA.filter(p=>p.baixado&&!pulado(p)&&FILA_ETAPAS.some(k=>p.etapas[k]!=='aprovado')).length;
+  return`<div class="fila"><b>Fila</b><span>${FILA.modo==='etapa'?`etapa ${FILA_ETAPAS.indexOf(FILA.etapa)+1} · ${esc(nomeEtapa(FILA.etapa))}`:'produto a produto'} · ${n} pendente(s)</span><span style="margin-left:auto;display:flex;gap:8px"><button class="btn" id="fpular">Pular este</button><button class="btn" id="fsair">Sair da fila</button></span></div>`;
+}
+// ── baixar todos os produtos que faltam (segundo plano) ──
+let LOTE=null;
+async function pintaLote(){
+  try{LOTE=await api('/api/lote')}catch{return}
+  const el=$('#lote');if(!el)return;
+  const fila=FILA?`<button class="btn" id="bfsair">Sair da fila</button>`:`<details class="menu"><summary class="btn">${ic('bolt')} Iniciar fila ${ic('chev')}</summary><div class="pop" style="left:0;right:auto"><button data-fila="etapa">Por etapa<small>recomendado</small></button><button data-fila="produto">Produto a produto</button><hr><span style="padding:4px 10px;color:var(--mu);font-size:12px">Abre sozinho o próximo que precisa do seu OK. Croqui e produtos marcados “Deixei para depois” ficam de fora.</span></div></details>`;
+  const dl=LOTE.ativo?`<small>Baixando ${LOTE.feitos}/${LOTE.total}</small><button class="btn" id="bpar">Parar</button>`:LOTE.faltam?`<button class="btn" id="bbaixar" title="Baixa em segundo plano só os que faltam; só adiciona pastas novas">${ic('dl')} Baixar os ${LOTE.faltam} que faltam</button>`:'';
+  el.innerHTML=fila+dl;
+  const bs=$('#bbaixar');if(bs)bs.onclick=()=>{const d=$('#dlg');d.className='';d.innerHTML=`<h3 style="margin-top:0">Baixar ${LOTE.faltam} produtos?</h3><p>Leio cada anúncio do site e salvo fotos e descrição em pastas <b>novas</b> dentro de <code>W:\\2026\\Correção Fotos Antigas\\_site</code>. Nada é apagado, sobrescrito nem alterado no site. Pode levar bastante tempo e continua em segundo plano.</p><div class="acoes" style="border:0"><button class="btn pri" id="sim">Baixar</button><button class="btn" id="nao">Cancelar</button></div>`;d.showModal();$('#nao').onclick=()=>d.close();$('#sim').onclick=async()=>{try{await post('/api/lote/baixar',{confirmo:true});d.close();aviso('Download iniciado em segundo plano.','ok');pintaLote()}catch(e){d.close();aviso(e.message,'er')}}};
+  const bp=$('#bpar');if(bp)bp.onclick=async()=>{await post('/api/lote/parar',{});pintaLote()};
+  const bf=$('#bfsair');if(bf)bf.onclick=sairFila;
+  el.querySelectorAll('[data-fila]').forEach(b=>b.onclick=()=>{const m=b.closest('details');if(m)m.open=false;iniciarFila(b.dataset.fila)});
+}
+setInterval(()=>{if(LOTE&&LOTE.ativo)pintaLote()},3000);
+// ── marcas do produto ("falta foto de costas", "deixei para depois"...) ──
+const SUGESTOES=['Falta foto de costas','Deixei para depois','Aguardando detalhe (Studio)','Refazer fundo infinito','Conferir cor','Conferir descrição'];
+const marcasDe=()=>(P&&P.estado&&P.estado.marcas)||[];
+async function salvaMarcas(m){await salvar({marcas:m});await abrir(SEL,true)}
+function pintaMarcas(){
+  const el=$('#mkbar');if(!el)return;const m=marcasDe();
+  el.innerHTML=`${m.map((t,k)=>`<span class="mk">${ic('flag')} ${esc(t)}<button data-mx="${k}" title="Tirar esta marca">${ic('x')}</button></span>`).join('')}
+   <details class="menu"><summary class="add">${ic('flag')} ${m.length?'Marcar mais':'Marcar este produto'}</summary><div class="pop" style="right:auto;left:0;min-width:300px">
+    ${SUGESTOES.filter(t=>!m.includes(t)).map(t=>`<button data-ms="${esc(t)}">${esc(t)}</button>`).join('')}<hr>
+    <div style="display:flex;gap:6px;padding:4px"><input type="text" id="mkt" placeholder="Escrever a sua marca..." maxlength="80"><button class="btn sm pri" id="mkok" style="flex:none">Marcar</button></div></div></details>`;
+  el.querySelectorAll('[data-mx]').forEach(b=>b.onclick=()=>salvaMarcas(m.filter((_,k)=>k!==+b.dataset.mx)));
+  el.querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>salvaMarcas([...m,b.dataset.ms]));
+  const ok=()=>{const t=$('#mkt').value.trim();if(t)salvaMarcas([...m,t])};
+  $('#mkok').onclick=ok;$('#mkt').onkeydown=e=>{if(e.key==='Enter')ok()};
+}
+function corpoBaixar(){
+  $('#corpo').innerHTML=`<div class="card"><h3>Anúncio ainda não baixado</h3><p class="d">Leio a página do site e baixo as fotos e a descrição para uma pasta nova em <code>W:\\2026\\Correção Fotos Antigas\\_site</code>. Nada no site é alterado.</p><button class="btn pri" id="bx">${ic('dl')} Baixar este produto</button></div>`;
+  $('#bx').onclick=()=>baixar();
+}
+async function baixar(){
+  const b=$('#bx')||$('#rebaixar');if(b){b.disabled=true;b.innerHTML='<span class="spin"></span> Baixando...'}
+  try{await post(`/api/produto/${SEL}/baixar`,{});await abrir(SEL,true)}catch(e){aviso('Falha ao baixar: '+e.message,'er');if(b)b.disabled=false}
+}
+async function salvar(b){await post(`/api/produto/${SEL}/estado`,b)}
+function rodape(k,extra=''){
+  const rec=(P.estado.recados||[]).slice(-3);
+  return `<div class="rod"><details><summary>${ic('msg')} Deixar recado ao Claude${rec.length?` · ${rec.length} anterior(es)`:''}</summary>
+    <textarea id="recado" placeholder="O que ajustar, dúvida ou observação"></textarea>
+    ${rec.map(r=>`<div class="rec-lista">${r.de==='claude'?'Claude':'Você'}: ${esc(r.texto)}</div>`).join('')}</details>
+    <div class="bts">${extra}<button class="btn" data-ap="ajuste">Pedir ajuste</button><button class="btn ok" data-ap="aprovado">${ic('ok')} Aprovar etapa</button></div></div>`;
+}
+function ligarRodape(k,antes){
+  document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{
+    if(antes)await antes();
+    const r=$('#recado').value.trim();
+    await salvar({etapas:{[k]:b.dataset.ap},recado:r||undefined});
+    aviso(b.dataset.ap==='aprovado'?'Etapa aprovada.':'Pedido de ajuste enviado ao Claude.','ok');
+    if(FILA&&b.dataset.ap==='aprovado'){await carregarLista();await proxFila()}else await abrir(SEL,true)
+  });
+}
+// visualizador de imagem em tela cheia: roda do mouse = zoom no ponto, arrastar = mover, duplo clique = 100%/ajustar, +/-/0 no teclado
+function zoom(src){
+  const d=$('#dlg');d.className='viewer';d.onclick=null;
+  d.innerHTML=`<div class="vz"><img src="${src}" draggable="false"></div><div class="vzb"><button data-v="-" title="Reduzir (−)">−</button><span class="vzp">100%</span><button data-v="+" title="Ampliar (+)">+</button><button data-v="fit">Ajustar</button><button data-v="1">100%</button><button data-v="x">Fechar</button></div>`;
+  d.showModal();
+  const box=d.querySelector('.vz'),im=box.querySelector('img'),pct=d.querySelector('.vzp');
+  let s=1,x=0,y=0,fit=1;
+  const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`;pct.textContent=Math.round(s*100)+'%'};
+  const em=(ns,cx,cy)=>{ns=Math.max(fit*.5,Math.min(8,ns));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;ap()};
+  const centro=()=>{const r=box.getBoundingClientRect();return[r.width/2,r.height/2]};
+  const ajustar=()=>{const r=box.getBoundingClientRect();fit=Math.min(r.width/im.naturalWidth,r.height/im.naturalHeight)*.96;s=fit;x=(r.width-im.naturalWidth*s)/2;y=(r.height-im.naturalHeight*s)/2;ap()};
+  const cem=()=>{const[cx,cy]=centro();em(1,cx,cy)};
+  im.onload=ajustar;if(im.complete&&im.naturalWidth)ajustar();
+  box.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClientRect();em(s*Math.exp(-e.deltaY*.0018),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  let dr=null;
+  box.onpointerdown=e=>{dr={px:e.clientX,py:e.clientY,x,y};box.setPointerCapture(e.pointerId);box.style.cursor='grabbing'};
+  box.onpointermove=e=>{if(!dr)return;x=dr.x+e.clientX-dr.px;y=dr.y+e.clientY-dr.py;ap()};
+  box.onpointerup=box.onpointercancel=()=>{dr=null;box.style.cursor=''};
+  box.ondblclick=e=>{const r=box.getBoundingClientRect();Math.abs(s-1)<.02?ajustar():em(1,e.clientX-r.left,e.clientY-r.top)};
+  const tecla=e=>{if(!d.open){document.removeEventListener('keydown',tecla);return}const[cx,cy]=centro();
+    if(e.key==='+'||e.key==='=')em(s*1.25,cx,cy);else if(e.key==='-')em(s/1.25,cx,cy);else if(e.key==='0')ajustar();else if(e.key==='1')cem()};
+  document.addEventListener('keydown',tecla);
+  d.querySelector('.vzb').onclick=e=>{const v=e.target.dataset.v;if(!v)return;const[cx,cy]=centro();
+    if(v==='x')d.close();else if(v==='+')em(s*1.4,cx,cy);else if(v==='-')em(s/1.4,cx,cy);else if(v==='fit')ajustar();else cem()};
+}
+
+// ── 1. Fotos ──
+function vFotos(){
+  const fs=fotosCor();
+  $('#corpo').innerHTML=`<div class="card"><h3>Fotos do anúncio</h3><p class="d">Confira o tipo de cada foto (o palpite é automático) e o ângulo das de fundo infinito. As que não servem: “Ignorar”.</p>${chips()}
+  <div class="grade">${fs.map(f=>{const c=classeDe(f),fi=c.tipo==='fundo_infinito';return`<div class="foto"><div class="ibs">${btnBaixar(f.arquivo)}${btnPasta(f.arquivo)}</div><img data-z src="${urlImg(f.arquivo)}" loading="lazy"><div class="c">
+   <div class="n"><span>${esc(f.arquivo)}</span><span>palpite: ${(TIPOS.find(t=>t[0]===f.sugestao)||[0,'—'])[1]}</span></div>
+   <div class="sel2"><select data-f="${esc(f.arquivo)}" data-c="tipo" ${fi?'':'style="grid-column:1/-1"'}>${TIPOS.map(([v,t])=>`<option value="${v}" ${v===c.tipo?'selected':''}>${t}</option>`).join('')}</select>
+   <select data-f="${esc(f.arquivo)}" data-c="angulo" ${fi?'':'style="display:none"'}>${ANGULOS.map(([v,t])=>`<option value="${v}" ${v===c.angulo?'selected':''}>${t}</option>`).join('')}</select></div></div></div>`}).join('')}</div>
+  <div class="aviso">${VARS().length?`Este anúncio tem ${VARS().length} cores, cada uma com a sua galeria. Aprovar confirma as fotos de todas as cores.`:'Anúncio sem variação de cor.'} Sem foto de costas, a etapa 3 gera só a frente.</div>
+  ${rodape('fotos')}</div>`;
+  document.querySelectorAll('select[data-f]').forEach(s=>s.onchange=async()=>{
+    const f=s.dataset.f,t=$(`select[data-f="${f}"][data-c=tipo]`),a=$(`select[data-f="${f}"][data-c=angulo]`);
+    await salvar({classes:{[f]:{tipo:t.value,angulo:a.value}}});const fi=t.value==='fundo_infinito';a.style.display=fi?'':'none';t.style.gridColumn=fi?'':'1/-1';
+  });
+  ligaChips();
+  // grava os palpites ainda não confirmados ao aprovar
+  ligarRodape('fotos',async()=>{const cl={};todasFotos().forEach(f=>{cl[f.arquivo]=classeDe(f)});document.querySelectorAll('select[data-f]').forEach(s=>{cl[s.dataset.f]={...cl[s.dataset.f],[s.dataset.c]:s.value}});await salvar({classes:cl})});
+}
+
+// ── 2. Identificação ──
+function chute(){return chuteProduto({nome:(P.dados&&P.dados.meta.titulo_site)||P.produto.nome,aba:P.produto.aba})}
+function vIdent(){
+  const v={...chute(),...(P.estado.ident||{})};
+  const parecidos=LISTA.filter(x=>x.id!==SEL&&x.ident&&x.ident.modelo===v.modelo&&x.ident.base===v.base&&x.ident.tecido===v.tecido&&(VARS().length?(x.cores||[]).some(c=>VARS().some(y=>y.cor===c)):(x.ident.cor&&x.ident.cor===v.cor&&v.cor)));
+  $('#corpo').innerHTML=`<div class="card"><h3>Identificação do produto</h3><p class="d">Define a pasta no padrão do servidor e permite reaproveitar trabalho já feito.</p>
+  <div class="f2">${[['tipo','Tipo'],['modelo','Modelo'],['base','Base'],['tecido','Tecido'],...(VARS().length?[]:[['cor','Cor do tecido']])].map(([k,t])=>`<label>${t}<input type="text" data-i="${k}" value="${esc(v[k])}"></label>`).join('')}
+  ${P.produto.kit?`<label>Kit de quantas peças<input type="text" data-i="qtd" value="${esc(v.qtd)}"></label><label>Composição do kit (se produtos diferentes)<input type="text" data-i="comp" value="${esc(v.comp||'')}" placeholder="ex.: 1 poltrona Elisa bege + 1 puff"></label>`:''}</div>
+  ${VARS().length?`<div class="sec">Cor-base</div><p class="d" style="margin-bottom:8px">A cor que o app trabalha (fundo infinito, ambiente, detalhes). As outras saem da ferramenta de troca de cor.</p>
+  <select id="cb" style="max-width:280px"><option value="">Escolher a cor-base...</option>${VARS().map(x=>`<option value="${esc(x.cor)}" ${x.cor===corBase()?'selected':''}>${esc(x.cor)} (${esc(x.ref_sku||'')})</option>`).join('')}</select>
+  <div class="sec">Cores e banco de cores</div><div id="cobertura"></div>`:''}
+  <div class="sec">Pasta no padrão do FTP</div><div class="caminho" id="cam"></div><div id="rep"></div>
+  <div class="acoes"><button class="btn" id="org">${ic('folder')} Organizar na pasta local (ver plano)</button><button class="btn" data-ab="organizado">${ic('ext')} Abrir pasta organizada</button><span style="color:var(--mu);font-size:12px">Só copia para <code>W:\\2026\\Correção Fotos Antigas\\Organizado</code>. Nada vai ao FTP e nada é apagado.</span></div>
+  <details style="margin-top:12px"><summary style="cursor:pointer;color:var(--mu)">Descrição do anúncio</summary><div class="desc" style="margin-top:8px">${esc(P.dados.descricao)}</div></details>
+  ${rodape('ident')}</div>`;
+  const cobre=()=>{const el=$('#cobertura');if(!el)return;const tec=($('[data-i=tecido]')||{}).value||v.tecido;const base=($('#cb')||{}).value||'';
+    const lin=VARS().map(x=>{const r=noBanco(x.cor,tec);const ok=!!r.cor;
+      return`<div class="lin"><i class="dot" style="background:${ok?'var(--ok)':'var(--wa)'}"></i><b>${esc(x.cor)} <span style="color:var(--mu);font-weight:400">· ${esc(x.ref_sku||'')}</span></b><span class="tag">${x.cor===base?'cor-base (feita aqui)':ok?'troca de cor: '+esc(r.tecido+' / '+r.cor):r.tecido?'fora do banco: medir foto de frente':'tecido fora do banco'}</span></div>`}).join('');
+    el.innerHTML=Object.keys(BANCO).length?lin:'<div class="aviso">Banco de cores não encontrado.</div>'};
+  const cam=()=>{const g=k=>sem($(`[data-i=${k}]`).value).trim().replace(/\s+/g,' ');const t=['tipo','modelo','base','tecido'].concat(VARS().length?['<cor>']:['cor']).map(x=>x==='<cor>'?x:g(x));$('#cam').textContent='/'+t.map(x=>x||'?').join('/')};
+  cam();cobre();
+  document.querySelectorAll('[data-i]').forEach(i=>i.oninput=()=>{cam();cobre()});
+  if($('#cb'))$('#cb').onchange=async()=>{await salvar({corBase:$('#cb').value});if($('#cb').value)COR=$('#cb').value;await abrir(SEL,true)};
+  const salvaIdent=async()=>{const o={};document.querySelectorAll('[data-i]').forEach(i=>o[i.dataset.i]=i.value.trim());await salvar({ident:o})};
+  document.querySelectorAll('[data-i]').forEach(i=>i.onchange=salvaIdent);
+  $('#rep').innerHTML=parecidos.length?`<div class="aviso ok">Já existe produto igual (mesma pasta): ${parecidos.map(x=>esc(x.nome)).join('; ')}. A foto nova pode ser reaproveitada.</div>`:'';
+  ligarRodape('ident',salvaIdent);
+  $('#org').onclick=async()=>{await salvaIdent();try{const r=await post(`/api/produto/${SEL}/organizar`,{});planoOrg(r.plano)}catch(e){aviso(e.message,'er')}};
+}
+function planoOrg(pl){
+  const d=$('#dlg');d.className='';
+  const novos=pl.pastas.reduce((s,g)=>s+g.arquivos.filter(a=>!a.existe).length,0);
+  d.innerHTML=`<h3 style="margin-top:0">Organizar na estrutura do FTP (local)</h3>
+  <p>Base: <span class="caminho">${esc('W:\\2026\\Correção Fotos Antigas\\Organizado\\'+pl.relativa)}</span></p>
+  <div style="max-height:320px;overflow:auto;font-size:12.5px;display:grid;gap:10px">${pl.pastas.map(g=>`<div><b>${esc(g.cor)}</b> ${g.existe?'<span class="tag">pasta já existe</span>':'<span class="tag">pasta será criada</span>'}
+   ${g.arquivos.map(a=>`<div>${a.existe?'<span style="color:var(--mu)">já existe</span>':'<span style="color:var(--ok)">copiar</span>'} · ${esc(a.de)} → <code>${esc(a.para)}</code></div>`).join('')||'<div>Nenhuma foto.</div>'}</div>`).join('')}</div>
+  <p class="aviso">Copia ${novos} arquivo(s) em ${pl.pastas.length} pasta(s). Os originais continuam onde estão; nada vai ao FTP.</p>
+  <div class="acoes" style="border:0"><button class="btn pri" id="sim" ${novos?'':'disabled'}>Criar pastas e copiar</button><button class="btn" id="nao">Fechar</button></div>`;
+  d.showModal();$('#nao').onclick=()=>d.close();
+  $('#sim').onclick=async()=>{$('#sim').disabled=true;try{const r=await post(`/api/produto/${SEL}/organizar`,{confirmo:true});d.close();aviso(`${r.feitos.length} arquivo(s) copiado(s)${r.pulados.length?`, ${r.pulados.length} já existiam`:''}.`,'ok')}catch(e){d.close();aviso(e.message,'er')}};
+}
+
+// ── 3 e 4. Gerar (fundo infinito e ambiente usam a mesma tela) ──
+const NOMEALVO={frente45:['frente','frente 45°'],costas45:['costas','costas 45°'],ambiente:['ambiente','ambiente'],kit:['kit','kit']};
+// ── kit (2/3/4/6/8) de uma foto de fundo infinito: ferramenta de kits local, sem crédito ──
+const KITS_OK=[2,3,4,6,8];
+let KITN=[],KITN_PROD='';
+// anúncio detectado como kit: já marca a quantidade da identificação; senão começa sem nenhum (você escolhe)
+function kitPadrao(){const q=parseInt(String((P.estado.ident||{}).qtd||'').replace(/\D/g,''),10);return P.produto.kit?(KITS_OK.includes(q)?[q]:[2,4]):[]}
+function kitHtml(){
+  if(KITN_PROD!==P.produto.id){KITN=kitPadrao();KITN_PROD=P.produto.id}
+  const runs=(P.estado.runs||[]).filter(r=>r.alvo==='kit'&&(!VARS().length||r.cor===COR)),vivos=runs.filter(r=>!r.descartado),desc=runs.filter(r=>r.descartado&&r.status==='pronto');
+  const nov=(P.estado.runs||[]).filter(r=>r.status==='pronto'&&!r.descartado&&['frente45','costas45'].includes(r.alvo)&&(!VARS().length||r.cor===COR)).flatMap(r=>(r.arquivos||[]).map(a=>({rel:'_novas/'+a,rot:NOMEALVO[r.alvo][1]+' (gerada)'})));
+  const org=fotosCor().filter(f=>classeDe(f).tipo==='fundo_infinito').map(f=>({rel:f.arquivo,rot:'original · '+((ANGULOS.find(a=>a[0]===classeDe(f).angulo)||[0,'ângulo ?'])[1])}));
+  const fontes=[...nov,...org],ocupado=r=>vivos.some(x=>x.status==='rodando'&&x.foto===r),sel=KITN.length;
+  return`<div class="sec">Kit</div>
+  <div class="aviso ${P.produto.kit?'ok':''}">${P.produto.kit?`Este anúncio foi detectado como <b>kit</b>${(P.estado.ident||{}).qtd?` (identificação: ${esc(P.estado.ident.qtd)} peça(s))`:''}.`:'Este anúncio não foi detectado como kit. Se quiser, gere mesmo assim.'} O kit é montado pela ferramenta de kits (mesmo layout do gerador): o produto é repetido numa tela branca. Roda no computador, <b>não gasta créditos</b>, e o resultado vai para <code>_novas</code>.</div>
+  <div class="fa" style="margin:8px 0;align-items:center"><span style="color:var(--mu);font-size:12.5px">Tamanhos:</span>${KITS_OK.map(n=>`<label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-kn="${n}" ${KITN.includes(n)?'checked':''}> kit ${n}</label>`).join('')}</div>
+  <div id="kitres">
+  ${vivos.length?`<div class="sec">Kits gerados (${vivos.length})</div>`+vivos.slice().reverse().map(r=>{
+    const est=r.status==='rodando'?'<span class="spin"></span> gerando':r.status==='erro'?`<span class="er">erro: ${esc(r.erro)}</span>`:'<span class="ok">pronto</span>';
+    return`<div class="res"><div class="rh"><span class="badge">Kit ${r.kit}</span><span style="color:var(--mu);font-size:12.5px">a partir de ${esc(r.foto)} · ${hora(r.em)}</span><span style="margin-left:auto">${est}</span>${r.status!=='rodando'?`<button class="ib" data-dc="${esc(r.runId)}" title="Descartar (esconde; o arquivo continua na pasta _novas)">${ic('x')}</button>`:''}</div>`+
+    (r.status==='pronto'?`<div class="par">${(r.arquivos||[]).map(a=>{const rel='_novas/'+a,jaFinal=itensFinal().some(i=>i.rel===rel);return`<figure><figcaption><span>Kit ${r.kit}</span></figcaption><img data-z src="${urlImg(rel)}"><div class="fa"><button class="btn sm" data-pf="${esc(rel)}" data-t="kit" data-c="${esc(r.cor||'')}" ${jaFinal?'disabled':''}>${ic('plus')} ${jaFinal?'Na produção final':'Produção final'}</button><a class="btn sm" href="${urlImg(rel)}?baixar=1" download>${ic('dl')} Baixar</a><button class="btn sm" data-rv="${esc(rel)}">${ic('folder')} Na pasta</button></div></figure>`}).join('')}</div>`:'')+`</div>`}).join(''):''}
+  ${desc.length?`<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--mu)">Kits descartados (${desc.length})</summary>${desc.map(r=>`<div class="lin"><b>Kit ${r.kit} · ${esc(r.foto)} · ${hora(r.em)}</b><button class="btn sm" data-rs="${esc(r.runId)}">Restaurar</button></div>`).join('')}</details>`:''}
+  </div>
+  <div class="sec">Gerar a partir de</div>
+  ${fontes.length?`<div class="grade">${fontes.map(o=>`<div class="foto"><div class="ibs">${btnBaixar(o.rel)}${btnPasta(o.rel)}</div><img data-z src="${urlImg(o.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(o.rel.split('/').pop())}</span><span>${esc(o.rot)}</span></div><button class="btn sm" data-kg="${esc(o.rel)}" ${sel&&!ocupado(o.rel)?'':'disabled'}>${ic('bolt')} ${ocupado(o.rel)?'Gerando kit...':sel?'Gerar kit '+KITN.slice().sort((a,b)=>a-b).join(', '):'Escolha o tamanho'}</button></div></div>`).join('')}</div>`:'<div class="aviso er">Não há foto de fundo infinito para o kit. Gere a frente 45° acima ou marque uma foto como fundo infinito na etapa 1.</div>'}`;
+}
+function ligarKit(){
+  document.querySelectorAll('[data-kn]').forEach(c=>c.onchange=()=>{const n=+c.dataset.kn;KITN=c.checked?[...new Set([...KITN,n])]:KITN.filter(x=>x!==n);vGerar('fundo')});
+  document.querySelectorAll('[data-kg]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await post(`/api/produto/${SEL}/kit`,{foto:b.dataset.kg,kits:KITN,cor:COR});aviso('Gerando o kit...','ok');await abrir(SEL,true);document.getElementById('kitres')?.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){b.disabled=false;aviso('Não gerou: '+e.message,'er')}});
+}
+const alvoDe=a=>a==='frente'?'frente45':a==='costas'?'costas45':a;
+const MODOS={fundo:{alvos:['frente45','costas45'],titulo:'Fundo infinito: frente 45° e costas 45°',custo:()=>P.custo},
+             ambiente:{alvos:['ambiente'],titulo:'Ambiente',custo:()=>P.custoAmbiente}};
+// imagens que podem servir de origem para o ambiente: as novas geradas primeiro, depois as originais de fundo infinito/ambiente
+function candidatos(){
+  const nov=(P.estado.runs||[]).filter(r=>r.status==='pronto'&&!r.descartado&&r.alvo!=='ambiente'&&(!VARS().length||r.cor===COR)).flatMap(r=>(r.arquivos||[]).map(a=>({rel:'_novas/'+a,rot:(r.alvo==='kit'?'Kit '+r.kit:NOMEALVO[r.alvo][1])+' (gerada)'})));
+  const org=fotosCor().filter(f=>['fundo_infinito','ambiente'].includes(classeDe(f).tipo)).map(f=>({rel:f.arquivo,rot:'original · '+(TIPOS.find(t=>t[0]===classeDe(f).tipo)||[0,''])[1]}));
+  return [...nov,...org];
+}
+function vGerar(modo){
+  const M=MODOS[modo];
+  const todas=(P.estado.runs||[]).filter(r=>M.alvos.includes(r.alvo)&&(!VARS().length||r.cor===COR)),runs=todas.filter(r=>!r.descartado),desc=todas.filter(r=>r.descartado&&r.status==='pronto'),esc_=P.estado.escolhas||{};
+  const kc=a=>(COR?COR+'|':'')+a;
+  const semBase=VARS().length&&!corBase(),outra=VARS().length&&corBase()&&COR!==corBase();
+  const trava=!!(semBase||outra);
+  const emCurso=runs.some(r=>r.status==='rodando');
+  // só trava o botão do MESMO ângulo (evita clique duplo gastando crédito); frente e costas rodam ao mesmo tempo
+  const rodandoAlvo=al=>runs.some(r=>r.status==='rodando'&&r.alvo===alvoDe(al));
+  const origens=modo==='fundo'
+    ?fotosCor().filter(f=>classeDe(f).tipo==='fundo_infinito').map(f=>({rel:f.arquivo,rot:(ANGULOS.find(a=>a[0]===classeDe(f).angulo)||[0,'ângulo ?'])[1]}))
+    :candidatos();
+  const botoes=rel=>modo==='fundo'
+    ?`<button class="btn sm" data-fl="${esc(rel)}" data-al="frente" ${rodandoAlvo('frente')||trava?'disabled':''}>${ic('bolt')} Gerar frente 45°</button><button class="btn sm" data-fl="${esc(rel)}" data-al="costas" ${rodandoAlvo('costas')||trava?'disabled':''}>${ic('bolt')} Gerar costas 45°</button>`
+    :`<button class="btn sm" data-fl="${esc(rel)}" data-al="ambiente" ${rodandoAlvo('ambiente')||trava?'disabled':''}>${ic('bolt')} Gerar ambiente</button>`;
+  $('#corpo').innerHTML=`<div class="card"><h3>${M.titulo}</h3>
+  <p class="d">${modo==='fundo'?'Escolha a foto antiga e o ângulo.':'Escolha a foto que serve de base para o cenário (de preferência uma nova, já em fundo infinito).'} Cada envio gasta ~${M.custo()} créditos e só acontece depois da sua confirmação.${P.flow?'':' <b>Sem chave da Magnific configurada.</b>'}</p>${chips()}
+  ${VARS().length&&!trava?`<div class="aviso ok">Cor-base <b>${esc(COR)}</b>: o que você gerar aqui vale só para ela.</div>`:''}
+  ${semBase?'<div class="aviso er">Defina a cor-base na etapa 2 antes de enviar ao flow. As demais cores saem da ferramenta de troca de cor.</div>':outra?`<div class="aviso">Esta cor sai da ferramenta de troca de cor a partir da cor-base (<b>${esc(corBase())}</b>); por isso o envio ao flow está desligado aqui. Volte à cor-base para gerar.</div>`:''}
+  ${modo==='fundo'&&Object.keys(PTEC).length?`<div class="sec">Tecido a aplicar</div><div class="fa" style="align-items:center"><select id="tec" style="max-width:300px"><option value="">Não trocar (manter o tecido da foto)</option>${Object.entries(PTEC).flatMap(([t,b])=>Object.keys(b.cores||{}).map(c=>`<option value="${esc(t+'|'+c)}" ${TEC===t+'|'+c?'selected':''}>${esc(t)} · ${esc(c)}</option>`)).join('')}</select>
+   <span style="color:var(--mu);font-size:12.5px">${(P.estado.ident||{}).tecido?`Tecido na etapa 2: <b>${esc(P.estado.ident.tecido)}</b>. `:''}Vale para frente e costas 45°; sem escolher, os flows antigos são usados.</span></div>`:''}
+  <div class="sec">${modo==='fundo'?'Fotos de origem':'Fotos que podem servir de base'}</div>
+  ${origens.length?`<div class="grade">${origens.map(o=>`<div class="foto"><div class="ibs">${btnBaixar(o.rel)}${btnPasta(o.rel)}</div><img data-z src="${urlImg(o.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(o.rel.split('/').pop())}</span><span>${esc(o.rot)}</span></div>${botoes(o.rel)}</div></div>`).join('')}</div>`:`<div class="aviso er">${modo==='fundo'?'Nenhuma foto marcada como fundo infinito. Volte à etapa 1.':'Nenhuma foto de base ainda. Gere a frente 45° na etapa 3 primeiro.'}</div>`}
+  <div class="sec">Resultados${runs.length?` (${runs.length})`:''}</div>
+  ${runs.length?runs.slice().reverse().map(r=>{
+    const nm=NOMEALVO[r.alvo],est=r.status==='rodando'?`<span class="spin"></span> gerando${r.andamento?` (${r.andamento.seg}s)`:''}`:r.status==='erro'?`<span class="er">erro: ${esc(r.erro)}</span>`:'<span class="ok">pronto</span>';
+    return`<div class="res"><div class="rh"><span class="badge">${nm[1]}</span>${r.tecido?`<span class="badge" title="Tecido trocado neste envio">${esc(r.tecido)}</span>`:''}<span style="color:var(--mu);font-size:12.5px">a partir de ${esc(r.foto)} · ${hora(r.em)}</span><span style="margin-left:auto">${est}</span>${r.status!=='rodando'?`<button class="ib" data-dc="${esc(r.runId)}" title="Descartar (esconde; os arquivos continuam na pasta _novas)">${ic('x')}</button>${r.status==='pronto'?`<button class="ib" data-rf="${esc(r.runId)}" data-fl="${esc(r.foto)}" data-al="${nm[0]}" title="Descartar e refazer (pede confirmação, gasta créditos)">${ic('re')}</button>`:''}`:''}</div>`+
+    (r.status==='pronto'?`<div class="par"><figure><figcaption><span>Antes</span></figcaption><img data-z src="${urlImg(r.foto)}"></figure>${(r.arquivos||[]).map(a=>{const rel='_novas/'+a,sel=esc_[kc(nm[0])]===a,jaFinal=itensFinal().some(i=>i.rel===rel);return`<figure><figcaption><span>Depois</span>${sel?'<span class="badge sel">escolhida</span>':''}</figcaption><img data-z src="${urlImg(rel)}"><div class="fa"><button class="btn sm ${sel?'':'pri'}" data-us="${esc(a)}" data-al="${nm[0]}" ${sel?'disabled':''}>${sel?'Escolhida':`Usar como ${nm[1]}`}</button><button class="btn sm" data-pf="${esc(rel)}" data-t="${r.alvo}" data-c="${esc(r.cor||'')}" ${jaFinal?'disabled':''}>${ic('plus')} ${jaFinal?'Na produção final':'Produção final'}</button><a class="btn sm" href="${urlImg(rel)}?baixar=1" download>${ic('dl')} Baixar</a><button class="btn sm" data-rv="${esc(rel)}">${ic('folder')} Na pasta</button></div></figure>`}).join('')}</div>`:'')+`</div>`}).join(''):'<p class="d">Nenhum envio ainda para esta cor.</p>'}
+  ${desc.length?`<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--mu)">Descartados (${desc.length})</summary>${desc.map(r=>`<div class="lin"><b>${NOMEALVO[r.alvo][1]} · ${esc(r.foto)} · ${hora(r.em)}</b><button class="btn sm" data-rs="${esc(r.runId)}">Restaurar</button></div>`).join('')}</details>`:''}
+  ${modo==='fundo'?kitHtml():''}
+  ${rodape(modo)}</div>`;
+  if(modo==='fundo')ligarKit();
+  ligaChips();
+  if($('#tec'))$('#tec').onchange=()=>{TEC=$('#tec').value};
+  document.querySelectorAll('[data-dc]').forEach(b=>b.onclick=async()=>{await salvar({descartar:{runId:b.dataset.dc}});aviso('Resultado descartado. Os arquivos continuam em _novas.','ok');await abrir(SEL,true)});
+  document.querySelectorAll('[data-rs]').forEach(b=>b.onclick=async()=>{await salvar({descartar:{runId:b.dataset.rs,restaurar:true}});await abrir(SEL,true)});
+  document.querySelectorAll('[data-fl]:not([data-rf])').forEach(b=>b.onclick=()=>confirmarFlow(b.dataset.fl,b.dataset.al));
+  document.querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>confirmarFlow(b.dataset.fl,b.dataset.al,b.dataset.rf));
+  document.querySelectorAll('[data-us]').forEach(b=>b.onclick=async()=>{await salvar({escolhas:{[kc(b.dataset.al)]:b.dataset.us}});await abrir(SEL,true)});
+  document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=async()=>{await salvaFinal([...itensFinal(),{rel:b.dataset.pf,tipo:b.dataset.t,cor:b.dataset.c}],'Adicionada à produção final.')});
+  ligarRodape(modo);
+  const kitRodando=modo==='fundo'&&(P.estado.runs||[]).some(r=>r.alvo==='kit'&&r.status==='rodando'&&!r.descartado);
+  if(emCurso||kitRodando)setTimeout(()=>{if(ETAPA===modo&&SEL===P.produto.id)abrir(SEL,true)},4000);
+}
+function confirmarFlow(foto,alvo,refazer){
+  const nm=NOMEALVO[alvoDe(alvo)],tx=alvo==='ambiente'?null:textoTecido(TEC),custo=(P.custos||{})[(alvo==='ambiente'?'ambiente':alvo==='costas'?'costas45':'frente45')+(tx?'_tecido':'')]??(alvo==='ambiente'?P.custoAmbiente:P.custo);
+  const d=$('#dlg');d.className='';d.innerHTML=`<h3 style="margin-top:0">${refazer?'Descartar e refazer?':alvo==='ambiente'?'Gerar o ambiente?':'Enviar ao flow de melhoria?'}</h3>${refazer?'<p class="aviso">O resultado atual será descartado (os arquivos continuam em _novas) e um novo será gerado.</p>':''}<p>Foto <b>${esc(foto)}</b> será enviada à Magnific para gerar: <b>${nm[1]}</b>.</p>
+  <img src="${urlImg(foto)}" style="width:180px;border:1px solid var(--bd);border-radius:8px;background:#fff">${tx?`<p class="aviso ok">O tecido será trocado para <b>${esc(tx.nome)}</b> nesta geração.</p><details><summary style="cursor:pointer;color:var(--mu)">Ver o texto que será enviado</summary><div class="desc" style="margin-top:6px">${esc(tx.texto)}</div></details>`:`<p style="color:var(--mu);font-size:12.5px">${alvo==='ambiente'?'':'Tecido: sem troca (mantém o da foto).'}</p>`}<p class="aviso">Custo estimado: ${custo} créditos por execução. O original não é alterado; o resultado vai para a pasta <code>_novas</code>.</p>
+  <div class="acoes" style="border:0"><button class="btn pri" id="sim">Confirmar e gerar</button><button class="btn" id="nao">Cancelar</button></div>`;
+  d.showModal();$('#nao').onclick=()=>d.close();
+  $('#sim').onclick=async()=>{$('#sim').disabled=true;try{await post(`/api/produto/${SEL}/flow`,{foto,alvo,cor:COR,confirmo:true,...(tx?{tecido_texto:tx.texto,tecido_nome:tx.nome}:{})});if(refazer)await salvar({descartar:{runId:refazer}});d.close();await abrir(SEL,true)}catch(e){d.close();aviso('Não iniciou: '+e.message,'er')}};
+}
+
+// ── 7. Produção final: a lista do que será usado ──
+const TIPOS_FINAL=[['frente45','Frente 45°'],['costas45','Costas 45°'],['kit','Kit'],['lado','Lado'],['ambiente','Ambiente'],['detalhe','Detalhe'],['croqui','Croqui'],['modelo','Modelo / selo'],['outro','Outro']];
+const ESPERADOS=['frente45','costas45','ambiente','detalhe','croqui'];
+const nomeTipoF=t=>(TIPOS_FINAL.find(x=>x[0]===t)||[0,t])[1];
+function itensFinal(){return((P&&P.estado&&P.estado.final)||{}).itens||[]}
+// rem = imagens que o usuário tirou da lista de propósito (a adição automática das cores não as traz de volta)
+async function salvaFinal(itens,msg,rem){await salvar({final:{itens,...(rem?{removidos:[...((P.estado.final||{}).removidos||[]),...rem]}:{})}});if(msg)aviso(msg,'ok');await abrir(SEL,true)}
+// imagens marcadas como escolhidas (cor-base e cada cor trocada) que ainda não estão na produção final, na ordem das cores: frente, costas, ambiente
+function escolhidasFora(ignorarRemovidos){
+  const ja=new Set(itensFinal().map(i=>i.rel)),rem=new Set(ignorarRemovidos?[]:((P.estado.final||{}).removidos||[])),esc_=P.estado.escolhas||{},out=[];
+  const cores=VARS().length?[corBase(),...VARS().map(v=>v.cor).filter(c=>c!==corBase())]:[''];
+  for(const c of cores)for(const al of['frente','costas','ambiente']){
+    const a=esc_[c?c+'|'+al:al];if(!a)continue;const rel='_novas/'+a;
+    if(!(P.novas||[]).includes(a)||ja.has(rel)||rem.has(rel)||out.some(x=>x.rel===rel))continue;
+    out.push({rel,tipo:alvoDe(al),cor:c});}
+  return out;
+}
+const AUTO_FINAL=new Set();
+let FCOR='',FCOR_PROD='';   // filtro de cor da produção final ('' = todas)
+// botões de cor (como na etapa Fotos) com a quantidade de imagens de cada cor na lista
+function chipsFinal(it){
+  if(FCOR_PROD!==SEL){FCOR='';FCOR_PROD=SEL}
+  const cores=[...new Set([...VARS().map(v=>v.cor),...it.map(i=>i.cor||'')])].filter(c=>c!==''||it.some(i=>!i.cor)),n=c=>it.filter(i=>(i.cor||'')===c).length;
+  if(cores.length<2)return'';
+  if(FCOR&&!cores.includes(FCOR))FCOR='';
+  return`<div class="chips"><button class="chip ${FCOR===''?'on':''}" data-fc="">Todas<small>${it.length}</small></button>${cores.map(c=>`<button class="chip ${c===FCOR?'on':''}" data-fc="${esc(c)}" ${n(c)?'':'style="opacity:.55"'}>${esc(c||'sem cor')}<small>${c===corBase()?'cor-base · ':''}${n(c)} ${n(c)===1?'imagem':'imagens'}</small></button>`).join('')}</div>`;
+}
+// palpite do tipo e da cor, olhando de onde a imagem veio
+function origemDe(rel){
+  const r=(P.estado.runs||[]).find(x=>(x.arquivos||[]).some(a=>'_novas/'+a===rel));
+  if(r)return{tipo:r.alvo,cor:r.cor||'',rot:NOMEALVO[r.alvo][1]+' (gerada)',descartada:!!r.descartado};
+  const f=todasFotos().find(x=>x.arquivo===rel);
+  if(f){const c=classeDe(f);let t='outro';
+    if(c.tipo==='fundo_infinito')t=['frente45','costas45','lado'].includes(c.angulo)?c.angulo:c.angulo==='frente'?'frente45':c.angulo==='costas'?'costas45':'outro';
+    else if(['detalhe','croqui','ambiente','modelo'].includes(c.tipo))t=c.tipo;
+    return{tipo:t,cor:rel.includes('/')?rel.split('/')[0]:'',rot:'original · '+((TIPOS.find(x=>x[0]===c.tipo)||[0,''])[1])};}
+  return{tipo:'detalhe',cor:COR,rot:rel.startsWith('_final/')?'enviada':'arquivo'};
+}
+function vFinal(){
+  // as cores já trocadas entram sozinhas na lista (uma tentativa por produto e por quantidade, para não repetir se o salvamento falhar)
+  const auto=escolhidasFora(false),ak=SEL+'#'+auto.length;
+  if(auto.length&&!AUTO_FINAL.has(ak)){AUTO_FINAL.add(ak);salvaFinal([...itensFinal(),...auto],auto.length+' imagem(ns) das cores adicionada(s) à produção final.').catch(e=>aviso(e.message,'er'));return}
+  const it=itensFinal(),cont=t=>it.filter(i=>i.tipo===t||(t==='croqui'&&i.tipo==='modelo')).length;
+  $('#corpo').innerHTML=`<div class="card"><h3>Produção final</h3>
+  <p class="d">As imagens que serão usadas neste produto, na ordem em que valem. Só o que está aqui conta; tirar da lista não apaga o arquivo.</p>
+  <div class="fa" style="margin-bottom:14px">${ESPERADOS.map(t=>`<span class="ck ${cont(t)?'ok':''}">${cont(t)?ic('ok'):''} ${nomeTipoF(t)}${cont(t)>1?' ×'+cont(t):''}${cont(t)?'':' · falta'}</span>`).join('')}</div>
+  <div class="fa"><button class="btn pri" id="fad">${ic('plus')} Adicionar imagens do produto</button>
+   <button class="btn" id="fesc" title="Adiciona o que você marcou como escolhida nas etapas 3 e 4">${ic('ok')} Adicionar as escolhidas</button>
+   <span style="display:inline-flex;gap:6px;align-items:center;margin-left:auto"><select id="uptipo" style="width:auto">${TIPOS_FINAL.map(([v,t])=>`<option value="${v}" ${v==='detalhe'?'selected':''}>${t}</option>`).join('')}</select><button class="btn" id="fup" title="Envia uma imagem do computador (ex.: o detalhe feito no D'Rossi Studio) para a pasta _final deste produto">${ic('up')} Enviar do computador</button></span>
+   <input type="file" id="fin" accept="image/png,image/jpeg,image/webp" multiple hidden></div>
+  ${chipsFinal(it)}
+  <div class="sec">Imagens (${FCOR?it.filter(i=>(i.cor||'')===FCOR).length+' de '+it.length:it.length})</div>
+  ${it.length?`<div class="grade">${it.map((i,k)=>FCOR&&(i.cor||'')!==FCOR?'':`<div class="foto"><span class="pos">${k+1}</span><div class="ibs">${btnBaixar(i.rel)}${btnPasta(i.rel)}<button class="ib" data-fx="${k}" title="Tirar da lista (o arquivo continua na pasta)">${ic('x')}</button></div><img data-z src="${urlImg(i.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(i.rel.split('/').pop())}</span>${i.cor?`<span>${esc(i.cor)}</span>`:''}</div>
+   <select data-ft="${k}">${TIPOS_FINAL.map(([v,t])=>`<option value="${v}" ${v===i.tipo?'selected':''}>${t}</option>`).join('')}</select>
+   <div class="fa"><button class="btn sm" data-fm="${k}" data-d="-1" ${k?'':'disabled'} title="Mover para antes">${ic('left')} Antes</button><button class="btn sm" data-fm="${k}" data-d="1" ${k<it.length-1?'':'disabled'} title="Mover para depois">Depois ${ic('right')}</button></div></div></div>`).join('')}</div>`
+   :'<div class="aviso">Lista vazia. Use “Adicionar imagens do produto” para escolher entre as fotos novas e as originais, ou “Enviar do computador” para o detalhe feito fora.</div>'}
+  ${rodape('final')}</div>`;
+  document.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{FCOR=b.dataset.fc;vFinal()});
+  document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>salvaFinal(it.filter((_,k)=>k!==+b.dataset.fx),null,[it[+b.dataset.fx].rel]));
+  document.querySelectorAll('[data-ft]').forEach(s=>s.onchange=()=>salvaFinal(it.map((i,k)=>k===+s.dataset.ft?{...i,tipo:s.value}:i)));
+  document.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{const k=+b.dataset.fm,j=k+ +b.dataset.d,n=it.slice();[n[k],n[j]]=[n[j],n[k]];salvaFinal(n)});
+  $('#fad').onclick=pickerFinal;
+  $('#fesc').onclick=()=>{
+    const ja=new Set(it.map(i=>i.rel)),novos=[];
+    Object.entries(P.estado.escolhas||{}).forEach(([k,arq])=>{const [cor,al]=k.includes('|')?k.split('|'):['',k],rel='_novas/'+arq;
+      if(!ja.has(rel)&&(P.novas||[]).includes(arq)){ja.add(rel);novos.push({rel,tipo:alvoDe(al),cor})}});
+    novos.length?salvaFinal([...it,...novos],novos.length+' imagem(ns) adicionada(s).'):aviso('Nada novo para adicionar: use “Usar como…” nas etapas 3 e 4 para marcar as escolhidas.');
+  };
+  $('#fup').onclick=()=>$('#fin').click();
+  $('#fin').onchange=async()=>{
+    const tipo=$('#uptipo').value,novos=[];
+    for(const f of $('#fin').files){try{const r=await fetch(`/api/produto/${SEL}/final/upload?nome=${encodeURIComponent(f.name)}`,{method:'POST',body:f});const j=await r.json();if(!r.ok)throw new Error(j.erro||r.status);novos.push({rel:j.rel,tipo,cor:COR})}catch(e){aviso(f.name+': '+e.message,'er')}}
+    if(novos.length)salvaFinal([...it,...novos],novos.length+' imagem(ns) enviada(s) e adicionada(s).');
+  };
+  ligarRodape('final');
+}
+// escolhe, entre tudo que existe para o produto, o que entra na produção final
+function pickerFinal(){
+  const it=itensFinal(),ja=new Set(it.map(i=>i.rel));
+  const novos=[...(P.novas||[]).map(a=>'_novas/'+a),...(P.extras||[]).map(a=>'_final/'+a)];
+  const orig=todasFotos().filter(f=>classeDe(f).tipo!=='ignorar').map(f=>f.arquivo);
+  const card=rel=>{const o=origemDe(rel),no=ja.has(rel);return`<label class="${no?'off':''}"><input type="checkbox" value="${esc(rel)}" ${no?'disabled':''}><img src="${urlImg(rel)}" loading="lazy"><small>${no?'já na lista · ':''}${esc(o.rot)}${o.cor?' · '+esc(o.cor):''}${o.descartada?' · descartada':''}</small></label>`};
+  const d=$('#dlg');d.className='amplo';
+  d.innerHTML=`<h3 style="margin-top:0">Adicionar à produção final</h3><p class="d" style="color:var(--mu);margin:0 0 10px">Marque as imagens e confirme. Elas entram no fim da lista; depois você reordena.</p>
+  <div style="max-height:62vh;overflow:auto;display:grid;gap:14px">
+  <div><div class="sec" style="margin-top:0">Fotos novas e enviadas (${novos.length})</div>${novos.length?`<div class="pk">${novos.map(card).join('')}</div>`:'<span style="color:var(--mu);font-size:12.5px">Ainda não há.</span>'}</div>
+  <div><div class="sec">Fotos originais do anúncio (${orig.length})</div><div class="pk">${orig.map(card).join('')}</div></div></div>
+  <div class="acoes" style="border:0"><button class="btn pri" id="pok">Adicionar selecionadas</button><button class="btn" id="pno">Fechar</button></div>`;
+  d.showModal();$('#pno').onclick=()=>d.close();
+  $('#pok').onclick=async()=>{const sel=[...d.querySelectorAll('input:checked')].map(i=>i.value);if(!sel.length){aviso('Marque ao menos uma imagem.');return}
+    d.close();await salvaFinal([...it,...sel.map(rel=>{const o=origemDe(rel);return{rel,tipo:o.tipo,cor:o.cor}})],sel.length+' imagem(ns) adicionada(s).')};
+}
+
+// ── 4. Detalhes ──
+function vDetalhes(){
+  const dt=P.estado.detalhes||{};
+  $('#corpo').innerHTML=`<div class="card"><h3>Detalhes</h3><p class="d">Textos para a foto de detalhe do D'Rossi Studio. Eu leio a descrição e proponho; você edita e aprova.</p>
+  <details><summary style="cursor:pointer;color:var(--mu)">Ver a descrição lida do anúncio</summary><div class="desc" style="margin-top:8px">${esc(P.dados.descricao)}</div></details>
+  <div class="sec">Detalhes que você quer destacar <span style="text-transform:none;letter-spacing:0">(opcional, um por linha)</span></div><textarea id="pedidos" placeholder="ex.: botonê no encosto&#10;base giratória de madeira&#10;tecido">${esc(dt.pedidos||'')}</textarea>
+  <div class="sec">Textos propostos${dt.texto?'':' · aguardando o Claude'}</div><textarea id="texto" style="min-height:260px" placeholder="Os textos aparecem aqui depois que eu gerar.">${esc(dt.texto_editado??dt.texto??'')}</textarea>
+  ${dt.avisos?`<div class="aviso">${esc(dt.avisos)}</div>`:''}
+  <div class="sec">Arte do detalhe (D'Rossi Studio)</div>
+  <p class="d">Monta a foto de detalhe com lupas ampliadas apontando para o produto, usando os textos acima. Escolha a foto de base e abra o Studio; ao salvar, a arte vai direto para a <b>Produção final</b>.</p>
+  <div class="fa" style="align-items:center"><select id="stbase" style="max-width:340px">${(()=>{const cs=candidatos(),pref=(P.estado.escolhas||{})[(COR?COR+'|':'')+'frente'],pr=pref?'_novas/'+pref:(cs[0]||{}).rel;return cs.map(c=>`<option value="${esc(c.rel)}" ${c.rel===pr?'selected':''}>${esc(c.rel.split('/').pop())} · ${esc(c.rot)}</option>`).join('')||'<option value="">Sem foto de base ainda</option>'})()}</select>
+   <button class="btn pri" id="stopen">${ic('bolt')} ${dt.studio?'Refazer do zero com os textos':'Montar a arte no Studio'}</button>${dt.studio?`<button class="btn" id="stcont">${ic('re')} Continuar a edição salva</button>`:''}</div>
+  ${rodape('detalhes',`<button class="btn pri" id="pedir">${ic('msg')} Pedir os textos ao Claude</button>`)}</div>`;
+  $('#stopen').onclick=()=>{const r=$('#stbase').value;r?abrirStudio(r,false):aviso('Escolha uma foto de base.','er')};
+  if($('#stcont'))$('#stcont').onclick=()=>{const r=$('#stbase').value;r?abrirStudio(r,true):aviso('Escolha uma foto de base.','er')};
+  $('#pedir').onclick=async()=>{await salvar({detalhes:{pedidos:$('#pedidos').value},etapas:{detalhes:'pedido'},recado:'Gerar textos de detalhes deste produto.'});aviso('Pedido enviado. O Claude vai escrever os textos.','ok');await abrir(SEL,true)};
+  ligarRodape('detalhes',async()=>{await salvar({detalhes:{pedidos:$('#pedidos').value,texto_editado:$('#texto').value}})});
+}
+
+// ── Arte de detalhe: D'Rossi Studio embutido (modo Lupa) ──
+// lê as linhas "1. Título | descrição" dos textos propostos (só a parte dos detalhes) e posiciona cada lupa sobre o lugar provável no produto
+function lerLupas(txt){
+  const corte=String(txt||'').split(/\n\s*(?:EXTRAS|TÍTULOS|PONTOS)/i)[0],out=[];
+  corte.split('\n').forEach(l=>{const m=l.match(/^\s*\d+[.)]\s*(.+?)\s*\|\s*(.+?)\s*$/);if(!m||out.length>=4)return;
+    let tit=m[1].trim(),cat;const dp=tit.indexOf(':');if(dp>0&&dp<=24){cat=tit.slice(0,dp).trim();tit=tit.slice(dp+1).trim();}   // "Categoria: Valor | descrição"
+    out.push({...(cat?{cat}:{}),title:tit,desc:m[2].trim(),x:50,y:50,lx:50,ly:50})});   // o Studio descobre sozinho onde fica cada coisa na foto
+  return out;
+}
+async function abrirStudio(rel,reabrir){
+  const dt=P.estado.detalhes||{},d=$('#dlgst');
+  d.innerHTML=`<div class="sth"><b>Arte de detalhe · D'Rossi Studio</b><span>Arraste a lupa para mudar de lugar e a bolinha para apontar o detalhe. Troque o estilo no painel do Studio.</span>
+   <span style="margin-left:auto;display:flex;gap:8px"><button class="btn pri" id="stsave" disabled>${ic('ok')} Salvar na produção final</button><button class="btn" id="stclose">Fechar</button></span></div>
+   <iframe id="stif" title="D'Rossi Studio"></iframe>`;
+  let pronto=false,espera=null;
+  const onMsg=async ev=>{
+    const fr=$('#stif');if(!fr||ev.origin!==location.origin||ev.source!==fr.contentWindow||!ev.data||typeof ev.data.type!=='string')return;
+    if(ev.data.type==='drossi:ready'){
+      const b=await (await fetch(urlImg(rel))).blob(),du=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+      const dim=await new Promise(ok=>{const im=new Image();im.onload=()=>ok(im.naturalWidth/im.naturalHeight);im.onerror=()=>ok(1);im.src=du}),
+        rt=Object.entries({'1:1':1,'4:5':.8,'9:16':.5625,'4:3':1.333,'3:2':1.5}).sort((x,y)=>Math.abs(x[1]-dim)-Math.abs(y[1]-dim))[0][0];   // o formato da arte acompanha o da foto (ambiente horizontal, estúdio quadrado...)
+      fr.contentWindow.postMessage(reabrir&&dt.studio?{type:'drossi:load',image:du,state:dt.studio}:{type:'drossi:load',image:du,ratio:rt,patch:{lupas:lerLupas(dt.texto_editado??dt.texto??''),autoPlace:true}},location.origin);
+    }else if(ev.data.type==='drossi:loaded'){pronto=true;$('#stsave').disabled=false}
+    else if(espera&&(ev.data.type==='drossi:exported'||ev.data.type==='drossi:export-failed')){espera(ev.data);espera=null}
+  };
+  window.addEventListener('message',onMsg);
+  const fechar=()=>{window.removeEventListener('message',onMsg);d.close();d.innerHTML=''};
+  $('#stclose').onclick=fechar;d.oncancel=()=>{window.removeEventListener('message',onMsg)};
+  $('#stsave').onclick=async()=>{
+    if(!pronto)return;const bt=$('#stsave');bt.disabled=true;bt.innerHTML='<span class="spin"></span> Gerando...';
+    try{
+      const r=await new Promise((ok,no)=>{espera=ok;$('#stif').contentWindow.postMessage({type:'drossi:export'},location.origin);setTimeout(()=>no(new Error('O Studio demorou demais para exportar.')),40000)});
+      if(r.type==='drossi:export-failed')throw new Error(r.error);
+      const blob=await (await fetch(r.dataUrl)).blob();
+      const up=await fetch(`/api/produto/${SEL}/final/upload?nome=${encodeURIComponent('detalhe_lupa.png')}`,{method:'POST',body:blob}),j=await up.json();if(!up.ok)throw new Error(j.erro||up.status);
+      await salvar({detalhes:{studio:r.state},final:{itens:[...itensFinal(),{rel:j.rel,tipo:'detalhe',cor:COR}]}});
+      fechar();aviso('Arte de detalhe salva na produção final.','ok');await abrir(SEL,true);
+    }catch(e){aviso('Não salvou: '+e.message,'er');bt.disabled=false;bt.innerHTML=ic('ok')+' Salvar na produção final'}
+  };
+  d.showModal();$('#stif').src='/studio/index.html?embed=1&modo=lupa';
+}
+
+// ── 5. Croqui ──
+function vCroqui(){
+  const cr=fotosCor().filter(f=>['croqui','modelo'].includes(classeDe(f).tipo));const c=P.estado.croqui||{};
+  $('#corpo').innerHTML=`<div class="card"><h3>Croqui</h3><p class="d">Croqui, modelo e selo ficam juntos aqui. Só precisa refazer se estiver ruim ou com medidas diferentes da descrição.</p>${chips()}
+  <div class="grade">${cr.map(f=>`<div class="foto"><div class="ibs">${btnBaixar(f.arquivo)}${btnPasta(f.arquivo)}</div><img data-z src="${urlImg(f.arquivo)}"><div class="c"><div class="n"><span>${esc(f.arquivo)}</span></div></div></div>`).join('')||'<div class="aviso er">Sem croqui marcado nas fotos.</div>'}</div>
+  <div class="sec">Decisão</div><select id="dec" style="max-width:320px"><option value="">Escolher...</option>${[['manter','Manter o croqui atual'],['refazer','Refazer (pedir ao Claude)'],['sem','Produto fica sem croqui']].map(([v,t])=>`<option value="${v}" ${c.decisao===v?'selected':''}>${t}</option>`).join('')}</select>
+  <div class="sec">Medidas da descrição para conferir</div><div class="desc">${esc((P.dados.descricao.match(/Dimens[õo]es[\s\S]*?(?=Especifica)/i)||['não encontradas'])[0])}</div>
+  ${rodape('croqui')}</div>`;
+  ligaChips();
+  ligarRodape('croqui',async()=>{await salvar({croqui:{decisao:$('#dec').value}})});
+}
+
+// ── 6. Cores: ferramenta de recolor (máscara local + banco de cores, sem crédito) troca a cor do fundo infinito (frente/costas) e do ambiente; a arte de detalhe se troca sozinha ──
+const _detRodando=new Set();
+let CORES_TEC='',CORES_BASE='';
+const corDoBanco=(cor,tec)=>noBanco(cor,tec).cor;
+function baseDoIdent(){const t=norm((P.estado.ident||{}).base||'');return['champanhe','dourado','preto'].find(b=>t.includes(b))?.toUpperCase()||'SEM'}
+// ── máscara do tecido: gerar / refazer / editar / aprovar (tudo antes de trocar a cor) ──
+const chaveFoto=rel=>String(rel).replace(/[\\/:*?"<>|]+/g,'_');
+function mkEstado(rel){
+  const m=(P.estado.mascaras||{})[rel]||{},ex=(P.mascarasArq||[]).includes(chaveFoto(rel));
+  return{st:m.status==='gerando'?'gerando':!ex?(m.status==='erro'?'erro':''):(m.status||'pronta'),erro:m.erro||'',editada:!!m.editada,em:m.em||''};
+}
+async function mkAcao(rel,acao,corpo){try{await post(`/api/produto/${SEL}/mascara/${acao}`,{foto:rel,...corpo});await abrir(SEL,true)}catch(e){aviso(e.message,'er')}}
+function confirmarMascaraMagnific(rel,existe){
+  const d=$('#dlg');d.className='';
+  d.innerHTML=`<h3 style="margin-top:0">Gerar a máscara pela Magnific?</h3><p>A foto <b>${esc(rel.split('/').pop())}</b> será enviada à Magnific, que devolve a máscara binária do tecido.</p>
+  <img src="${urlImg(rel)}" style="width:180px;border:1px solid var(--bd);border-radius:8px;background:#fff">
+  ${existe?'<p class="aviso">A máscara atual (com suas edições) é substituída, mas fica guardada em <code>data/mascaras/antigas</code>.</p>':''}
+  <p class="aviso">Custo estimado: ${P.custoMascara||P.custo} créditos. Se a máscara chegar menor que a foto (ex.: 1024 px), a troca de cor sai nesse tamanho: a máscara nunca é ampliada. Depois você confere, edita se precisar e aprova.</p>
+  <div class="acoes" style="border:0"><button class="btn pri" id="sim">Confirmar e gerar</button><button class="btn" id="nao">Cancelar</button></div>`;
+  d.showModal();$('#nao').onclick=()=>d.close();
+  $('#sim').onclick=async()=>{$('#sim').disabled=true;try{await post(`/api/produto/${SEL}/mascara/magnific`,{foto:rel,confirmo:true,refazer:existe});d.close();aviso('Máscara enviada à Magnific; leva cerca de 20 a 40 segundos.','ok');await abrir(SEL,true)}catch(e){d.close();aviso('Não iniciou: '+e.message,'er')}};
+}
+function editarMascara(rel){
+  const d=$('#dlgst');d.className='studio';
+  d.innerHTML=`<div class="sth"><b>Máscara · ${esc(rel.split('/').pop())}</b><span>Rosa = tecido que será recolorido. Pincel adiciona, borracha remove. Clique num ponto e, com Shift, em outro: linha reta. Roda do mouse = zoom; botão do meio, Espaço ou ferramenta Mover = arrastar.</span>
+   <span style="margin-left:auto;display:flex;gap:8px"><button class="btn pri" id="mksv">${ic('ok')} Salvar máscara</button><button class="btn" id="mkcl">Fechar</button></span></div>
+   <div class="mkt"><button class="btn sm on" data-t="p">Pincel</button><button class="btn sm" data-t="b">Borracha</button><button class="btn sm" data-t="m">Mover</button>
+    <label>Tamanho <input type="range" id="mkr" min="2" max="150" value="26"><b id="mkrv">26</b></label>
+    <label>Cor da camada <input type="range" id="mkop" min="15" max="90" value="55"></label>
+    <label><input type="checkbox" id="mksolo"> só a máscara</label>
+    <button class="btn sm" id="mkun">Desfazer</button><button class="btn sm" id="mkfit">Ajustar</button><span id="mkpct" style="color:var(--mu)"></span></div>
+   <div class="mkv" id="mkv"><div id="mkst"><canvas id="mkf"></canvas><canvas id="mko"></canvas></div><svg id="mkln" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;display:none"><line stroke="#fff" stroke-width="1.5" stroke-dasharray="5 4"/></svg><div id="mkcur"></div></div>`;
+  d.showModal();
+  const fechar=()=>{document.removeEventListener('keydown',tk);document.removeEventListener('keyup',tku);d.close();d.innerHTML=''};
+  $('#mkcl').onclick=fechar;
+  const foto=new Image(),mim=new Image();let M,mc,F,fc,O,oc,W=0,H=0,s=1,x=0,y=0,ferr='p',desenhando=null,pan=null,esp=false,hist=[],opac=.55,ultimo=null;
+  const vp=$('#mkv'),st=$('#mkst'),cur=$('#mkcur');
+  const ap=()=>{st.style.transform=`translate(${x}px,${y}px) scale(${s})`;$('#mkpct').textContent=Math.round(s*100)+'%'};
+  const ajustar=()=>{const r=vp.getBoundingClientRect();s=Math.min(r.width/W,r.height/H)*.97;x=(r.width-W*s)/2;y=(r.height-H*s)/2;ap()};
+  const pt=e=>{const r=vp.getBoundingClientRect();return[(e.clientX-r.left-x)/s,(e.clientY-r.top-y)/s]};
+  const refazerOv=(x0,y0,w,h)=>{x0=Math.max(0,Math.floor(x0));y0=Math.max(0,Math.floor(y0));w=Math.min(W-x0,Math.ceil(w));h=Math.min(H-y0,Math.ceil(h));if(w<=0||h<=0)return;
+    const md=mc.getImageData(x0,y0,w,h),od=oc.createImageData(w,h),a=Math.round(255*opac);
+    for(let i=0;i<md.data.length;i+=4)if(md.data[i]>127){od.data[i]=255;od.data[i+1]=0;od.data[i+2]=110;od.data[i+3]=a}
+    oc.putImageData(od,x0,y0)};
+  const guardar=()=>{hist.push(mc.getImageData(0,0,W,H));if(hist.length>8)hist.shift()};
+  Promise.all([new Promise(ok=>{foto.onload=ok;foto.src=urlImg(rel)}),new Promise(ok=>{mim.onload=ok;mim.src=`/api/produto/${SEL}/mascara?foto=${encodeURIComponent(rel)}&t=${Date.now()}`})]).then(()=>{
+    W=mim.naturalWidth;H=mim.naturalHeight;
+    M=document.createElement('canvas');M.width=W;M.height=H;mc=M.getContext('2d',{willReadFrequently:true});mc.fillStyle='#000';mc.fillRect(0,0,W,H);mc.drawImage(mim,0,0);
+    F=$('#mkf');O=$('#mko');F.width=O.width=W;F.height=O.height=H;F.style.width=O.style.width=W+'px';F.style.height=O.style.height=H+'px';
+    fc=F.getContext('2d');fc.drawImage(foto,0,0,W,H);oc=O.getContext('2d');refazerOv(0,0,W,H);ajustar();
+  });
+  const marca=()=>{vp.querySelectorAll('[data-t]');document.querySelectorAll('.mkt [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===ferr));vp.style.cursor=ferr==='m'?'grab':'none'};
+  document.querySelectorAll('.mkt [data-t]').forEach(b=>b.onclick=()=>{ferr=b.dataset.t;marca()});
+  $('#mkr').oninput=()=>{$('#mkrv').textContent=$('#mkr').value};
+  $('#mkop').oninput=()=>{opac=$('#mkop').value/100;if(W)refazerOv(0,0,W,H)};
+  $('#mksolo').onchange=()=>{F.style.opacity=$('#mksolo').checked?0:1;vp.style.background=$('#mksolo').checked?'#000':''};
+  $('#mkun').onclick=()=>{const h=hist.pop();if(h){mc.putImageData(h,0,0);refazerOv(0,0,W,H)}};
+  $('#mkfit').onclick=ajustar;
+  const traco=(a,b)=>{const r=+$('#mkr').value;mc.strokeStyle=mc.fillStyle=ferr==='p'?'#fff':'#000';mc.lineWidth=r;mc.lineCap=mc.lineJoin='round';mc.beginPath();mc.moveTo(a[0],a[1]);mc.lineTo(b[0],b[1]+.01);mc.stroke();
+    const x0=Math.min(a[0],b[0])-r/2-2,y0=Math.min(a[1],b[1])-r/2-2;refazerOv(x0,y0,Math.abs(a[0]-b[0])+r+4,Math.abs(a[1]-b[1])+r+4)};
+  vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect(),cx=e.clientX-r.left,cy=e.clientY-r.top,ns=Math.max(.1,Math.min(16,s*Math.exp(-e.deltaY*.0018)));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;ap()},{passive:false});
+  vp.onpointerdown=e=>{if(!W)return;vp.setPointerCapture(e.pointerId);
+    if(e.button===1||ferr==='m'||esp){pan={px:e.clientX,py:e.clientY,x,y};vp.style.cursor='grabbing';return}
+    if(e.button!==0)return;guardar();const p=pt(e);
+    if(e.shiftKey&&ultimo){traco(ultimo,p);ultimo=p;$('#mkln').style.display='none';return}   // Shift + clique: linha reta desde o último ponto
+    desenhando=p;ultimo=p;traco(p,p)};
+  vp.onpointermove=e=>{const r=vp.getBoundingClientRect(),rr=(+$('#mkr').value)*s;cur.style.cssText=`display:${ferr==='m'||esp?'none':'block'};width:${rr}px;height:${rr}px;left:${e.clientX-r.left-rr/2}px;top:${e.clientY-r.top-rr/2}px`;
+    if(pan){x=pan.x+e.clientX-pan.px;y=pan.y+e.clientY-pan.py;ap();return}
+    if(desenhando){const p=pt(e);traco(desenhando,p);desenhando=p;ultimo=p}
+    const ln=$('#mkln');if(e.shiftKey&&ultimo&&!pan){const l=ln.firstChild;l.setAttribute('x1',x+ultimo[0]*s);l.setAttribute('y1',y+ultimo[1]*s);l.setAttribute('x2',e.clientX-r.left);l.setAttribute('y2',e.clientY-r.top);ln.style.display='block'}else ln.style.display='none'};
+  vp.onpointerup=vp.onpointercancel=()=>{desenhando=null;pan=null;marca()};
+  vp.onpointerleave=()=>{cur.style.display='none'};
+  const tk=e=>{if(!d.open)return;if(e.code==='Space'&&!esp){esp=true;vp.style.cursor='grab';e.preventDefault()}else if((e.ctrlKey||e.metaKey)&&e.key==='z'){$('#mkun').click()}else if(e.key==='b')ferr='b',marca();else if(e.key==='p')ferr='p',marca()};
+  const tku=e=>{if(e.code==='Space'){esp=false;marca()}};
+  document.addEventListener('keydown',tk);document.addEventListener('keyup',tku);
+  $('#mksv').onclick=async()=>{if(!W)return;const bt=$('#mksv');bt.disabled=true;
+    try{const blob=await new Promise(ok=>M.toBlob(ok,'image/png')),r=await fetch(`/api/produto/${SEL}/mascara/salvar?foto=${encodeURIComponent(rel)}`,{method:'POST',body:blob}),j=await r.json();if(!r.ok)throw new Error(j.erro||r.status);
+      fechar();aviso('Máscara salva. Confira e aprove para liberar a troca de cor.','ok');await abrir(SEL,true)}catch(er){aviso('Não salvou: '+er.message,'er');bt.disabled=false}};
+  marca();
+}
+
+function vCores(){
+  const base=corBase(),outras=VARS().filter(v=>v.cor!==base),esc_=P.estado.escolhas||{},runs=(P.estado.runs||[]).filter(r=>!r.descartado),dt=P.estado.detalhes||{},porCor=dt.porCor||{};
+  const tecs=Object.keys(BANCO);
+  if(!CORES_TEC||P.produto.id!==CORES_TEC.split('@')[1]){const t=tecs.find(x=>norm(x)===norm((P.estado.ident||{}).tecido||''))||'';CORES_TEC=t+'@'+P.produto.id;CORES_BASE=baseDoIdent()}
+  const tec=CORES_TEC.split('@')[0],emCurso=runs.some(r=>r.status==='rodando');
+  const ult=(cor,alvo,so)=>runs.filter(r=>r.cor===cor&&r.alvo===alvo&&r.status==='pronto'&&(so?r.tecido&&String(r.tecido).startsWith('recolor'):true)).slice(-1)[0];
+  const arq=r=>r&&(r.arquivos||[])[0];
+  const FONTES=[['frente45','Frente 45°','frente'],['costas45','Costas 45°','costas'],['ambiente','Ambiente','ambiente']];
+  const fonte=al=>{const k=FONTES.find(f=>f[0]===al)[2],a=esc_[base+'|'+k]||arq(ult(base,al));return a?'_novas/'+a:''};
+  const fontes=FONTES.map(f=>({al:f[0],nome:f[1],rel:fonte(f[0])}));
+  fontes.forEach(f=>f.mk=f.rel?mkEstado(f.rel):{st:''});
+  const aprov=fontes.filter(f=>f.rel&&f.mk.st==='aprovada'),gerandoM=fontes.some(f=>f.mk.st==='gerando');
+  const img=(r,t,tipo,c)=>{const a=arq(r);return a?`<figure><figcaption><span>${t}</span>${r.de!=null?`<span class="badge ${r.de<=3?'sel':''}" title="Diferença de cor para o banco (ΔE ≤ 3 é bom)">ΔE ${r.de}</span>`:''}</figcaption><img data-z src="${urlImg('_novas/'+a)}"><div class="fa"><button class="btn sm" data-pf="_novas/${esc(a)}" data-t="${tipo}" data-c="${esc(c)}" ${itensFinal().some(i=>i.rel==='_novas/'+a)?'disabled':''}>${ic('plus')} Produção final</button><button class="btn sm" data-rv="_novas/${esc(a)}">${ic('folder')} Na pasta</button></div></figure>`
+    :`<figure><figcaption><span>${t}</span></figcaption><div class="d" style="padding:30px 10px;text-align:center">${runs.some(x=>x.cor===c&&x.alvo===tipo&&x.status==='rodando')?'<span class="spin"></span> trocando...':'ainda não gerado'}</div></figure>`};
+  const card=v=>{
+    const c=v.cor,bc=corDoBanco(c,tec),rf=ult(c,'frente45'),rc=ult(c,'costas45'),ra=ult(c,'ambiente'),err=runs.filter(r=>r.cor===c&&r.status==='erro').slice(-1)[0],det=porCor[c];
+    return`<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">${esc(c)} <small style="color:var(--mu);font-weight:400">${esc(v.ref_sku||'')} · cor no banco: ${bc?`<b>${esc(bc)}</b>`:'<span class="er">não encontrada</span>'}</small></h3>
+    <div class="fa"><button class="btn pri" data-g="${esc(c)}" ${emCurso||!bc||!tec||!aprov.length?'disabled':''}>${ic('bolt')} Trocar para ${esc(c)}</button><span class="d">${aprov.map(f=>f.nome).join(', ')||'aprove a máscara primeiro'}</span></div>
+    ${err?`<div class="aviso er">Último erro: ${esc(err.erro||'')}</div>`:''}
+    <div class="grade">${img(rf,'Frente 45°','frente45',c)}${img(rc,'Costas 45°','costas45',c)}${img(ra,'Ambiente','ambiente',c)}
+    ${det?`<figure><figcaption><span>Detalhe</span><span class="badge sel">automático</span></figcaption><img data-z src="${urlImg(det)}"><div class="fa"><button class="btn sm" data-pf="${esc(det)}" data-t="detalhe" data-c="${esc(c)}" ${itensFinal().some(i=>i.rel===det)?'disabled':''}>${ic('plus')} Produção final</button></div></figure>`:`<figure><figcaption><span>Detalhe</span></figcaption><div class="d" style="padding:30px 10px;text-align:center">${rf?(dt.studio?'<span class="spin"></span> montando...':'faça a arte na etapa Detalhes primeiro'):'sai sozinho depois da frente'}</div></figure>`}</div></div>`;
+  };
+  const validas=outras.filter(v=>corDoBanco(v.cor,tec));
+  $('#corpo').innerHTML=`<div class="card"><h3>Cores</h3><p class="d">Usa a <b>ferramenta de troca de cor</b> (recolor): parte das fotos novas da cor-base <b>${esc(base||'?')}</b> e recolore o tecido com a cor do banco, mantendo luz, sombra e trama. Roda no seu computador, <b>não gasta crédito</b>. A arte de detalhe é refeita sozinha com a frente nova.</p>
+  ${!base?'<div class="aviso er">Defina a cor-base na etapa 2.</div>':''}
+  <div class="fa" style="align-items:center"><span class="d">Tecido do banco:</span><select id="ctec" style="max-width:200px"><option value="">Escolher...</option>${tecs.map(t=>`<option ${t===tec?'selected':''}>${esc(t)}</option>`).join('')}</select>
+  <span class="d">Base da estrutura:</span><select id="cbase" style="max-width:200px">${['SEM','CHAMPANHE','DOURADO','PRETO'].map(b=>`<option ${b===CORES_BASE?'selected':''}>${b}</option>`).join('')}</select>
+  <button class="btn pri" id="gtodas" ${emCurso||!validas.length||!aprov.length?'disabled':''}>${ic('bolt')} Trocar todas as cores (${validas.length})</button></div>
+  <div class="sec">1 · Fotos de origem e máscara do tecido (cor-base)</div>
+  <p class="d" style="margin:0 0 10px">A máscara marca (em rosa) o tecido que será recolorido. Gere, confira, edite se precisar e <b>aprove</b>; só depois a troca de cor é liberada para aquela foto.</p>
+  <div class="grade">${fontes.map(f=>{const m=f.mk;if(!f.rel)return`<figure><figcaption><span>${f.nome}</span></figcaption><div class="d">${f.al==='ambiente'?'escolha o ambiente na etapa 4':'escolha na etapa 3 ("Usar como")'}</div></figure>`;
+    const rot={'':'sem máscara',gerando:'gerando...',erro:'erro',pronta:'aguarda sua aprovação',aprovada:'aprovada'}[m.st];
+    const mm=`<button class="btn sm" data-mm="${esc(f.rel)}" data-ex="${m.st===''||m.st==='erro'?'':'1'}" title="Máscara binária feita pela Magnific: mais precisa em fotos de ambiente. Gasta créditos e pede confirmação.">${ic('bolt')} Máscara Magnific</button>`;
+    const bt=m.st===''||m.st==='erro'?`<button class="btn sm pri" data-mg="${esc(f.rel)}">${ic('bolt')} Gerar máscara</button>${mm}`:m.st==='gerando'?`<span class="d"><span class="spin"></span> gerando...</span>`:
+      `<button class="btn sm" data-me="${esc(f.rel)}">Editar</button><button class="btn sm" data-mr="${esc(f.rel)}">${ic('re')} Refazer</button>${mm}${m.st==='aprovada'?`<button class="btn sm" data-mx="${esc(f.rel)}">Reabrir</button>`:`<button class="btn sm ok" data-ma="${esc(f.rel)}">${ic('ok')} Aprovar</button>`}`;
+    return`<figure><figcaption><span>${f.nome}</span><span class="badge ${m.st==='aprovada'?'sel':''}">${rot}${m.editada&&m.st!==''?' · editada':''}${m.origem==='magnific'&&!m.editada&&m.st!==''?' · Magnific':''}</span></figcaption><div class="mkw"><img data-z src="${urlImg(f.rel)}">${m.st==='pronta'||m.st==='aprovada'?`<div class="mkov" style="--m:url('/api/produto/${SEL}/mascara?foto=${encodeURIComponent(f.rel)}&t=${encodeURIComponent(m.em)}')"></div>`:''}</div>${m.erro&&m.st==='erro'?`<div class="aviso er" style="margin:8px 12px">${esc(m.erro)}</div>`:''}<div class="fa">${bt}</div></figure>`}).join('')}</div>
+  ${aprov.length?'':'<div class="aviso">Aprove ao menos uma máscara para liberar a troca de cor.</div>'}
+  ${outras.length?'':'<div class="aviso">Este produto só tem uma cor.</div>'}</div>${outras.map(card).join('')}<div class="card">${rodape('cores')}</div>`;
+  $('#ctec').onchange=()=>{CORES_TEC=$('#ctec').value+'@'+P.produto.id;vCores()};
+  $('#cbase').onchange=()=>{CORES_BASE=$('#cbase').value};
+  document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=async()=>{await salvaFinal([...itensFinal(),{rel:b.dataset.pf,tipo:b.dataset.t,cor:b.dataset.c}],'Adicionada à produção final.')});
+  ligarRodape('cores');
+  const trocar=async lista=>{
+    try{for(const f of aprov)await post(`/api/produto/${SEL}/recolor`,{foto:f.rel,alvo:f.al,tecido:tec,base:CORES_BASE,cores:lista.map(v=>({cor:v.cor,banco:corDoBanco(v.cor,tec)}))});
+      aviso('Trocando de cor. A primeira vez de cada foto leva mais (gera a máscara).','ok');await abrir(SEL,true)}catch(e){aviso('Não iniciou: '+e.message,'er')}};
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>trocar(outras.filter(v=>v.cor===b.dataset.g)));
+  $('#gtodas').onclick=()=>trocar(validas);
+  // depois que a frente da cor fica pronta: escolhe sozinha e monta a arte de detalhe
+  outras.forEach(v=>{const c=v.cor,a=arq(ult(c,'frente45'));if(!a)return;
+    if(!esc_[c+'|frente'])salvar({escolhas:{[c+'|frente']:a}}).catch(()=>{});
+    const rc=arq(ult(c,'costas45'));if(rc&&!esc_[c+'|costas'])salvar({escolhas:{[c+'|costas']:rc}}).catch(()=>{});
+    const ra=arq(ult(c,'ambiente'));if(ra&&!esc_[c+'|ambiente'])salvar({escolhas:{[c+'|ambiente']:ra}}).catch(()=>{});
+    if(dt.studio&&!porCor[c]&&!_detRodando.has(c)){_detRodando.add(c);detalheCor(c,'_novas/'+a).finally(()=>_detRodando.delete(c))}});
+  document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mkAcao(b.dataset.mg,'gerar',{}));
+  document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>confirmarMascaraMagnific(b.dataset.mm,b.dataset.ex==='1'));
+  document.querySelectorAll('[data-mr]').forEach(b=>b.onclick=()=>{if(confirm('Refazer a máscara? A atual (com suas edições) fica guardada em data/mascaras/antigas.'))mkAcao(b.dataset.mr,'gerar',{refazer:true})});
+  document.querySelectorAll('[data-ma]').forEach(b=>b.onclick=()=>mkAcao(b.dataset.ma,'aprovar',{aprovar:true}));
+  document.querySelectorAll('[data-mx]').forEach(b=>b.onclick=()=>mkAcao(b.dataset.mx,'aprovar',{aprovar:false}));
+  document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>editarMascara(b.dataset.me));
+  if(emCurso||gerandoM)setTimeout(()=>{if(ETAPA==='cores'&&SEL===P.produto.id&&!$('#dlgst').open)abrir(SEL,true)},4000);
+}
+// refaz a arte de detalhe salva (mesmas posições e estilo) com a foto de frente de outra cor, num Studio escondido
+async function detalheCor(cor,rel){
+  const dt=P.estado.detalhes||{},id=SEL;
+  const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-3000px;top:0;width:900px;height:900px;border:0';document.body.append(fr);
+  try{
+    const b=await (await fetch(urlImg(rel))).blob(),du=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+    const r=await new Promise((ok,no)=>{
+      const to=setTimeout(()=>{window.removeEventListener('message',on);no(new Error('Studio demorou'))},45000);
+      const on=ev=>{if(ev.source!==fr.contentWindow||!ev.data)return;
+        if(ev.data.type==='drossi:ready')fr.contentWindow.postMessage({type:'drossi:load',image:du,state:dt.studio},location.origin);
+        else if(ev.data.type==='drossi:loaded')setTimeout(()=>fr.contentWindow.postMessage({type:'drossi:export'},location.origin),700);
+        else if(ev.data.type==='drossi:exported'||ev.data.type==='drossi:export-failed'){clearTimeout(to);window.removeEventListener('message',on);ev.data.type==='drossi:exported'?ok(ev.data):no(new Error(ev.data.error||'falha'))}};
+      window.addEventListener('message',on);fr.src='/studio/index.html?embed=1&modo=lupa';});
+    const blob=await (await fetch(r.dataUrl)).blob(),up=await fetch(`/api/produto/${id}/final/upload?nome=${encodeURIComponent('detalhe_'+cor.replace(/[^\w-]+/g,'_')+'.png')}`,{method:'POST',body:blob}),j=await up.json();if(!up.ok)throw new Error(j.erro||up.status);
+    if(SEL===id){const atual=(P.estado.detalhes||{}).porCor||{};await salvar({detalhes:{porCor:{...atual,[cor]:j.rel}},final:{itens:[...itensFinal(),{rel:j.rel,tipo:'detalhe',cor}]}});aviso('Detalhe de '+cor+' montado sozinho.','ok');await abrir(SEL,true)}
+  }catch(e){aviso('Detalhe de '+cor+': '+e.message,'er')}
+  finally{fr.remove()}
+}
+
+// ── painel da direita: atividade + estrutura ──
+let PAINEL='at',ATV=null;
+const ROBO=`<svg viewBox="0 0 80 80"><g class="corpo">
+ <line x1="40" y1="8" x2="40" y2="16" stroke="var(--tx)" stroke-width="2.5" stroke-linecap="round"/><circle cx="40" cy="7" r="3.5" fill="var(--ac)"/>
+ <rect x="16" y="16" width="48" height="38" rx="12" fill="var(--sf)" stroke="var(--tx)" stroke-width="2.5"/>
+ <rect class="olho" x="26" y="29" width="8" height="10" rx="4" fill="var(--tx)"/><rect class="olho" x="46" y="29" width="8" height="10" rx="4" fill="var(--tx)"/>
+ <path d="M32 46q8 5 16 0" stroke="var(--ac)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+ <rect x="24" y="56" width="32" height="16" rx="6" fill="var(--sf2)" stroke="var(--tx)" stroke-width="2.5"/>
+ <g class="eng"><circle cx="40" cy="64" r="4" fill="none" stroke="var(--ac)" stroke-width="2"/><path d="M40 58v3M40 67v3M34 64h3M43 64h3" stroke="var(--ac)" stroke-width="2"/></g>
+ <g class="mao"><path d="M64 60q10-2 11-14" stroke="var(--tx)" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="75" cy="44" r="3" fill="var(--ac)"/></g>
+</g>
+<g class="zz"><text x="58" y="14" font-size="11" fill="var(--mu)" font-weight="700">z</text><text x="66" y="6" font-size="8" fill="var(--mu)" font-weight="700">z</text></g></svg>`;
+const hora=iso=>new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const TITULO={ocioso:'Em espera',trabalhando:'Trabalhando',aguardando:'Esperando você'};
+const CL={ocioso:'idle',trabalhando:'work',aguardando:'wait'};
+
+function pintaAtividade(){
+  const a=ATV||{estado:'ocioso',texto:'',passos:[]};
+  const e=a.estado||'ocioso',quem=a.quem==='claude'?'Claude':'Sistema';
+  const prog=a.progresso==null?'':`<div class="barra"><i style="width:${a.progresso}%"></i></div>`;
+  const ind=e==='trabalhando'&&a.progresso==null?'<div class="barra ind"><i></i></div>':'';
+  $('#pn').innerHTML=`<div class="bot ${CL[e]}">${ROBO}<div><div class="t">${TITULO[e]} · ${quem}</div><div class="x">${esc(a.texto||'')}</div>${a.produto?`<div class="pj">${esc(a.produto)}${a.etapa?' · '+esc(a.etapa):''}</div>`:''}${prog}${ind}</div></div>
+   <h4>Histórico</h4><div class="log">${(a.passos||[]).slice().reverse().slice(0,40).map(p=>`<div><time>${hora(p.em)}</time><span class="${p.quem==='claude'?'cl':''}">${esc(p.texto)}</span></div>`).join('')||'<span style="color:var(--mu)">Nada ainda.</span>'}</div>`;
+}
+function pintaEstrutura(){
+  const arv={};let sem=0;
+  LISTA.forEach(p=>{const i=p.ident;if(!i||!i.tipo){sem++;return}
+    (p.cores&&p.cores.length?p.cores:[i.cor]).forEach(cor=>{
+      const cam=[i.tipo,i.modelo,i.base,i.tecido,cor].map(x=>(x||'').trim());
+      let n=arv;cam.forEach((c,k)=>{const nome=c||'(falta)';n[nome]=n[nome]||{_p:[],_f:{}};if(k<4)n=n[nome]._f;else n[nome]._p.push(p)})})});
+  const no=o=>Object.entries(o).map(([nome,v])=>{
+    const filhos=Object.keys(v._f).length?no(v._f):'';
+    const prods=v._p.map(p=>`<div class="pr" data-id="${p.id}"><b>${esc(p.titulo||p.nome)}</b></div>`).join('');
+    return`<details open><summary class="${nome==='(falta)'?'falta':''}">${esc(nome)}</summary>${filhos}${prods}</details>`}).join('');
+  $('#pn').innerHTML=`<a class="btn pri" href="/estrutura.html" target="_blank" rel="noopener" style="margin-bottom:10px">${ic('ext')} Abrir em nova aba</a><p style="color:var(--mu);font-size:12.5px;margin:0 0 8px">Pasta de destino: <code>Tipo / Modelo / Base / Tecido / Cor</code>. Só local, em <code>W:\\2026\\Correção Fotos Antigas\\Organizado</code>; nada vai ao FTP.</p>
+   <div class="arv">${Object.keys(arv).length?no(arv):'<span style="color:var(--mu)">Nenhum produto identificado ainda. Preencha a etapa 2 de um produto.</span>'}</div>
+   ${sem?`<h4>Sem identificação</h4><span style="color:var(--mu);font-size:12px">${sem} produtos</span>`:''}`;
+  $('#pn').querySelectorAll('.pr').forEach(e=>e.onclick=()=>{const p=LISTA.find(x=>x.id===e.dataset.id);if(p){ABA=p.aba;abrir(p.id)}});
+}
+function pintaPainel(){PAINEL==='at'?pintaAtividade():pintaEstrutura()}
+$('#dtabs').onclick=e=>{const p=e.target.dataset.p;if(!p)return;PAINEL=p;document.querySelectorAll('#dtabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));pintaPainel()};
+// esconder/mostrar o painel (lembra a escolha)
+const setDir=v=>{document.body.classList.toggle('sem-dir',!v);guard(()=>localStorage.setItem('cfa_dir',v?'1':'0'))};
+setDir(guard(()=>localStorage.getItem('cfa_dir'))!=='0');
+$('#fdir').onclick=()=>setDir(false);$('#adir').onclick=()=>setDir(true);
+let CRED=null;
+async function pintaCred(){try{const c=await api('/api/creditos');if(JSON.stringify(c)===JSON.stringify(CRED))return;CRED=c;
+  $('#cred').innerHTML=`<span>Créditos usados</span><b>${c.creditos}</b><span>${c.execucoes} execuç${c.execucoes===1?'ão':'ões'} · ${c.custoPorExecucao} cada (estimativa)</span>${c.ultimas.length?`<div class="l">${c.ultimas.slice(0,3).map(r=>`<div>${hora(r.em)} · ${esc(String(r.alvo||'').replace('45',' 45°'))} · ref. ${r.ref} · ${r.status}</div>`).join('')}</div>`:''}`}catch{}}
+pintaCred();setInterval(pintaCred,3000);
+// ── controle de uso: gastos (gerações na Magnific) e salvos (detalhes, troca de cor e kits feitos no computador) ──
+let USO=null;
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+function contar(el,de,ate){if(de===ate){el.textContent=fmt(ate);return}const t0=performance.now(),d=Math.min(900,300+Math.abs(ate-de)*3);
+  const passo=t=>{const k=Math.min(1,(t-t0)/d),v=de+(ate-de)*(1-Math.pow(1-k,3));el.textContent=fmt(v);if(k<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)}
+function hudBase(){
+  $('#hud').innerHTML=`<div class="hud">
+   <button class="hb g" id="hbg" title="Créditos gastos nas gerações da Magnific. Clique para ver o detalhe."><svg class="i asa"><use href="#i-moeda"/></svg><span class="tx"><span class="rot">Gastos</span><b id="hg">0</b></span><small id="hgs"></small></button>
+   <button class="hb e" id="hbe" title="Créditos que teriam sido gastos se o que foi feito no computador (detalhes e troca de cor) fosse gerado na Magnific. Clique para ver o detalhe."><svg class="i asa" viewBox="0 0 32 24"><use href="#i-asas"/></svg><span class="tx"><span class="rot">Salvos</span><b id="he">0</b></span><small id="hes"></small></button></div>`;
+  $('#hbg').onclick=()=>abrirUso('g');$('#hbe').onclick=()=>abrirUso('e');
+}
+function hudAtualiza(u,anterior){
+  if(!$('#hg'))hudBase();
+  const pares=[['g',u.totalGasto,anterior?anterior.totalGasto:0,`${u.geracoes} geraç${u.geracoes===1?'ão':'ões'}${u.hoje.geracoes?' · hoje '+fmt(u.hoje.gasto):''}`],
+               ['e',u.totalEconomia,anterior?anterior.totalEconomia:0,`${u.feitosLocal} feitos no PC${u.hoje.local?' · hoje '+fmt(u.hoje.economia):''}`]];
+  for(const [k,v,antes,sub] of pares){
+    const el=$('#h'+k),btn=$('#hb'+k),de=Number((el.dataset.v)||0);el.dataset.v=v;contar(el,anterior?de:0,v);$('#h'+k+'s').textContent=sub;
+    if(anterior&&v>antes){btn.classList.remove('bate');void btn.offsetWidth;btn.classList.add('bate');const p=document.createElement('span');p.className='pop';p.textContent='+'+fmt(v-antes);btn.append(p);setTimeout(()=>p.remove(),1400)}}
+}
+async function pintaHud(){try{const u=await api('/api/uso');if(JSON.stringify(u)===JSON.stringify(USO))return;const ant=USO;USO=u;hudAtualiza(u,ant);if($('#dlg').open&&$('#dlg').classList.contains('uso'))refrescaUso()}catch{}}
+const TIPO_ULT=k=>({frente45:'frente 45°',costas45:'costas 45°',frente45_tecido:'frente 45° + tecido',costas45_tecido:'costas 45° + tecido',ambiente:'ambiente',mascara:'máscara'})[k]||k;
+let UTAB='g',HIST=null;
+const diaDe=iso=>{try{return iso?new Date(iso).toLocaleDateString('sv'):''}catch{return''}};
+const rotDia=d=>{const hj=new Date().toLocaleDateString('sv'),on=new Date(Date.now()-864e5).toLocaleDateString('sv'),[,m,dd]=d.split('-');return dd+'/'+m+(d===hj?' · hoje':d===on?' · ontem':'')};
+function listaHist(itens,vazio){
+  if(!itens.length)return`<p class="d" style="color:var(--mu)">${vazio}</p>`;
+  const por={};itens.forEach(i=>{(por[diaDe(i.em)||'sem data']||=[]).push(i)});
+  return Object.keys(por).sort().reverse().map(d=>{const l=por[d],t=l.reduce((a,i)=>a+i.creditos,0);
+    return`<div class="dia"><div class="dh2"><b>${d==='sem data'?'Sem data':rotDia(d)}</b><span>${l.length} ${l.length===1?'item':'itens'} · ${fmt(t)} créditos</span></div>${l.map(i=>`<div class="hl"><time>${i.em?hora(i.em):'--:--'}</time><span>${esc(i.nome)}${i.vezes>1?' ×'+i.vezes:''}${i.cor?' · '+esc(i.cor):''}</span><span class="pr2" title="${esc(i.produto)}">ref. ${i.ref}</span><em>${i.status?esc(i.status)+' · ':''}${fmt(i.creditos)}</em></div>`).join('')}</div>`}).join('');
+}
+function porProduto(itens){
+  const m={};itens.forEach(i=>{const x=(m[i.id]||={ref:i.ref,nome:i.produto,n:0,c:0});x.n++;x.c+=i.creditos});
+  const l=Object.values(m).sort((a,b)=>b.c-a.c);
+  return l.length?`<table><tr><th>Produto</th><th class="n">Itens</th><th class="n">Créditos</th></tr>${l.map(x=>`<tr><td title="${esc(x.nome)}">ref. ${x.ref} · ${esc(x.nome.slice(0,38))}</td><td class="n">${x.n}</td><td class="n">${fmt(x.c)}</td></tr>`).join('')}</table>`:'';
+}
+function desenhaUso(){
+  const u=USO,d=$('#dlg');if(!u)return;d.className='uso';
+  const tab=UTAB,g=tab==='g',itens=HIST?(g?HIST.gastos:HIST.salvos):[];
+  const abas=`<div class="tabs" style="margin:10px 0">${[['g','Gastos'],['e','Salvos'],['v','Valores']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-ut="${k}">${t}</button>`).join('')}</div>`;
+  const lin=(l,grupo)=>l.map(r=>`<tr><td>${esc(r.nome)}</td><td class="n">${r.n}</td><td class="n"><input type="number" min="0" step="1" data-cg="${grupo}.${r.k}" value="${r.unit}"></td><td class="n">${fmt(r.creditos)}</td></tr>`).join('');
+  const porTipo=l=>`<table><tr><th>Tipo</th><th class="n">Feitos</th><th class="n">Créditos</th></tr>${l.filter(r=>r.n).map(r=>`<tr><td>${esc(r.nome)}</td><td class="n">${r.n}${r.hoje?` <small style="color:var(--mu)">(hoje ${r.hoje})</small>`:''}</td><td class="n">${fmt(r.creditos)}</td></tr>`).join('')}</table>`;
+  let corpo;
+  if(tab==='v')corpo=`<div class="sec" style="margin-top:6px">Gastos: créditos por geração</div>
+    <table><tr><th>Flow</th><th class="n">Gerações</th><th class="n">Créd. cada</th><th class="n">Total</th></tr>${lin(u.gasto,'gasto')}</table>
+    <div class="sec" style="margin-top:6px">Salvos: créditos equivalentes</div>
+    <table><tr><th>Item</th><th class="n">Feitos</th><th class="n">Créd. equiv.</th><th class="n">Total</th></tr>${lin(u.economia,'economia')}</table>
+    <p class="d" style="color:var(--mu);font-size:12px;margin:0 0 10px">“Créd. equiv.” é quanto o item custaria se fosse gerado na Magnific (kits ficam em 0). O histórico usa os valores desta tabela.</p>`;
+  else corpo=`<div class="gr" style="grid-template-columns:1fr 1fr"><div><span>${g?'Total gasto':'Total salvo'}</span><b style="color:var(--${g?'ac':'ok'})">${fmt(g?u.totalGasto:u.totalEconomia)}</b><span>${g?u.geracoes+' gerações':u.feitosLocal+' itens feitos no computador'}</span></div>
+     <div><span>Hoje</span><b style="color:var(--${g?'ac':'ok'})">${fmt(g?u.hoje.gasto:u.hoje.economia)}</b><span>${g?u.hoje.geracoes+' gerações':u.hoje.local+' itens'}</span></div></div>
+    <div class="sec" style="margin-top:6px">Por tipo</div>${porTipo(g?u.gasto:u.economia)}
+    <div class="sec" style="margin-top:6px">Por produto</div>${HIST?porProduto(itens):'<p class="d">Carregando…</p>'}
+    <div class="sec" style="margin-top:6px">Histórico</div>${HIST?listaHist(itens,g?'Nenhuma geração ainda.':'Nada feito no computador ainda.'):''}
+    <p class="d" style="color:var(--mu);font-size:12px;margin:6px 0 10px">${g?'Contagem local desta ferramenta (não consulta o saldo da Magnific).':'Itens feitos no computador: o crédito mostrado é o que seriam se fossem gerados na Magnific. Os detalhes usam a data do arquivo.'}</p>`;
+  d.innerHTML=`<h3>Controle de uso</h3>${abas}${corpo}<div class="acoes" style="border:0">${tab==='v'?'<button class="btn pri" id="usv">Salvar valores</button>':''}<button class="btn" id="usf">Fechar</button></div>`;
+  d.querySelectorAll('[data-ut]').forEach(b=>b.onclick=()=>{UTAB=b.dataset.ut;desenhaUso()});
+  $('#usf').onclick=()=>d.close();
+  if($('#usv'))$('#usv').onclick=async()=>{const b={gasto:{},economia:{}};d.querySelectorAll('[data-cg]').forEach(i=>{const[gr,k]=i.dataset.cg.split('.');b[gr][k]=Number(i.value)});
+    try{await post('/api/custos',b);USO=null;await pintaHud();HIST=await api('/api/uso/historico');desenhaUso();aviso('Valores salvos.','ok')}catch(e){aviso(e.message,'er')}};
+}
+async function refrescaUso(){if(UTAB==='v')return;try{HIST=await api('/api/uso/historico');desenhaUso()}catch{}}
+async function abrirUso(tab){UTAB=tab||'g';HIST=null;await pintaHud();if(!USO){USO=await api('/api/uso')}desenhaUso();const d=$('#dlg');if(!d.open)d.showModal();try{HIST=await api('/api/uso/historico');desenhaUso()}catch{}}
+pintaHud();setInterval(pintaHud,3000);
+setInterval(async()=>{try{const a=await api('/api/atividade');if(JSON.stringify(a)!==JSON.stringify(ATV)){ATV=a;if(PAINEL==='at')pintaAtividade()}}catch{}},2000);
+
+// atualização ao vivo quando o Claude altera o estado
+setInterval(async()=>{try{const v=(await api('/api/versao')).v;if(VER&&v!==VER&&SEL&&!document.activeElement.matches('input,textarea,select')&&!$('#dlg').open)abrir(SEL,true);VER=v}catch{}},4000);
+window.addEventListener('hashchange',()=>{const p=LISTA.find(x=>x.id===location.hash.slice(1));if(p){ABA=p.aba;abrir(p.id)}});
+carregarLista().then(()=>{const id=location.hash.slice(1);const p=LISTA.find(x=>x.id===id);if(p){ABA=p.aba;abrir(p.id)}});
+</script>
+</body>
+</html>

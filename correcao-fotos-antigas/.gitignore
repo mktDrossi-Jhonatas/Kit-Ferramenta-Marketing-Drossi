@@ -1,0 +1,3 @@
+# dados do trabalho (produtos baixados, estado, máscaras) e cópias de segurança locais: não vão para o repositório
+data/
+*.bak*
