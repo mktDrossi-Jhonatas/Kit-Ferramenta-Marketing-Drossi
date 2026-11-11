@@ -520,6 +520,40 @@ dialog h3{font:500 22px/1.2 var(--f-disp);letter-spacing:-.012em}
 .onda-fundo{position:absolute;left:0;right:0;top:0;height:460px;z-index:-1;opacity:.4;transition:opacity .8s var(--ease);
   -webkit-mask:linear-gradient(180deg,#000 0%,#000 28%,transparent 100%);mask:linear-gradient(180deg,#000 0%,#000 28%,transparent 100%)}
 .centro:has(.inicio) .onda-fundo{opacity:.16}
+/* carregando: a onda do fundo acorda; quando gasta/salva, ela acende */
+.centro .onda-fundo.ocupado{opacity:.58}
+.centro .onda-fundo.acende{opacity:.8;transition-duration:.25s}
+/* carregando: três pingos de tinta que incham um após o outro (no lugar da rodinha) */
+.spin{display:inline-block;vertical-align:-1px;width:24px;height:10px;border:0;border-radius:0;
+  background:radial-gradient(circle closest-side,var(--ac) 92%,transparent) 0 50%/8px 8px no-repeat,
+    radial-gradient(circle closest-side,var(--wa) 92%,transparent) 50% 50%/8px 8px no-repeat,
+    radial-gradient(circle closest-side,var(--ul) 92%,transparent) 100% 50%/8px 8px no-repeat;
+  animation:pinga 1.05s var(--ease) infinite}
+@keyframes pinga{0%,100%{background-size:8px 8px,3px 3px,3px 3px}33%{background-size:3px 3px,8px 8px,3px 3px}66%{background-size:3px 3px,3px 3px,8px 8px}}
+/* brilho de tinta que se espalha por trás do conteúdo quando gasta ou salva */
+.brilho{position:absolute;left:var(--x);top:var(--y);width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--c) 34%,transparent) 0,color-mix(in srgb,var(--c) 12%,transparent) 32%,transparent 62%);
+  animation:brilha 2.2s var(--ease) forwards}
+@keyframes brilha{0%{transform:scale(.08);opacity:0}16%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+.hb{transition:box-shadow 1.2s var(--ease)}
+.hb.brilhando{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent),0 0 34px -4px color-mix(in srgb,var(--c) 70%,transparent);transition-duration:.3s}
+/* vinheta: a borda da área de trabalho pisca na cor do contador a cada gasto ou salvo */
+.vinheta{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 90px 6px color-mix(in srgb,var(--c) 38%,transparent),inset 0 0 220px 30px color-mix(in srgb,var(--c) 14%,transparent);
+  animation:pisca 1.6s var(--ease) forwards}
+@keyframes pisca{0%{opacity:0}14%{opacity:1}34%{opacity:.55}48%{opacity:.85}100%{opacity:0}}
+/* notificação embaixo: ícone + valor (- gasto, + salvo) */
+#notasUso{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:31;display:flex;flex-direction:column-reverse;align-items:center;gap:8px;pointer-events:none}
+.nu{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:blur(10px);
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 10px 30px -12px color-mix(in srgb,var(--c) 70%,transparent),0 2px 8px rgba(0,0,0,.18);
+  color:var(--tx);font-size:13px;white-space:nowrap;animation:nuEntra .5s var(--ease) both}
+.nu.sai{animation:nuSai .45s var(--ease) forwards}
+.nu .i{width:20px;height:20px;color:var(--c);flex:none}
+.nu b{font-family:var(--f-mono);font-size:16px;color:var(--c);letter-spacing:-.01em}
+.nu span{color:var(--mu)}
+@keyframes nuEntra{from{opacity:0;transform:translateY(16px) scale(.94);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+@keyframes nuSai{to{opacity:0;transform:translateY(8px) scale(.97);filter:blur(3px)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none;background-size:6px 6px,6px 6px,6px 6px}.brilho{display:none}.vinheta{animation-duration:2.4s}.nu,.nu.sai{animation-duration:.01s}}
 aside.esq{position:relative;isolation:isolate}
 .onda-marca{position:absolute;left:0;right:0;top:0;height:170px;z-index:-1;opacity:.42;
   -webkit-mask:linear-gradient(180deg,#000 25%,transparent 100%);mask:linear-gradient(180deg,#000 25%,transparent 100%)}
@@ -631,7 +665,7 @@ async function carregarLista(){
 $('#lista').onclick=e=>{const b=e.target.closest('.it');if(b)abrir(b.dataset.id)};
 $('#busca').oninput=carregarLista;
 
-function verEstrutura(){SEL=null;P=null;$('#main').style.padding='0';$('#main').innerHTML='<iframe src="/estrutura.html?projecao=1" style="border:0;width:100%;height:100%"></iframe>'}
+function verEstrutura(){SEL=null;P=null;try{history.replaceState(null,'',location.pathname)}catch{}guard(()=>localStorage.removeItem('cfa_ultimo'));$('#main').style.padding='0';$('#main').innerHTML='<iframe src="/estrutura.html?projecao=1" style="border:0;width:100%;height:100%"></iframe>'}
 async function abrir(id,manter){
   $('#main').style.padding='';
   SEL=id;if(!manter){ETAPA='final';TEC=''}
@@ -687,7 +721,15 @@ document.addEventListener('click',e=>{
 });
 
 // ── tela do produto ──
+// guarda o anúncio e a etapa abertos (no endereço e no navegador): F5 ou fechar e abrir o site volta para onde você estava
+function guardaUltimo(){if(!SEL)return;try{history.replaceState(null,'','#'+SEL+'/'+ETAPA)}catch{}guard(()=>localStorage.setItem('cfa_ultimo',JSON.stringify({id:SEL,etapa:ETAPA})))}
+function ultimoAberto(){
+  const h=location.hash.slice(1).split('/');let id=h[0],etapa=h[1];
+  if(!id){const u=guard(()=>JSON.parse(localStorage.getItem('cfa_ultimo')||'null'));if(u){id=u.id;etapa=u.etapa}}
+  return{id,etapa:ETAPAS.some(e=>e[0]===etapa)?etapa:''};
+}
 function render(){
+  guardaUltimo();
   const p=P.produto,m=$('#main'),nn=(P.novas||[]).length;
   const passos=ETAPAS.map(([k,t],i)=>{const s=status(k),c=CLS_ST[s]||'';return`<div class="st ${k===ETAPA?'on':''}" data-k="${k}"><span class="nn ${c}">${s==='aprovado'?ic('ok'):k==='final'?ic('zip'):ETAPAS.filter(e=>e[0]!=='final').findIndex(e=>e[0]===k)+1}</span><div style="min-width:0"><b>${t}</b><small class="${c}">${NOME_ST[s]||(k==='final'?resumoFinal():'Pendente')}</small></div></div>`}).join('');
   const baixado=P.baixado;
@@ -946,6 +988,21 @@ function kitHtml(){
   <div class="sec">Gerar a partir de</div>
   ${fontes.length?`<div class="grade">${fontes.map(o=>`<div class="foto ${o.rel.startsWith('_enviadas/')?'env':''}">${selo(o.rel)}<div class="ibs">${btnBaixar(o.rel)}${btnPasta(o.rel)}</div><img data-z src="${urlImg(o.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(o.rel.split('/').pop())}</span><span>${esc(o.rot)}</span></div><button class="btn sm" data-kg="${esc(o.rel)}" ${sel&&!ocupado(o.rel)?'':'disabled'}>${ic('bolt')} ${ocupado(o.rel)?'Gerando kit...':sel?'Gerar kit '+KITN.slice().sort((a,b)=>a-b).join(', '):'Escolha o tamanho'}</button></div></div>`).join('')}</div>`:'<div class="aviso er">Não há foto de fundo infinito para o kit. Gere a frente 45° acima ou marque uma foto como fundo infinito na etapa 1.</div>'}`;
 }
+const ehMisto=()=>{const r=P&&P.reuso;return!!(r&&r.alvo&&r.alvo.misto)};
+// kit misto de cada cor sai sozinho: para toda cor que já tem a frente 45° de TODAS as peças (vinda dos anúncios de origem) e ainda não teve kit misto
+// (local, sem crédito; um kit descartado ou com erro não é refeito sozinho). Cada cor, uma vez por sessão.
+const _kmTentou=new Set();let _kmTimer=0;
+function autoKitMisto(){
+  if(!ehMisto()||!P.baixado)return;
+  const id=SEL,r=P.reuso,comp=r.alvo.comp,runs=P.estado.runs||[];
+  const prontas=(r.alvo.cores||[]).filter(cor=>cor&&comp.every(c=>r.copiar.some(x=>x.slot==='frente45'&&x.comp===c.tipo&&x.cor===cor)));
+  const faltam=prontas.filter(cor=>!_kmTentou.has(id+'|'+cor)&&!runs.some(x=>x.alvo==='kit'&&x.kit==='misto'&&x.cor===cor));
+  if(faltam.length){faltam.forEach(c=>_kmTentou.add(id+'|'+c));
+    (async()=>{try{for(const c of faltam)await post(`/api/produto/${id}/kit-misto`,{cor:c});aviso('Montando o kit de '+faltam.length+' cor(es) sozinho...','ok')}catch(e){aviso('Kit misto: '+e.message,'er')}
+      if(SEL===id)setTimeout(()=>{if(SEL===id)abrir(id,true)},3000)})();return}
+  if(runs.some(x=>x.alvo==='kit'&&x.kit==='misto'&&x.status==='rodando'&&!x.descartado)&&!_kmTimer)
+    _kmTimer=setTimeout(()=>{_kmTimer=0;if(SEL===id&&['final','cores'].includes(ETAPA)&&!$('#dlg').open&&!$('#dlgst').open)abrir(id,true)},5000);
+}
 // kit com produtos diferentes (1 namoradeira + 2 poltronas...): usa as fotos de frente 45° prontas dos outros anúncios, uma por peça
 function kitMistoHtml(){
   const r=P.reuso;if(!r||!r.alvo||!r.alvo.misto)return'';
@@ -1003,7 +1060,7 @@ function vGerar(modo){
   <div class="sec">Resultados${runs.length?` (${runs.length})`:''}</div>
   ${runs.length?runs.slice().reverse().map(r=>{
     const nm=NOMEALVO[r.alvo],est=r.status==='rodando'?`<span class="spin"></span> gerando${r.andamento?` (${r.andamento.seg}s)`:''}`:r.status==='erro'?`<span class="er">erro: ${esc(r.erro)}</span>`:'<span class="ok">pronto</span>';
-    return`<div class="res"><div class="rh"><span class="badge">${nm[1]}</span>${r.tecido?`<span class="badge" title="Tecido trocado neste envio">${esc(r.tecido)}</span>`:''}<span style="color:var(--mu);font-size:12.5px">a partir de ${esc(r.foto)} · ${hora(r.em)}</span><span style="margin-left:auto">${est}</span>${r.status!=='rodando'?`<button class="ib" data-dc="${esc(r.runId)}" title="Descartar (esconde; os arquivos continuam na pasta _novas)">${ic('x')}</button>${r.status==='pronto'?`<button class="ib" data-rf="${esc(r.runId)}" data-fl="${esc(r.foto)}" data-al="${nm[0]}" title="Descartar e refazer (pede confirmação, gasta créditos)">${ic('re')}</button>`:''}`:''}</div>`+
+    return`<div class="res"><div class="rh"><span class="badge">${nm[1]}</span>${r.tecido?`<span class="badge" title="Tecido trocado neste envio">${esc(r.tecido)}</span>`:''}<span style="color:var(--mu);font-size:12.5px">a partir de ${esc(r.foto)} · ${hora(r.em)}</span><span style="margin-left:auto">${est}</span>${r.status!=='rodando'?`<button class="ib" data-dc="${esc(r.runId)}" title="Descartar (esconde; os arquivos continuam na pasta _novas)">${ic('x')}</button>${r.status==='pronto'&&!String(r.tecido||'').startsWith('recolor')?`<button class="ib" data-rf="${esc(r.runId)}" data-fl="${esc(r.foto)}" data-al="${nm[0]}" title="Descartar e refazer (pede confirmação, gasta créditos)">${ic('re')}</button>`:''}`:''}</div>`+
     (r.status==='pronto'?`<div class="par"><figure><figcaption><span>Antes</span></figcaption><img data-z src="${urlImg(r.foto)}"></figure>${(r.arquivos||[]).map(a=>{const rel='_novas/'+a,sel=esc_[kc(nm[0])]===a,jaFinal=itensFinal().some(i=>i.rel===rel);return`<figure><figcaption><span>Depois</span>${sel?'<span class="badge sel">escolhida</span>':''}</figcaption><img data-z src="${urlImg(rel)}"><div class="fa"><button class="btn sm ${sel?'':'pri'}" data-us="${esc(a)}" data-al="${nm[0]}" ${sel?'disabled':''}>${sel?'Escolhida':`Usar como ${nm[1]}`}</button><button class="btn sm" data-pf="${esc(rel)}" data-t="${r.alvo}" data-c="${esc(r.cor||'')}" ${jaFinal?'disabled':''}>${ic('plus')} ${jaFinal?'Na produção final':'Produção final'}</button><a class="btn sm" href="${urlImg(rel)}?baixar=1" download>${ic('dl')} Baixar</a><button class="btn sm" data-rv="${esc(rel)}">${ic('folder')} Na pasta</button></div></figure>`}).join('')}</div>`:'')+`</div>`}).join(''):'<p class="d">Nenhum envio ainda para esta cor.</p>'}
   ${desc.length?`<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--mu)">Descartados (${desc.length})</summary>${desc.map(r=>`<div class="lin"><b>${NOMEALVO[r.alvo][1]} · ${esc(r.foto)} · ${hora(r.em)}</b><button class="btn sm" data-rs="${esc(r.runId)}">Restaurar</button></div>`).join('')}</details>`:''}
   ${modo==='fundo'?kitHtml():''}
@@ -1022,6 +1079,8 @@ function vGerar(modo){
   if(emCurso||kitRodando)setTimeout(()=>{if(ETAPA===modo&&SEL===P.produto.id)abrir(SEL,true)},4000);
 }
 function confirmarFlow(foto,alvo,refazer){
+  // o flow de ambiente cria a cena a partir de uma foto de ESTÚDIO (frente 45°, kit); com um ambiente já pronto de origem ele refaz a cena e inventa outra (zoom, objetos), gastando crédito à toa
+  if(alvo==='ambiente'&&/^_novas\/[^/]*_ambiente_/.test(String(foto))){aviso('Esta origem já é um ambiente gerado. O ambiente deve sair de uma foto de estúdio (frente 45° ou kit). Para outra cor, use a troca de cor na etapa Cores.','er');return}
   const nm=NOMEALVO[alvoDe(alvo)],tx=alvo==='ambiente'?null:textoTecido(TEC),custo=(P.custos||{})[(alvo==='ambiente'?'ambiente':alvo==='costas'?'costas45':'frente45')+(tx?'_tecido':'')]??(alvo==='ambiente'?P.custoAmbiente:P.custo);
   const d=$('#dlg');d.className='';d.innerHTML=`<h3 style="margin-top:0">${refazer?'Descartar e refazer?':alvo==='ambiente'?'Gerar o ambiente?':'Enviar ao flow de melhoria?'}</h3>${refazer?'<p class="aviso">O resultado atual será descartado (os arquivos continuam em _novas) e um novo será gerado.</p>':''}<p>Foto <b>${esc(foto)}</b> será enviada à Magnific para gerar: <b>${nm[1]}</b>.</p>
   <img src="${urlImg(foto)}" style="width:180px;border:1px solid var(--bd);border-radius:8px;background:#fff">${tx?`<p class="aviso ok">O tecido será trocado para <b>${esc(tx.nome)}</b> nesta geração.</p><details><summary style="cursor:pointer;color:var(--mu)">Ver o texto que será enviado</summary><div class="desc" style="margin-top:6px">${esc(tx.texto)}</div></details>`:`<p style="color:var(--mu);font-size:12.5px">${alvo==='ambiente'?'':'Tecido: sem troca (mantém o da foto).'}</p>`}<p class="aviso">Custo estimado: ${custo} créditos por execução. O original não é alterado; o resultado vai para a pasta <code>_novas</code>.</p>
@@ -1121,6 +1180,7 @@ async function enviarFotos(files){
   if(ok){aviso(ok+' foto(s) enviada(s). Confira o tipo e o ângulo de cada uma.','ok');await abrir(SEL,true)}
 }
 function vFinal(){
+  autoKitMisto();
   // as cores já trocadas entram sozinhas na lista (uma tentativa por produto e por quantidade, para não repetir se o salvamento falhar)
   const auto=escolhidasFora(false),pc=(P.estado.detalhes||{}).porCor||{},
     dupDet=itensFinal().filter(i=>i.tipo==='detalhe'&&pc[i.cor]&&i.rel!==pc[i.cor]&&/^_final\/detalhe_/.test(i.rel)).map(i=>i.rel),   // detalhes automáticos de rodadas antigas: só vale o atual de cada cor
@@ -1204,7 +1264,13 @@ function vDetalhes(){
   <p class="d">Monta a foto de detalhe com lupas ampliadas apontando para o produto, usando os textos acima. Escolha a foto de base e abra o Studio; ao salvar, a arte vai direto para a <b>Produção final</b>.</p>
   <div class="fa" style="align-items:center"><select id="stbase" style="max-width:340px">${(()=>{const cs=candidatos(),pr=pickFrente(cs);return cs.map(c=>`<option value="${esc(c.rel)}" ${c.rel===pr?'selected':''}>${esc(c.rel.split('/').pop())} · ${esc(c.rot)}</option>`).join('')||'<option value="">Sem foto de base ainda</option>'})()}</select>
    <button class="btn pri" id="stopen">${ic('bolt')} ${dt.studio?'Refazer do zero com os textos':'Montar a arte no Studio'}</button>${dt.studio?`<button class="btn" id="stcont">${ic('re')} Continuar a edição salva</button>`:''}</div>
-  ${rodape('detalhes',`<button class="btn pri" id="pedir">${ic('msg')} Pedir os textos ao Claude</button>`)}</div>`;
+  ${rodape('detalhes',`${P.gemini?`<button class="btn pri" id="gem" title="O Gemini lê a descrição, a identificação e a foto e escreve os textos. Você revisa antes de aprovar.">${ic('bolt')} Gerar textos com o Gemini</button>`:''}<button class="btn" id="pedir">${ic('msg')} Pedir os textos ao Claude</button>`)}</div>`;
+  if($('#gem'))$('#gem').onclick=async()=>{
+    if($('#texto').value.trim()&&!confirm('Já existe texto nesta caixa. Gerar de novo substitui o texto atual. Continuar?'))return;
+    const b=$('#gem'),h=b.innerHTML;b.disabled=true;b.textContent='Gerando...';
+    try{await post(`/api/produto/${SEL}/detalhes-gemini`,{pedidos:$('#pedidos').value});aviso('Textos gerados pelo Gemini. Revise antes de aprovar.','ok');await abrir(SEL,true)}
+    catch(e){aviso(e.message,'er');b.disabled=false;b.innerHTML=h}
+  };
   $('#stopen').onclick=()=>{const r=$('#stbase').value;r?abrirStudio(r,false):aviso('Escolha uma foto de base.','er')};
   if($('#stcont'))$('#stcont').onclick=()=>{const r=$('#stbase').value;r?abrirStudio(r,true):aviso('Escolha uma foto de base.','er')};
   $('#pedir').onclick=async()=>{await salvar({detalhes:{pedidos:$('#pedidos').value},etapas:{detalhes:'pedido'},recado:'Gerar textos de detalhes deste produto.'});aviso('Pedido enviado. O Claude vai escrever os textos.','ok');await abrir(SEL,true)};
@@ -1347,6 +1413,7 @@ function editarMascara(rel){
 }
 
 function vCores(){
+  autoKitMisto();
   const base=corBase(),outras=VARS().filter(v=>v.cor!==base),baseV=VARS().find(v=>v.cor===base),alvos=baseV?[baseV,...outras]:outras,esc_=P.estado.escolhas||{},runs=(P.estado.runs||[]).filter(r=>!r.descartado),dt=P.estado.detalhes||{},porCor=dt.porCor||{};
   const tecs=Object.keys(BANCO);
   if(!CORES_TEC||P.produto.id!==CORES_TEC.split('@')[1]){const t=tecs.find(x=>norm(x)===norm((P.estado.ident||{}).tecido||''))||'';CORES_TEC=t+'@'+P.produto.id;CORES_BASE=baseDoIdent()}
@@ -1378,7 +1445,7 @@ function vCores(){
     return`<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">${esc(c)} ${eb?'<span class="badge sel" title="Refaz frente, costas e ambiente da cor-base com a cor exata do banco, a partir das fotos de origem acima">cor-base · ajuste ao banco</span> ':''}<small style="color:var(--mu);font-weight:400">${esc(v.ref_sku||'')} · cor no banco: ${bc?`<b>${esc(bc)}</b>`:'<span class="er">não encontrada</span>'}</small></h3>
     <div class="fa"><button class="btn pri" data-g="${esc(c)}" ${emCurso||!bc||!tec||!aprov.length?'disabled':''}>${ic('bolt')} Trocar para ${esc(c)}</button><span class="d">${aprov.map(f=>f.nome).join(', ')||'aprove a máscara primeiro'}</span></div>
     ${err?`<div class="aviso er">Último erro: ${esc(err.erro||'')}</div>`:''}
-    <div class="grade">${img(rf,'Frente 45°','frente45',c)}${img(rc,'Costas 45°','costas45',c)}${img(ra,'Ambiente','ambiente',c)}${P.produto.kit&&!eb?kitFig(c):''}
+    <div class="grade">${img(rf,'Frente 45°','frente45',c)}${img(rc,'Costas 45°','costas45',c)}${img(ra,'Ambiente','ambiente',c)}${P.produto.kit&&(!eb||ehMisto())?kitFig(c):''}
     ${detB?`<figure><figcaption><span>Detalhe</span><span class="badge sel" title="Feito na etapa Detalhes">etapa Detalhes</span></figcaption><img data-z src="${urlImg(detB)}"><div class="fa"><button class="btn sm" disabled>${ic('ok')} Na produção final</button><button class="btn sm" data-ird="1">${ic('re')} Refazer na etapa Detalhes</button></div></figure>`:det?`<figure><figcaption><span>Detalhe</span>${rf&&(dt.porCorFonte||{})[c]!=='_novas/'+arq(rf)?'<span class="badge" style="color:var(--wa);border-color:var(--wa)" title="Feito com outra foto de frente">desatualizado</span>':'<span class="badge sel">automático</span>'}</figcaption><img data-z src="${urlImg(det)}"><div class="fa"><button class="btn sm" data-pf="${esc(det)}" data-t="detalhe" data-c="${esc(c)}" ${itensFinal().some(i=>i.rel===det)?'disabled':''}>${ic('plus')} Produção final</button>${rf&&dt.studio?`<button class="btn sm" data-dr="${esc(c)}">${ic('re')} Refazer detalhe</button>`:''}</div></figure>`:`<figure><figcaption><span>Detalhe</span></figcaption><div class="d" style="padding:30px 10px;text-align:center">${eb?'o detalhe da cor-base é feito na etapa Detalhes':rf?(dt.studio?'<span class="spin"></span> montando...':'faça a arte na etapa Detalhes primeiro'):'sai sozinho depois da frente'}</div></figure>`}</div></div>`;
   };
   const validas=alvos.filter(v=>corDoBanco(v.cor,tec));
@@ -1386,6 +1453,7 @@ function vCores(){
   ${!base?'<div class="aviso er">Defina a cor-base na etapa 2.</div>':''}
   <div class="fa" style="align-items:center"><span class="d">Tecido do banco:</span><select id="ctec" style="max-width:200px"><option value="">Escolher...</option>${tecs.map(t=>`<option ${t===tec?'selected':''}>${esc(t)}</option>`).join('')}</select>
   <span class="d">Base da estrutura:</span><select id="cbase" style="max-width:200px">${['SEM','CHAMPANHE','DOURADO','PRETO'].map(b=>`<option ${b===CORES_BASE?'selected':''}>${b}</option>`).join('')}</select>
+  <label class="d" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer" title="Para fotos com 2 ou mais peças com luz diferente (ex.: 2 poltronas + namoradeira): iguala o tom das peças e gera em 2048 px. Fica desligado por padrão e vale só para este anúncio."><input type="checkbox" id="ctom" ${P.estado.tomIgual?'checked':''}> Tom igual em várias peças</label>
   <button class="btn pri" id="gtodas" ${emCurso||!validas.length||!aprov.length?'disabled':''}>${ic('bolt')} Trocar todas as cores (${validas.length})</button></div>
   <div class="sec">1 · Fotos de origem e máscara do tecido (cor-base)</div>
   <p class="d" style="margin:0 0 10px">A máscara marca (em rosa) o tecido que será recolorido. Gere, confira, edite se precisar e <b>aprove</b>; só depois a troca de cor é liberada para aquela foto.</p>
@@ -1400,6 +1468,7 @@ function vCores(){
   ${outras.length?'':'<div class="aviso">Este produto só tem uma cor.</div>'}</div>${alvos.map(card).join('')}<div class="card">${rodape('cores')}</div>`;
   $('#ctec').onchange=()=>{CORES_TEC=$('#ctec').value+'@'+P.produto.id;vCores()};
   $('#cbase').onchange=()=>{CORES_BASE=$('#cbase').value};
+  $('#ctom').onchange=async()=>{try{await post(`/api/produto/${SEL}/estado`,{tomIgual:$('#ctom').checked});P.estado.tomIgual=$('#ctom').checked;aviso($('#ctom').checked?'Ligado neste anúncio: as próximas trocas de cor usam o tom igual em várias peças (2048 px).':'Desligado: a troca de cor volta ao modo normal.','ok')}catch(e){aviso(e.message,'er')}};
   document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=async()=>{await salvaFinal([...itensFinal(),{rel:b.dataset.pf,tipo:b.dataset.t,cor:b.dataset.c}],'Adicionada à produção final.')});
   ligarRodape('cores');
   const trocar=async lista=>{
@@ -1414,7 +1483,7 @@ function vCores(){
     const ra=arq(ult(c,'ambiente'));if(ra&&!esc_[c+'|ambiente'])salvar({escolhas:{[c+'|ambiente']:ra}}).catch(()=>{});
     // refaz o detalhe sempre que a frente da cor for outra (ou o detalhe ainda não existir); uma tentativa por cor e por frente em cada abertura da página
     // anúncio de kit: monta o kit da cor com a frente trocada, uma vez por cor e frente (nunca refaz um kit que você descartou)
-    const kk=c+'|'+a;if(P.produto.kit&&!_kitTentou.has(kk)&&!(P.estado.runs||[]).some(r=>r.alvo==='kit'&&r.cor===c&&r.foto==='_novas/'+a&&r.status!=='erro')){_kitTentou.add(kk);post(`/api/produto/${SEL}/kit`,{foto:'_novas/'+a,kits:kitPadrao(),cor:c}).then(()=>setTimeout(()=>{if(ETAPA==='cores'&&SEL===P.produto.id)abrir(SEL,true)},3000)).catch(e=>aviso('Kit de '+c+': '+e.message,'er'))}
+    const kk=c+'|'+a;if(P.produto.kit&&!ehMisto()&&!_kitTentou.has(kk)&&!(P.estado.runs||[]).some(r=>r.alvo==='kit'&&r.cor===c&&r.foto==='_novas/'+a&&r.status!=='erro')){_kitTentou.add(kk);post(`/api/produto/${SEL}/kit`,{foto:'_novas/'+a,kits:kitPadrao(),cor:c}).then(()=>setTimeout(()=>{if(ETAPA==='cores'&&SEL===P.produto.id)abrir(SEL,true)},3000)).catch(e=>aviso('Kit de '+c+': '+e.message,'er'))}
     const tk=c+'|'+a;if(dt.studio&&!_detRodando.has(c)&&!_detTentou.has(tk)&&(!porCor[c]||(dt.porCorFonte||{})[c]!=='_novas/'+a)){_detTentou.add(tk);_detRodando.add(c);detalheCor(c,'_novas/'+a).finally(()=>_detRodando.delete(c))}});
   document.querySelectorAll('[data-ird]').forEach(b=>b.onclick=()=>{ETAPA='detalhes';render()});
   document.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const c=b.dataset.dr,a=arq(ult(c,'frente45'));if(!a||_detRodando.has(c))return;_detRodando.add(c);b.disabled=true;aviso('Refazendo o detalhe de '+c+'...');detalheCor(c,'_novas/'+a).finally(()=>_detRodando.delete(c))});
@@ -1513,6 +1582,17 @@ function hudBase(){
     HUDW[k]=criaOnda(s,{cel:4,forca:.6,meio:.52,amp:.75,cor:k==='g'?'--ac':'--ok',alcance:1,sobre:b})}
 }
 const HUDW={};
+// gasto/salvo: a borda da área de trabalho pisca na cor e sobe uma notificação embaixo com o ícone e o valor (- gasto, + salvo)
+function avisoUso(k,n){
+  const c=$('.centro');if(!c||!(n>0))return;const cor=k==='g'?'--ac':'--ok';
+  const v=document.createElement('div');v.className='vinheta';v.style.setProperty('--c',`var(${cor})`);c.append(v);setTimeout(()=>v.remove(),1700);
+  let box=$('#notasUso');if(!box){box=document.createElement('div');box.id='notasUso';box.setAttribute('aria-live','polite');c.append(box)}
+  const t=document.createElement('div');t.className='nu';t.style.setProperty('--c',`var(${cor})`);
+  t.innerHTML=(k==='g'?'<svg class="i"><use href="#i-moeda"/></svg>':'<svg class="i" viewBox="0 0 32 24"><use href="#i-asas"/></svg>')+
+    `<b>${k==='g'?'-':'+'}${fmt(n)}</b><span>${k==='g'?'créditos gastos':'créditos salvos'}</span>`;
+  box.append(t);while(box.children.length>3)box.firstElementChild.remove();
+  setTimeout(()=>{t.classList.add('sai');setTimeout(()=>t.remove(),460)},3800);
+}
 function hudAtualiza(u,anterior){
   if(!$('#hg'))hudBase();
   const pares=[['g',u.totalGasto,anterior?anterior.totalGasto:0,`${u.geracoes} geraç${u.geracoes===1?'ão':'ões'}${u.hoje.geracoes?' · hoje '+fmt(u.hoje.gasto):''}`],
@@ -1520,7 +1600,7 @@ function hudAtualiza(u,anterior){
   for(const [k,v,antes,sub] of pares){
     const el=$('#h'+k),btn=$('#hb'+k),de=Number((el.dataset.v)||0);el.dataset.v=v;contar(el,anterior?de:0,v);$('#h'+k+'s').textContent=sub;
     const w=HUDW[k],hoje=k==='g'?u.hoje.gasto:u.hoje.economia;if(w)w.forca=.35+Math.min(1,hoje/1200)*.4;   // mais tinta conforme o dia
-    if(anterior&&v>antes){if(w)w.energia=1;btn.classList.remove('bate');void btn.offsetWidth;btn.classList.add('bate');const p=document.createElement('span');p.className='pop';p.textContent='+'+fmt(v-antes);btn.append(p);setTimeout(()=>p.remove(),1400)}}
+    if(anterior&&v>antes){if(w)w.energia=1;gotaFundo(btn,k==='g'?'--ac':'--ok');avisoUso(k,v-antes);btn.classList.remove('bate');void btn.offsetWidth;btn.classList.add('bate');const p=document.createElement('span');p.className='pop';p.textContent='+'+fmt(v-antes);btn.append(p);setTimeout(()=>p.remove(),1400)}}
 }
 async function pintaHud(){try{const u=await api('/api/uso');if(JSON.stringify(u)===JSON.stringify(USO))return;const ant=USO;USO=u;hudAtualiza(u,ant);if($('#dlg').open&&$('#dlg').classList.contains('uso'))refrescaUso()}catch{}}
 const TIPO_ULT=k=>({frente45:'frente 45°',costas45:'costas 45°',frente45_tecido:'frente 45° + tecido',costas45_tecido:'costas 45° + tecido',ambiente:'ambiente',mascara:'máscara'})[k]||k;
@@ -1569,7 +1649,7 @@ setInterval(async()=>{try{const a=await api('/api/atividade');if(JSON.stringify(
 
 // atualização ao vivo quando o Claude altera o estado
 setInterval(async()=>{try{const v=(await api('/api/versao')).v;if(VER&&v!==VER&&SEL&&!document.activeElement.matches('input,textarea,select')&&!$('#dlg').open)abrir(SEL,true);VER=v}catch{}},4000);
-window.addEventListener('hashchange',()=>{const p=LISTA.find(x=>x.id===location.hash.slice(1));if(p){ABA=p.aba;abrir(p.id)}});
+window.addEventListener('hashchange',()=>{const u=ultimoAberto(),p=LISTA.find(x=>x.id===u.id);if(p&&p.id!==SEL){ABA=p.aba;abrir(p.id)}});
 
 // ═════ Ateliê: efeitos (pinceladas, tinta no clique, atalhos, tema, tela inicial). Só aparência e navegação. ═════
 const RAIZ=document.documentElement;
@@ -1644,7 +1724,7 @@ function criaOnda(el,o={}){
   const w={el,nit:el.querySelector('.nit'),lav:el.querySelector('.lav'),cel:o.cel||9,forca:o.forca||1,meio:o.meio??.45,amp:o.amp||1,corVar:o.cor||'',corV:'',mouse:null,alvo:null,W:0,H:0};
   w.cn=w.nit.getContext('2d');w.cl=w.lav.getContext('2d');
   const sobre=o.sobre||el;
-  w.energia=0;
+  w.energia=0;w.gotas=[];w.pulso=0;
   // só reage com o mouse SOBRE a onda (a parte visível dela); fora disso, ela volta ao lugar
   sobre.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];
     if(p[0]<0||p[1]<0||p[0]>r.width||p[1]>r.height*(o.alcance||.75)){w.alvo=null;return}
@@ -1666,6 +1746,10 @@ function desenhaOnda(w,t){
   const sig=Math.max(55,Math.min(W,H)*.24),sig2=2*sig*sig;
   const baldes=[];for(let i=0;i<3*5;i++)baldes.push([]);
   const yc=new Float32Array(FITAS.length);
+  // gotas: quando gasta/salva, um anel de tinta sai do contador e corre pelos pontos, como pingo na água
+  const ag=performance.now()/1000;w.gotas=w.gotas.filter(g=>ag-g.t0<GOTA_VIDA);
+  const gs=w.gotas.map(g=>{const k=(ag-g.t0)/GOTA_VIDA;return{x:g.x,y:g.y,R:(ag-g.t0)*g.v,f:(1-k)*(1-k),b:[]}});
+  w.pulso*=.94;const cresce=1+w.pulso*.45;
   for(let c=0;c<cols;c++){
     // perto do mouse as fitas são puxadas para ele (mais forte que antes)
     const u=c/cols,env=.62+.38*Math.exp(-((u-.52)**2)/.12),puxa=mk*Math.exp(-((c-mc)**2)/(2*(cols*.1)**2))*.45;
@@ -1680,13 +1764,19 @@ function desenhaOnda(w,t){
         const dx=px-mxp,dy=py-myp,dd=dx*dx+dy*dy;
         if(dd<sig2*4){const di=Math.sqrt(dd)||1,g=Math.exp(-dd/sig2),emp=mk*(g*(5+en*12)+Math.sin(di/16-t*10)*Math.exp(-di/sig)*(1.5+en*3.5));px+=dx/di*emp;py+=dy/di*emp;I*=1+mk*g*(.3+en*.35)}
       }
+      let gi=-1,gm=0;
+      for(let q=0;q<gs.length;q++){const G=gs[q],dx=px-G.x,dy=py-G.y,di=Math.sqrt(dx*dx+dy*dy)||1,e=di-G.R,v=Math.exp(-(e*e)/1300)*G.f;
+        if(v<.02)continue;px+=dx/di*v*9;py+=dy/di*v*9;I+=v*.95;if(v>gm){gm=v;gi=q}}
       if(I<.1)continue;I=Math.min(.999,I);
-      baldes[FITAS[kd].c*5+Math.min(4,I*5|0)].push(px,py,cel*(.1+.4*I));
+      if(gm>.22){gs[gi].b.push(px,py,cel*(.12+.42*I)*cresce);continue}
+      baldes[FITAS[kd].c*5+Math.min(4,I*5|0)].push(px,py,cel*(.1+.4*I)*cresce);
     }
   }
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
   for(let i=0;i<baldes.length;i++){const b=baldes[i];if(!b.length)continue;const n=i%5;
     x.fillStyle=w.corV||ONDA_CORES[i/5|0];x.globalAlpha=Math.min(1,(.34+n*.13)*w.forca);x.beginPath();
+    for(let j=0;j<b.length;j+=3){x.moveTo(b[j]+b[j+2],b[j+1]);x.arc(b[j],b[j+1],b[j+2],0,6.2832)}x.fill()}
+  for(let q=0;q<gs.length;q++){const b=gs[q].b;if(!b.length)continue;x.fillStyle=w.gotas[q].corV;x.globalAlpha=Math.min(1,.25+gs[q].f*.75);x.beginPath();
     for(let j=0;j<b.length;j+=3){x.moveTo(b[j]+b[j+2],b[j+1]);x.arc(b[j],b[j+1],b[j+2],0,6.2832)}x.fill()}
   x.globalAlpha=1;w.cl.clearRect(0,0,w.lav.width,w.lav.height);w.cl.drawImage(w.nit,0,0,w.lav.width,w.lav.height);
 }
@@ -1694,12 +1784,27 @@ function lacoOnda(agora){
   ONDA_RAF=0;for(const w of ONDAS)if(!w.el.isConnected)ONDAS.delete(w);if(!ONDAS.size)return;
   ONDA_RAF=requestAnimationFrame(lacoOnda);
   if(document.hidden||agora-ONDA_ULT<33)return;   // ~30 quadros por segundo bastam e poupam o computador
-  const dt=ONDA_ULT?Math.min(.1,(agora-ONDA_ULT)/1000):0;ONDA_ULT=agora;if(!MENOS_MOV.matches)ONDA_T+=dt*.95;
+  const dt=ONDA_ULT?Math.min(.1,(agora-ONDA_ULT)/1000):0;ONDA_ULT=agora;
+  // algo carregando (troca de produto, geração em andamento): a onda acelera e fica mais visível até terminar
+  const ocup=!!document.querySelector('#rastro.carregando,#main .spin,#dlg[open] .spin');ONDA_OCUP+=((ocup?1:0)-ONDA_OCUP)*.06;
+  if(ocup!==ONDA_FUNDO_OC&&ONDA_FUNDO){ONDA_FUNDO_OC=ocup;ONDA_FUNDO.el.classList.toggle('ocupado',ocup)}
+  if(!MENOS_MOV.matches)ONDA_T+=dt*(.95+ONDA_OCUP*1.1);
   if(!ONDA_CORES||agora-ONDA_CORES_EM>1500){ONDA_CORES=coresOnda();ONDA_CORES_EM=agora;const cs=getComputedStyle(RAIZ);for(const w of ONDAS)if(w.corVar)w.corV=cs.getPropertyValue(w.corVar).trim()}
   for(const w of ONDAS)if(w.el.offsetParent!==null)desenhaOnda(w,ONDA_T);
 }
 // a onda fica no fundo de todas as telas (atrás do conteúdo, some para baixo) e na lateral, atrás do nome
-criaOnda($('#ondafundo'),{cel:10,forca:.9,meio:.3,alcance:.55,sobre:$('.centro')});
+let ONDA_OCUP=0,ONDA_FUNDO_OC=false;const GOTA_VIDA=2.8;
+const ONDA_FUNDO=criaOnda($('#ondafundo'),{cel:10,forca:.9,meio:.3,alcance:.55,sobre:$('.centro')});
+// gastou ou salvou: pingo de tinta na cor do contador, que corre pela onda do fundo, e um brilho que se espalha por trás
+function gotaFundo(origem,corVar){
+  const w=ONDA_FUNDO,c=$('.centro');if(!w||!origem||!c||MENOS_MOV.matches)return;
+  const r=w.el.getBoundingClientRect(),o=origem.getBoundingClientRect(),x=o.left+o.width/2-r.left,y=o.top+o.height/2-r.top;
+  w.gotas.push({x,y,t0:performance.now()/1000,v:430,corV:getComputedStyle(RAIZ).getPropertyValue(corVar).trim()||'#888'});
+  w.energia=1;w.pulso=1;w.el.classList.add('acende');clearTimeout(w.apaga);w.apaga=setTimeout(()=>w.el.classList.remove('acende'),1700);
+  const cr=c.getBoundingClientRect(),b=document.createElement('div');b.className='brilho';
+  b.style.cssText=`--x:${o.left+o.width/2-cr.left}px;--y:${o.top+o.height/2-cr.top}px;--c:var(${corVar})`;c.prepend(b);setTimeout(()=>b.remove(),2300);
+  origem.classList.add('brilhando');setTimeout(()=>origem.classList.remove('brilhando'),900);
+}
 criaOnda($('#ondamarca'),{cel:6,forca:.75,meio:.5,amp:.8,sobre:$('aside.esq')});
 function telaInicio(){
   const m=$('#main');if(SEL||ABA==='__est'||!m||!LISTA.length)return;
@@ -1740,7 +1845,7 @@ function respingo(el,cores){if(!el)return;const r=el.getBoundingClientRect(),d=d
 function maisMovimento(){
   if(!ANIMA())return;const m=$('#main');
   // foto antiga ganhando cor: chega em sépia e desfocada
-  m.querySelectorAll('img:not([data-rv])').forEach(img=>{img.dataset.rv=1;if(!img.complete){img.classList.add('revelando');const ok=()=>img.classList.remove('revelando');img.addEventListener('load',ok,{once:true});img.addEventListener('error',ok,{once:true})}});
+  m.querySelectorAll('img:not([data-revel])').forEach(img=>{img.dataset.revel=1;if(!img.complete){img.classList.add('revelando');const ok=()=>img.classList.remove('revelando');img.addEventListener('load',ok,{once:true});img.addEventListener('error',ok,{once:true})}});
   if(!RAIZ.classList.contains('quieto'))m.querySelectorAll('.grade>*:not([data-io]),.sec:not([data-io]),.res:not([data-io]),.par figure:not([data-io])').forEach(el=>{el.dataset.io=1;el.classList.add('rv');IO.observe(el)});
   // título do produto entra palavra por palavra (só quando muda de produto)
   const h=m.querySelector('.topo h2');
@@ -1767,7 +1872,7 @@ const _carregarLista=carregarLista;
 carregarLista=async(...a)=>{const r=await _carregarLista(...a);
   const ok=p=>ETAPAS.every(([k])=>p.etapas[k]==='aprovado');const pi=$('#progl i');if(pi&&LISTA.length)pi.style.width=(LISTA.filter(ok).length/LISTA.length*100)+'%';
   telaInicio();return r};
-carregarLista().then(()=>{const id=location.hash.slice(1);const p=LISTA.find(x=>x.id===id);if(p){ABA=p.aba;abrir(p.id)}});
+carregarLista().then(()=>{const u=ultimoAberto(),p=LISTA.find(x=>x.id===u.id);if(p){ABA=p.aba;if(u.etapa)ETAPA=u.etapa;abrir(p.id,!!u.etapa)}});
 </script>
 </body>
 </html>
