@@ -4,10 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Correção de Fotos Antigas</title>
+<script>try{const t=localStorage.getItem('cfa_tema');if(t)document.documentElement.dataset.t=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Geist:wght@400..700&family=Geist+Mono:wght@500;700&display=swap">
 <style>
-:root{--bg:#f3f3f2;--sf:#fff;--sf2:#ececea;--bd:#dcdcd9;--tx:#1f1f20;--mu:#6b6b6e;--ac:#9b3b45;--ac2:#7d2e37;--ok:#2f7a4d;--wa:#a36a14;--er:#a32d3a;--sh:0 1px 2px rgba(0,0,0,.06),0 6px 20px rgba(0,0,0,.05)}
-@media(prefers-color-scheme:dark){:root:not([data-t=l]){--bg:#1c1c1d;--sf:#252526;--sf2:#2e2e30;--bd:#3a3a3d;--tx:#ececec;--mu:#9a9a9f;--ac:#c2646e;--ac2:#d27882;--ok:#5fbf86;--wa:#d9a24a;--er:#e0707c;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}}
-:root[data-t=d]{--bg:#1c1c1d;--sf:#252526;--sf2:#2e2e30;--bd:#3a3a3d;--tx:#ececec;--mu:#9a9a9f;--ac:#c2646e;--ac2:#d27882;--ok:#5fbf86;--wa:#d9a24a;--er:#e0707c;--sh:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3)}
+/* paleta "ateliê": papel quente + pigmentos (carmim D'Rossi, ocre, verde-seiva, ultramar) */
+:root{--bg:#f2eee6;--sf:#fbf9f5;--sf2:#f0ebe2;--bd:#e3dccf;--bd2:#cfc5b3;--tx:#1e1b18;--mu:#7a7166;--ac:#a3303e;--ac2:#82232f;--ok:#3b7a50;--wa:#b07615;--er:#b3343f;--ul:#2f4c8e;
+  --sh:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,40,20,.05),0 14px 34px -18px rgba(60,40,20,.22);
+  --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tinta-mix:multiply}
+@media(prefers-color-scheme:dark){:root:not([data-t=l]){--bg:#151412;--sf:#1d1b19;--sf2:#262320;--bd:#332f2a;--bd2:#4a4239;--tx:#efe8dc;--mu:#a3998c;--ac:#d6606d;--ac2:#e57d88;--ok:#6cbf8a;--wa:#dfa652;--er:#e57580;--ul:#8099d8;
+  --sh:0 1px 0 rgba(255,255,255,.03) inset,0 1px 2px rgba(0,0,0,.5),0 16px 36px -16px rgba(0,0,0,.6);
+  --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tinta-mix:screen}}
+:root[data-t=d]{--bg:#151412;--sf:#1d1b19;--sf2:#262320;--bd:#332f2a;--bd2:#4a4239;--tx:#efe8dc;--mu:#a3998c;--ac:#d6606d;--ac2:#e57d88;--ok:#6cbf8a;--wa:#dfa652;--er:#e57580;--ul:#8099d8;
+  --sh:0 1px 0 rgba(255,255,255,.03) inset,0 1px 2px rgba(0,0,0,.5),0 16px 36px -16px rgba(0,0,0,.6);
+  --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .85 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --tinta-mix:screen}
 *{box-sizing:border-box}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif;display:flex}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -107,6 +120,12 @@ dialog::backdrop{background:rgba(0,0,0,.5)}dialog.studio{width:min(98vw,1500px);
 .mkv{position:relative;flex:1;overflow:hidden;background:repeating-conic-gradient(#2a2a2e 0 25%,#232326 0 50%) 0 0/20px 20px;touch-action:none}
 #mkst{position:absolute;left:0;top:0;transform-origin:0 0}#mkst canvas{position:absolute;left:0;top:0;image-rendering:auto}
 #mkcur{position:absolute;border:1.5px solid #fff;border-radius:50%;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.6);display:none;z-index:3}
+.selo{position:absolute;top:6px;left:6px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;border-radius:999px;padding:2px 9px;background:var(--sf);border:1px solid var(--bd);color:var(--mu)}
+.selo.env{background:var(--ac);border-color:var(--ac);color:#fff}.selo.nov{background:var(--ok);border-color:var(--ok);color:#fff}
+.foto .pos ~ .selo{left:38px}
+.foto.env,label.env{outline:2px solid var(--ac);outline-offset:-2px}
+.foto.sit img{opacity:.93}
+.envbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 12px;border:1px dashed var(--bd);border-radius:10px;color:var(--mu);font-size:12.5px}
 dialog.viewer{width:100vw;height:100vh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:rgba(8,8,10,.97);overflow:hidden}
 dialog.viewer .vz{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:none}
 dialog.viewer .vz img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.5)}
@@ -188,6 +207,13 @@ main{min-width:0;padding:28px 36px 96px}
 .rod{margin-top:24px}
 .res{padding:16px;margin-top:14px}
 @media(max-width:820px){body{display:block}aside.esq{width:auto;height:auto;max-height:42vh}main{height:auto;padding:16px}.par{grid-template-columns:1fr}}
+/* ── fotos prontas em outros anúncios ── */
+.reuso{--c:var(--wa);margin:12px 0 0;border:1px solid var(--c);border-left-width:4px;border-radius:10px;background:var(--sf);padding:0}
+.reuso.completo{--c:var(--ok)}
+.reuso>summary{list-style:none;cursor:pointer;display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;padding:10px 14px}.reuso>summary::-webkit-details-marker{display:none}
+.reuso>summary b{color:var(--c)}.reuso>summary span{color:var(--mu);font-size:12.5px}
+.reuso .rc{padding:0 14px 12px;display:grid;gap:8px;font-size:13px}.reuso ul{margin:0;padding-left:18px;display:grid;gap:3px}.reuso a{color:var(--ac);cursor:pointer;text-decoration:underline}
+.reuso .falta2{color:var(--wa)}.reuso .ok2{color:var(--ok)}
 /* ── controle de uso (créditos), sempre visível no topo da área central ── */
 .centro{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh}
 .centro>main{height:auto;min-height:0;flex:1}
@@ -224,7 +250,283 @@ main{min-width:0;padding:28px 36px 96px}
 .uso .hl time{color:var(--mu);font-variant-numeric:tabular-nums}.uso .hl em{font-style:normal;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}.uso .hl .pr2{color:var(--mu);white-space:nowrap}
 .uso .tabs{position:sticky;top:-2px;z-index:2}
 @media(max-width:820px){.centro{height:auto}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ═════════════ Ateliê: camada visual (pintura) ═════════════
+   Só aparência: papel, tipografia editorial, pinceladas e tinta. Nenhuma classe da lógica muda. */
+:root{--f-disp:"Fraunces",Georgia,"Times New Roman",serif;--f-ui:"Geist",Inter,system-ui,"Segoe UI",sans-serif;--f-mono:"Geist Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --ease:cubic-bezier(.22,.8,.2,1);--mola:cubic-bezier(.34,1.5,.64,1);
+  /* pincelada (máscara): borda irregular de tinta, esticável */
+  --pincel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-5%25' y='-30%25' width='110%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .5' numOctaves='2' seed='4'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='9'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' d='M9 13C40 7 110 9 160 8s108-3 130 3c7 2 7 14 0 17-30 6-90 3-140 6S30 36 11 30C2 27 2 16 9 13Z'/%3E%3C/svg%3E");
+  /* traço fino feito à mão (divisórias) */
+  --traco:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M2 4.6C70 3 140 5.4 210 4s130.5 1.6 186 .2' stroke='%23000' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  --lupa:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23918777' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E")}
+body{font:14px/1.5 var(--f-ui);background:var(--grao),var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:-.004em}
+::selection{background:color-mix(in srgb,var(--ac) 26%,transparent)}
+*{scrollbar-width:thin;scrollbar-color:var(--bd2) transparent}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+kbd{font:600 10.5px/1 var(--f-mono);border:1px solid var(--bd2);border-bottom-width:2px;border-radius:5px;padding:2px 5px;background:var(--sf);color:var(--tx);display:inline-block;min-width:18px;text-align:center}
+code{font-family:var(--f-mono);font-size:.92em}
+
+/* ── animações base ── */
+@keyframes varre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}}
+@keyframes pinta{from{opacity:.25;transform:translateY(10px);-webkit-mask-image:linear-gradient(100deg,#000 42%,transparent 58%);mask-image:linear-gradient(100deg,#000 42%,transparent 58%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:100% 0;mask-position:100% 0}
+  to{opacity:1;transform:none;-webkit-mask-image:linear-gradient(100deg,#000 42%,transparent 58%);mask-image:linear-gradient(100deg,#000 42%,transparent 58%);-webkit-mask-size:300% 100%;mask-size:300% 100%;-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes tinta{from{transform:scale(0) rotate(0);opacity:1}to{transform:scale(1) rotate(28deg);opacity:0}}
+@keyframes gira{to{transform:rotate(360deg)}}
+@keyframes giraY{0%{transform:rotateY(0)}100%{transform:rotateY(720deg)}}
+@keyframes some{to{opacity:0}}
+@keyframes cai{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes abre{from{opacity:0;transform:translateY(14px) scale(.97)}}
+@keyframes nota{from{opacity:0;transform:translateY(18px) rotate(-1.6deg) scale(.96)}}
+@keyframes notaSai{to{opacity:0;transform:translateY(10px) scale(.97)}}
+@keyframes flutua{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8px,-10px) scale(1.04)}100%{transform:translate(-6px,6px) scale(.98)}}
+@keyframes desenha{from{stroke-dashoffset:var(--len,900)}to{stroke-dashoffset:0}}
+.tinta{position:absolute;pointer-events:none;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,currentColor 26%,transparent),color-mix(in srgb,currentColor 12%,transparent) 68%,transparent);animation:tinta .75s var(--ease) forwards}
+
+/* ── lista (esquerda) ── */
+aside.esq{background:var(--grao),var(--sf);width:300px}
+.marca{display:flex;gap:12px;align-items:center;padding:20px 18px 4px}
+.marca svg{width:36px;height:36px;flex:none;overflow:visible}
+.marca svg circle{transform-box:fill-box;transform-origin:center;transition:transform .45s var(--mola)}
+.marca:hover svg circle{transform:scale(1.35)}.marca:hover svg circle:nth-of-type(2){transition-delay:.05s}.marca:hover svg circle:nth-of-type(3){transition-delay:.1s}.marca:hover svg circle:nth-of-type(4){transition-delay:.15s}
+.marca small{display:block;font:600 9.5px/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:6px}
+aside h1{font:500 19px/1.08 var(--f-disp);font-variation-settings:"SOFT" 100,"opsz" 32;letter-spacing:-.012em;padding:0}
+aside .sub{padding:12px 18px 4px;font-size:12px}
+.prog{height:7px;margin:4px 18px 14px;background:color-mix(in srgb,var(--bd) 70%,transparent);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ok),color-mix(in srgb,var(--ok) 70%,var(--wa)));-webkit-mask:var(--pincel) center/100% 100% no-repeat;mask:var(--pincel) center/100% 100% no-repeat;transition:width 1.2s var(--ease)}
+.lote{padding:0 16px 10px}
+.tabs{background:none;padding:0;gap:0;margin:4px 14px 12px;border-bottom:1px solid var(--bd);border-radius:0}
+.tabs button{position:relative;border-radius:0;padding:9px 6px 11px;font-weight:500;color:var(--mu);transition:color .25s}
+.tabs button:hover{color:var(--tx)}
+.tabs button.on{background:none;box-shadow:none;color:var(--tx);font-weight:600}
+.tabs button::after{content:"";position:absolute;left:14%;right:14%;bottom:-4px;height:8px;background:var(--ac);-webkit-mask:var(--pincel) center/100% 100% no-repeat;mask:var(--pincel) center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);pointer-events:none}
+.tabs button.on::after{clip-path:inset(0);animation:varre .55s var(--ease)}
+.tabs button.on.fixo::after{animation:none}
+#busca{margin:0 14px 10px;width:calc(100% - 28px);padding:9px 12px 9px 34px;border-radius:12px;border:1px solid transparent;background:var(--lupa) 11px 50%/15px no-repeat,var(--sf2);transition:border-color .2s,box-shadow .25s,background-color .2s}
+#busca:hover{border-color:var(--bd)}
+#busca:focus{outline:none;background-color:var(--sf);border-color:var(--bd2);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 12%,transparent)}
+.filtro{padding:0 14px 10px;gap:5px}
+.filtro button{position:relative;overflow:hidden;isolation:isolate;padding:4px 11px;border-color:var(--bd);transition:background-color .25s,color .25s,border-color .25s}
+.filtro button:hover{border-color:var(--bd2);color:var(--tx)}
+.filtro button.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+#lista{padding:2px 10px 14px}
+.it{position:relative;isolation:isolate;overflow:hidden;border-radius:12px;padding:10px 12px 10px 14px;margin-bottom:1px;transition:background-color .2s}
+.it:hover{background:color-mix(in srgb,var(--sf2) 85%,transparent)}
+.it.on{background:none;box-shadow:none}
+.it.on::before{content:"";position:absolute;inset:2px -6px;z-index:-1;background:color-mix(in srgb,var(--ac) 12%,transparent);-webkit-mask:var(--pincel) center/100% 100% no-repeat;mask:var(--pincel) center/100% 100% no-repeat;animation:varre .6s var(--ease)}
+.it.on::after{content:"";position:absolute;left:3px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--ac);animation:surge .4s var(--ease)}
+.it.on.fixo::before,.it.on.fixo::after{animation:none}
+.it b{font-size:12.8px;letter-spacing:-.006em}
+.it small{font-size:11.5px}
+#lista:not(.quieto) .it{animation:surge .45s var(--ease) both;animation-delay:calc(min(var(--i,0),16) * 18ms)}
+.dot{width:7px;height:7px;border-radius:55% 45% 52% 48%/48% 56% 44% 52%;transition:transform .3s var(--mola)}
+.dot:nth-child(even){border-radius:45% 55% 48% 52%/56% 44% 54% 46%}
+.it:hover .dot{transform:scale(1.25)}
+.tag{border-radius:6px;padding:0 5px;font-size:10.5px}
+.leg{padding:12px 16px;gap:8px 12px;background:var(--sf)}
+.leg .rodape{width:100%;display:flex;gap:10px;align-items:center;justify-content:space-between;padding-top:8px;margin-top:2px;border-top:1px solid var(--bd)}
+.leg .atl{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.tema{border:1px solid var(--bd);background:var(--sf2);color:var(--tx);border-radius:999px;padding:3px 10px 3px 6px;font-size:11.5px;display:inline-flex;gap:6px;align-items:center;cursor:pointer;transition:border-color .2s,transform .2s var(--ease)}
+.tema:hover{border-color:var(--bd2);transform:translateY(-1px)}
+.tema svg{width:15px;height:15px}
+
+/* ── centro: papel com manchas de aquarela bem leves ── */
+.centro{position:relative;isolation:isolate;overflow:hidden}
+.centro::before{content:"";position:absolute;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(38% 30% at 82% 12%,color-mix(in srgb,var(--ac) 7%,transparent),transparent 70%),radial-gradient(34% 28% at 8% 88%,color-mix(in srgb,var(--ul) 6%,transparent),transparent 70%),radial-gradient(28% 24% at 60% 96%,color-mix(in srgb,var(--wa) 6%,transparent),transparent 70%);
+  filter:blur(10px);animation:flutua 40s ease-in-out infinite alternate}
+#hud{background:color-mix(in srgb,var(--sf) 70%,transparent);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);position:relative;z-index:5;padding:10px 14px}
+.hb{border-width:1.5px;border-radius:12px;font-family:var(--f-mono);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 11%,var(--sf)),var(--sf));transition:transform .25s var(--ease),box-shadow .3s}
+.hb:hover{transform:translateY(-2px)}
+.hb.g.bate .asa{animation:giraY .8s ease-in-out}
+main{padding:30px 40px 110px;scroll-behavior:smooth}
+#main{view-transition-name:palco}
+.cont{max-width:1080px}
+.vazio{font-family:var(--f-disp);font-size:20px}
+.topo{gap:18px;align-items:flex-end;margin-bottom:6px}
+.topo h2{font:500 31px/1.1 var(--f-disp);font-variation-settings:"SOFT" 50,"opsz" 72;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance;max-width:28ch}
+.meta{font-size:12.5px;gap:12px}
+.meta>span:first-child{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.02em;background:var(--sf2);border:1px solid var(--bd);border-radius:6px;padding:1px 7px}
+.meta a{display:inline-flex;gap:5px;align-items:center;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.meta a:hover{background-size:100% 1px}
+
+/* ── botões ── */
+.btn{position:relative;overflow:hidden;isolation:isolate;border:1px solid var(--bd2);background:var(--sf);border-radius:11px;padding:8px 14px;font-weight:500;
+  box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 1px 2px rgba(40,25,10,.06);transition:transform .22s var(--ease),border-color .2s,background-color .2s,box-shadow .3s var(--ease),color .2s}
+.btn:hover{border-color:var(--tx);transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 18px -10px rgba(40,25,10,.4)}
+.btn:active{transform:translateY(0) scale(.975);transition-duration:.08s}
+.btn.pri,.btn.ok{color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 8px 20px -10px color-mix(in srgb,var(--c,var(--ac)) 80%,transparent)}
+.btn.pri{--c:var(--ac);background:var(--ac);border-color:var(--ac)}.btn.pri:hover{background:var(--ac2);border-color:var(--ac2)}
+.btn.ok{--c:var(--ok);background:var(--ok);border-color:var(--ok)}.btn.ok:hover{filter:brightness(1.07);border-color:var(--ok)}
+.btn.pri::after,.btn.ok::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s var(--ease)}
+.btn.pri:hover::after,.btn.ok:hover::after{transform:translateX(130%)}
+.btn.sm{padding:5px 10px;border-radius:9px;font-size:12.5px}
+.btn[disabled]{opacity:.42;box-shadow:none}
+.btn svg.i{transition:transform .35s var(--mola)}.btn:hover svg.i{transform:rotate(-8deg) scale(1.1)}
+.ib{position:relative;overflow:hidden;isolation:isolate;border-radius:10px;background:color-mix(in srgb,var(--sf) 86%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:transform .22s var(--ease),border-color .2s,color .2s}
+.ib:hover{transform:translateY(-1px)}
+.menu .pop{border-radius:14px;padding:7px;box-shadow:0 24px 50px -20px rgba(30,20,10,.45),0 2px 6px rgba(30,20,10,.08);transform-origin:top right}
+.menu[open] .pop{animation:cai .22s var(--ease)}
+.menu .pop button{position:relative;overflow:hidden;isolation:isolate;border-radius:9px;transition:background-color .15s}
+.menu>summary .i:last-child{transition:transform .3s var(--ease)}.menu[open]>summary .i:last-child{transform:rotate(180deg)}
+
+/* ── etapas: trilho fixo no topo, pincelada na etapa atual ── */
+.steps{position:sticky;top:10px;z-index:15;border-radius:16px;background:color-mix(in srgb,var(--sf) 84%,transparent);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);box-shadow:var(--sh)}
+.steps{grid-template-columns:repeat(auto-fit,minmax(124px,1fr))}
+.st{position:relative;overflow:hidden;isolation:isolate;gap:7px;padding:11px 8px 13px;transition:background-color .2s}
+.st .nn{width:24px;height:24px}
+.st:hover{background:color-mix(in srgb,var(--sf2) 75%,transparent)}
+.st.on{background:none;box-shadow:none}
+.st::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:7px;background:var(--ac);-webkit-mask:var(--pincel) center/100% 100% no-repeat;mask:var(--pincel) center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);pointer-events:none}
+.st.on::after{clip-path:inset(0);animation:varre .6s var(--ease)}
+.st.on.fixo::after{animation:none}
+.st .nn{border-radius:48% 52% 45% 55%/55% 46% 54% 45%;transition:transform .4s var(--mola),background-color .3s}
+.st:hover .nn{transform:rotate(-10deg) scale(1.08)}
+.st.on .nn:not(.ok){background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.st b{letter-spacing:-.006em}
+
+/* ── cartões (folhas) ── */
+.card{border-radius:18px;padding:26px 28px;animation:none}
+:root:not(.quieto) #corpo>.card{animation:pinta .8s var(--ease) both}
+.card h3{font:500 24px/1.15 var(--f-disp);font-variation-settings:"SOFT" 60,"opsz" 48;letter-spacing:-.014em;margin:0 0 6px}
+.card p.d{font-size:13.5px;max-width:78ch}
+.sec{font:600 10.5px/1 var(--f-ui);letter-spacing:.17em;color:var(--mu);margin:28px 0 12px}
+.sec::after{border:0;height:7px;background:var(--bd2);-webkit-mask:var(--traco) center/100% 100% no-repeat;mask:var(--traco) center/100% 100% no-repeat}
+.acoes,.rod{border-top-color:var(--bd)}
+.rod summary{transition:color .2s}
+
+/* ── fotos: telas emolduradas ── */
+.foto,.grade figure{border-radius:14px;background:var(--sf);box-shadow:0 1px 2px rgba(40,25,10,.05);transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .3s}
+.foto:hover,.grade figure:hover{transform:translateY(-3px);border-color:var(--bd2);box-shadow:0 22px 38px -22px rgba(40,25,10,.45)}
+.foto img,.grade figure img,.pk img{transition:transform .8s var(--ease)}
+.foto:hover img,.grade figure:hover img{transform:scale(1.03)}
+:root:not(.quieto) .pk>label{animation:surge .55s var(--ease) both;animation-delay:calc(min(var(--i,0),14) * 38ms + 140ms)}
+.grade figure figcaption{font-size:12px}
+.par img{border-radius:12px;transition:box-shadow .3s}.par img:hover{box-shadow:0 16px 30px -18px rgba(40,25,10,.45)}
+.pk label{border-radius:12px;transition:transform .3s var(--ease),box-shadow .3s,border-color .2s}
+.pk label:hover{transform:translateY(-2px)}
+.pk label:has(input:checked){box-shadow:0 0 0 2px var(--ac),0 14px 26px -16px var(--ac)}
+.pk input{accent-color:var(--ac)}
+.selo{font-family:var(--f-ui);letter-spacing:.08em;backdrop-filter:blur(6px)}
+.foto .pos{border-radius:48% 52% 45% 55%/55% 46% 54% 45%}
+.mkw{border-radius:12px;overflow:hidden}
+
+/* ── formulários ── */
+select,input[type=text],textarea{border-radius:10px;background:var(--sf);border-color:var(--bd2);transition:border-color .2s,box-shadow .25s}
+select:hover,input[type=text]:hover,textarea:hover{border-color:color-mix(in srgb,var(--tx) 35%,var(--bd2))}
+select:focus,input[type=text]:focus,textarea:focus,input[type=number]:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 14%,transparent)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--ac)}
+
+/* ── cores: amostras de tinta ── */
+.chip{position:relative;overflow:hidden;isolation:isolate;align-items:center;gap:7px;padding:5px 13px 5px 8px;border-color:var(--bd);background:var(--sf);transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.chip::before{content:"";width:13px;height:13px;flex:none;align-self:center;border-radius:55% 45% 52% 48%/48% 56% 44% 52%;background:var(--cor,var(--bd2));box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset -2px -2px 3px rgba(0,0,0,.12),inset 2px 2px 3px rgba(255,255,255,.25);transition:transform .4s var(--mola)}
+.chip:hover{border-color:var(--bd2);transform:translateY(-1px)}.chip:hover::before{transform:scale(1.2) rotate(-12deg)}
+.chip.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}.chip.on small{color:var(--bg);opacity:.7}
+
+/* ── avisos, faixas e diálogos ── */
+.aviso{border-radius:10px;background:color-mix(in srgb,var(--sf2) 88%,transparent)}
+#toast{bottom:28px}
+#toast .aviso{position:relative;cursor:pointer;border-radius:13px;border-left-width:1px;padding:11px 16px 11px 36px;box-shadow:0 22px 44px -18px rgba(30,20,10,.45),0 2px 4px rgba(30,20,10,.06);animation:nota .55s var(--mola) both}
+#toast .aviso::before{content:"";position:absolute;left:13px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:55% 45% 52% 48%/48% 56% 44% 52%;background:var(--wa)}
+#toast .aviso.ok::before{background:var(--ok)}#toast .aviso.er::before{background:var(--er)}
+#toast .aviso.sai{animation:notaSai .3s var(--ease) forwards}
+dialog{border-radius:20px;box-shadow:0 40px 80px -30px rgba(20,12,5,.55),0 2px 8px rgba(20,12,5,.1);padding:24px}
+dialog[open]{animation:abre .38s var(--ease)}
+dialog.viewer[open],dialog.studio[open],dialog.zoom[open]{animation:some .25s ease reverse}
+dialog::backdrop{background:rgba(28,20,12,.42);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+dialog h3{font:500 22px/1.2 var(--f-disp);letter-spacing:-.012em}
+.res,.envbar,.fila,.bot,.cred{border-radius:14px}
+.reuso{border-radius:14px}
+.spin{border-color:color-mix(in srgb,var(--ac) 22%,transparent);border-top-color:var(--ac)}
+.barra{height:6px;background:color-mix(in srgb,var(--bd) 80%,transparent)}
+.barra i{background:linear-gradient(90deg,var(--ac2),var(--ac),color-mix(in srgb,var(--ac) 55%,var(--wa)))}
+.dir{background:var(--grao),var(--sf);width:300px}
+.dh{font:500 16px var(--f-disp);letter-spacing:-.01em;padding:16px 14px 0 18px}
+.pn h4{letter-spacing:.17em;font-size:10.5px}
+.log div{padding:2px 0}
+.uso .tabs{background:var(--sf)}
+.uso .gr b{font-family:var(--f-mono)}
+
+/* ── tela inicial ── */
+.inicio{max-width:960px;margin:5vh auto 0;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;font-family:var(--f-ui)}
+.inicio .olho2{font:600 10.5px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--ac);display:flex;gap:10px;align-items:center}
+.inicio .olho2::before{content:"";width:26px;height:6px;background:var(--ac);-webkit-mask:var(--pincel) center/100% 100% no-repeat;mask:var(--pincel) center/100% 100% no-repeat}
+.inicio h2{font:400 50px/1.02 var(--f-disp);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.03em;margin:16px 0 16px;text-wrap:balance}
+.inicio h2 em{font-style:italic;color:var(--ac);font-variation-settings:"SOFT" 100,"opsz" 144}
+.inicio p{color:var(--mu);max-width:46ch;font-size:14.5px;margin:0}
+.inicio .pt{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mu);margin:28px 0 8px}
+.inicio .pt b{font:500 15px var(--f-disp);color:var(--tx)}
+.inicio .prog{margin:0;height:10px}
+.inicio .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.inicio .stats div{border-top:1px solid var(--bd2);padding-top:12px}
+.inicio .stats b{display:block;font:400 34px/1 var(--f-disp);font-variation-settings:"opsz" 144;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.inicio .stats span{color:var(--mu);font-size:12px;line-height:1.35;display:block;margin-top:6px}
+.inicio .fa{margin-top:26px}
+.inicio .atl{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;color:var(--mu);font-size:12px;margin-top:18px}
+.inicio>*{animation:surge .8s var(--ease) both}.inicio>*+*{animation-delay:.12s}
+.aquarela svg{width:100%;height:auto;display:block;overflow:visible}
+.aquarela .bl{mix-blend-mode:var(--tinta-mix);transform-box:fill-box;transform-origin:center;animation:flutua 14s ease-in-out infinite alternate}
+.aquarela .bl:nth-child(2){animation-duration:17s;animation-delay:-5s}.aquarela .bl:nth-child(3){animation-duration:20s;animation-delay:-9s}
+.aquarela .assin{stroke-dasharray:var(--len,900);animation:desenha 2.6s var(--ease) .3s both}
+@media(max-width:1100px){.inicio{grid-template-columns:1fr}.aquarela{max-width:340px}}
+
+/* ── mais movimento ── */
+#main{position:relative}
+/* traço de tinta no topo: mostra o quanto você rolou; vira carregamento ao abrir um produto */
+#rastro{position:relative;height:0;z-index:6}
+#rastro i{position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--ac2),var(--ac),var(--wa));-webkit-mask:var(--pincel) center/100% 100% no-repeat;mask:var(--pincel) center/100% 100% no-repeat;transition:width .15s linear,opacity .3s}
+#rastro.carregando i{width:38%!important;animation:corre 1s var(--ease) infinite;transition:none}
+@keyframes corre{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+/* foto antiga ganhando cor: chega em sépia e desfocada e "revela" */
+#main img{transition:transform .8s var(--ease),opacity .7s ease,filter 1.1s var(--ease)}
+#main img.revelando{opacity:0;filter:sepia(.85) blur(9px) contrast(.85)}
+/* aparece ao rolar */
+.rv{opacity:0;transform:translateY(16px)}
+.rv.vis{opacity:1;transform:none;transition:opacity .6s var(--ease) var(--d,0ms),transform .75s var(--ease) var(--d,0ms)}
+.sec.rv{transform:none}.sec.rv::after{clip-path:inset(0 100% 0 0)}
+.sec.rv.vis::after{clip-path:inset(0);transition:clip-path 1.1s var(--ease) calc(var(--d,0ms) + 150ms)}
+/* título do produto entra palavra por palavra */
+.pal{display:inline-block;animation:palavra .7s var(--ease) both;animation-delay:calc(var(--i) * 45ms + 80ms)}
+@keyframes palavra{from{opacity:0;transform:translateY(.45em) rotate(2deg);filter:blur(4px)}}
+/* foto acompanha o mouse (inclinação leve + brilho de verniz) */
+.grade figure::after,.foto::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.22),transparent 45%);mix-blend-mode:soft-light}
+.grade figure:hover::after,.foto:hover::after{opacity:1}
+.inclina{transition:transform .12s linear,box-shadow .4s var(--ease)!important}
+/* botão principal "magnético" */
+.btn.pri:hover,.btn.ok:hover{transform:translate(var(--bx,0px),calc(var(--by,0px) - 1px))}
+/* respingo de tinta (aprovação, créditos) */
+.respingo{position:fixed;z-index:80;pointer-events:none;width:0;height:0}
+.respingo i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);background:var(--c);border-radius:55% 45% 52% 48%/48% 56% 44% 52%;animation:voa .9s var(--ease) forwards}
+.respingo b{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;border:2px solid var(--c0);animation:onda .7s var(--ease) forwards}
+@keyframes voa{0%{transform:translate(0,0) scale(.3);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 18px)) scale(1);opacity:0}}
+@keyframes onda{from{transform:scale(.2);opacity:.9}to{transform:scale(1.6);opacity:0}}
+/* onda de pinceladas: a marca do site (fundo de todas as telas, lateral e tela inicial) */
+.onda{position:relative;pointer-events:none}
+.onda canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:var(--tinta-mix)}
+.onda .lav{filter:blur(8px);opacity:.6;transform:scale(1.03)}
+.onda-fundo{position:absolute;left:0;right:0;top:0;height:460px;z-index:-1;opacity:.4;transition:opacity .8s var(--ease);
+  -webkit-mask:linear-gradient(180deg,#000 0%,#000 28%,transparent 100%);mask:linear-gradient(180deg,#000 0%,#000 28%,transparent 100%)}
+.centro:has(.inicio) .onda-fundo{opacity:.16}
+aside.esq{position:relative;isolation:isolate}
+.onda-marca{position:absolute;left:0;right:0;top:0;height:170px;z-index:-1;opacity:.42;
+  -webkit-mask:linear-gradient(180deg,#000 25%,transparent 100%);mask:linear-gradient(180deg,#000 25%,transparent 100%)}
+.inicio{position:relative;z-index:1;grid-template-columns:1fr;gap:0;margin-top:-18px}
+.inicio>div:not(.onda){max-width:680px;position:relative;z-index:1}
+/* a onda fica mais baixa e o texto sobe para perto dela (antes o título ficava muito para baixo) */
+.onda-hero{height:220px;margin:0 -40px -78px;z-index:0;animation:surge 1.4s var(--ease) both;
+  -webkit-mask:radial-gradient(ellipse 52% 50% at 50% 46%,#000 50%,transparent 100%);mask:radial-gradient(ellipse 52% 50% at 50% 46%,#000 50%,transparent 100%)}
+@media(max-width:1100px){.onda-hero{height:220px}}
+
+/* ── transições entre produtos (pincelada) e tema (a tinta se espalha) ── */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(palco){animation:.28s var(--ease) both palcoSai}
+::view-transition-new(palco){animation:.65s var(--ease) both pinta}
+@keyframes palcoSai{to{opacity:0;transform:translateY(-6px);filter:blur(3px)}}
+html.vt-tema #main{view-transition-name:none}
+@media(max-width:820px){.steps{position:static}.inicio h2{font-size:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -250,16 +552,21 @@ main{min-width:0;padding:28px 36px 96px}
 </defs></svg>
 
 <aside class="esq">
-  <h1>Correção de Fotos Antigas</h1>
+  <div id="ondamarca" class="onda-marca"></div>
+  <div class="marca"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3C9 3 3 9.6 3 17.6S9.4 33 17 33c2.6 0 3.5-1.6 3-3.3-.5-2 .5-3.3 2.6-3.3H26c4.2 0 7-3 7-7.2C33 10 26.6 3 18 3Z" fill="var(--sf2)" stroke="var(--tx)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10.8" cy="15.2" r="2.7" fill="var(--ac)"/><circle cx="16.4" cy="9.4" r="2.5" fill="var(--wa)"/><circle cx="23.6" cy="10.4" r="2.5" fill="var(--ok)"/><circle cx="27.2" cy="17" r="2.3" fill="var(--ul)"/></svg>
+    <div><small>Marketing · D'Rossi</small><h1>Correção de Fotos Antigas</h1></div></div>
   <div class="sub" id="resumo"></div>
+  <div class="prog" id="progl" title="Produtos com todas as etapas aprovadas"><i></i></div>
   <div class="lote" id="lote"></div>
   <div class="tabs" id="tabs"></div>
   <input id="busca" type="text" placeholder="Buscar ref. ou nome">
   <div class="filtro" id="filtro"></div>
   <div id="lista"></div>
-  <div class="leg"><span><i style="background:var(--ok)"></i>aprovado</span><span><i style="background:var(--wa)"></i>ajuste</span><span><i style="background:var(--ac)"></i>aguarda Claude</span><span style="width:100%">Pontos: fotos · identificação · fundo · detalhes · croqui</span></div>
+  <div class="leg"><span><i style="background:var(--ok)"></i>aprovado</span><span><i style="background:var(--wa)"></i>ajuste</span><span><i style="background:var(--ac)"></i>aguarda Claude</span><span style="width:100%">Pontos: fotos · identificação · fundo · detalhes · croqui</span>
+    <div class="rodape"><span class="atl" title="Atalhos de teclado"><kbd>/</kbd> buscar <kbd>J</kbd><kbd>K</kbd> produto <kbd>←</kbd><kbd>→</kbd> etapa</span>
+    <button class="tema" id="tema" title="Trocar o tema (automático, claro, escuro)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none"/></svg><span>Automático</span></button></div></div>
 </aside>
-<div class="centro"><div id="hud"></div><main id="main"><div class="vazio">Escolha um produto na lista.</div></main></div>
+<div class="centro"><div id="ondafundo" class="onda-fundo"></div><div id="hud"></div><div id="rastro"><i></i></div><main id="main"><div class="vazio">Escolha um produto na lista.</div></main></div>
 <button class="ib" id="adir" title="Mostrar o painel de atividade"><svg class="i"><use href="#i-side"/></svg></button>
 <aside class="dir">
   <div class="dh">Painel<button class="ib" id="fdir" title="Esconder o painel"><svg class="i"><use href="#i-side"/></svg></button></div>
@@ -274,12 +581,12 @@ main{min-width:0;padding:28px 36px 96px}
 <script src="/chute.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
-const ETAPAS=[['fotos','Fotos'],['ident','Identificação'],['fundo','Fundo infinito'],['ambiente','Ambiente'],['detalhes','Detalhes'],['croqui','Croqui'],['cores','Cores'],['final','Produção final']];
+const ETAPAS=[['final','Produção final'],['fotos','Fotos'],['ident','Identificação'],['fundo','Fundo infinito'],['ambiente','Ambiente'],['detalhes','Detalhes'],['croqui','Croqui'],['cores','Cores']];
 const TIPOS=[['fundo_infinito','Fundo infinito'],['croqui','Croqui'],['detalhe','Detalhe'],['ambiente','Ambiente'],['modelo','Croqui · modelo / selo'],['ignorar','Ignorar']];
 const ANGULOS=[['','Ângulo?'],['frente','Frente'],['frente45','Frente 45°'],['lado','Lado'],['costas45','Costas 45°'],['costas','Costas'],['outro','Outro']];
 const NOME_ST={aprovado:'Aprovado',ajuste:'Ajuste pedido',pedido:'Aguarda o Claude'};
 const CLS_ST={aprovado:'ok',ajuste:'aj',pedido:'pd'};
-let LISTA=[],ABA='Elisa',SEL=null,P=null,ETAPA='fotos',VER=0,FILTRO='todos',COR='',BANCO={};
+let LISTA=[],ABA='Elisa',SEL=null,P=null,ETAPA='final',VER=0,FILTRO='todos',COR='',BANCO={};
 
 const api=async(u,o)=>{const r=await fetch(u,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||r.status);return j};
 const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
@@ -308,7 +615,7 @@ async function carregarLista(){
   const pass=p=>FILTRO==='todos'||(FILTRO==='marcados'?(p.marcas||[]).length>0:FILTRO==='baixados'?p.baixado:!ok(p));
   $('#lista').innerHTML=LISTA.filter(p=>p.aba===ABA&&pass(p)&&(!q||sem(p.nome+p.ref).toLowerCase().includes(q))).map(p=>`
     <button class="it ${p.id===SEL?'on':''}" data-id="${p.id}"><b>${esc(p.titulo||p.nome)}</b>
-    <small>#${p.ref}${p.kit?' <span class="tag">kit</span>':''}${p.baixado?'':'<span class="tag">não baixado</span>'}<span class="dots">${ETAPAS.map(([k,t])=>`<i class="dot ${CLS_ST[p.etapas[k]]||''}" title="${t}: ${NOME_ST[p.etapas[k]]||'pendente'}"></i>`).join('')}</span></small>${(p.marcas||[]).length?`<span class="mkl" title="${esc(p.marcas.join(' · '))}">${ic('flag')} ${esc(p.marcas[0])}${p.marcas.length>1?' +'+(p.marcas.length-1):''}</span>`:''}</button>`).join('')||'<p style="color:var(--mu);font-size:12.5px;padding:8px 10px">Nenhum produto neste filtro.</p>';
+    <small>#${p.ref}${p.kit?' <span class="tag">kit</span>':''}${p.reuso&&p.etapas.final!=='aprovado'?` <span class="tag" title="${p.reuso==='completo'?'Todas as fotos já estão prontas em outro anúncio':'Parte das fotos já está pronta em outro anúncio'}" style="color:var(--${p.reuso==='completo'?'ok':'wa'});border-color:currentColor">${p.reuso==='completo'?'fotos prontas':'parcial'}</span>`:''}${p.baixado?'':'<span class="tag">não baixado</span>'}<span class="dots">${ETAPAS.map(([k,t])=>`<i class="dot ${CLS_ST[p.etapas[k]]||''}" title="${t}: ${NOME_ST[p.etapas[k]]||'pendente'}"></i>`).join('')}</span></small>${(p.marcas||[]).length?`<span class="mkl" title="${esc(p.marcas.join(' · '))}">${ic('flag')} ${esc(p.marcas[0])}${p.marcas.length>1?' +'+(p.marcas.length-1):''}</span>`:''}</button>`).join('')||'<p style="color:var(--mu);font-size:12.5px;padding:8px 10px">Nenhum produto neste filtro.</p>';
 }
 $('#lista').onclick=e=>{const b=e.target.closest('.it');if(b)abrir(b.dataset.id)};
 $('#busca').oninput=carregarLista;
@@ -316,11 +623,15 @@ $('#busca').oninput=carregarLista;
 function verEstrutura(){SEL=null;P=null;$('#main').style.padding='0';$('#main').innerHTML='<iframe src="/estrutura.html?projecao=1" style="border:0;width:100%;height:100%"></iframe>'}
 async function abrir(id,manter){
   $('#main').style.padding='';
-  SEL=id;if(!manter){ETAPA='fotos';TEC=''}
+  SEL=id;if(!manter){ETAPA='final';TEC=''}
   P=await api('/api/produto/'+id);
+  if(P.reusoSync&&(P.reusoSync.removidas||P.reusoSync.copiadas))aviso('Atualizado pelo anúncio de origem: '+P.reusoSync.copiadas+' imagem(ns) nova(s) e '+P.reusoSync.removidas+' que saiu/saíram da produção final.','ok');
   if(!VARS().some(v=>v.cor===COR))COR=(VARS()[0]||{}).cor||'';
-  render();await carregarLista();pintaPainel();
+  await trocaPalco(render,!manter);await carregarLista();pintaPainel();
 }
+// troca o conteúdo central com uma pincelada (View Transitions); sem suporte, só desenha
+const MENOS_MOV=matchMedia('(prefers-reduced-motion: reduce)');
+async function trocaPalco(f,anima){if(anima&&document.startViewTransition&&!MENOS_MOV.matches){const t=document.startViewTransition(f);try{await t.updateCallbackDone}catch{}}else f()}
 
 api('/api/banco').then(b=>{BANCO=b.tecidos||{}}).catch(()=>{});
 let PTEC={},TEC='';   // banco de prompts de tecido e a escolha atual ("Tecido|Cor" ou vazio = não trocar)
@@ -335,8 +646,10 @@ function noBanco(cor,tecido){
   achadas.sort((a,b)=>b.length-a.length);return{tecido:t,cor:achadas[0]||''};
 }
 const VARS=()=>(P&&P.dados&&P.dados.meta.variacoes)||[];
-function fotosCor(){const v=VARS();return v.length?(v.find(x=>x.cor===COR)||v[0]).fotos:P.dados.meta.fotos}
-function todasFotos(){const v=VARS();return v.length?v.flatMap(x=>x.fotos):P.dados.meta.fotos}
+const enviadasP=()=>((P&&P.estado&&P.estado.enviadas)||[]).filter(e=>!e.oculta);
+const fotoEnv=e=>({arquivo:e.arquivo,sugestao:'fundo_infinito',enviada:true,cor:e.cor||''});
+function fotosCor(){const v=VARS(),b=v.length?(v.find(x=>x.cor===COR)||v[0]).fotos:P.dados.meta.fotos;return[...b,...enviadasP().filter(e=>!v.length||!e.cor||e.cor===COR).map(fotoEnv)]}
+function todasFotos(){const v=VARS();return[...(v.length?v.flatMap(x=>x.fotos):P.dados.meta.fotos),...enviadasP().map(fotoEnv)]}
 function chips(){const v=VARS();if(!v.length)return'';
   return`<div class="chips">${v.map(x=>`<button class="chip ${x.cor===COR?'on':''}" data-cor="${esc(x.cor)}">${esc(x.cor)}<small>${x.cor===corBase()?'cor-base':esc(x.ref_sku||'')}</small></button>`).join('')}</div>`}
 function ligaChips(){document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{COR=b.dataset.cor;render()})}
@@ -365,7 +678,7 @@ document.addEventListener('click',e=>{
 // ── tela do produto ──
 function render(){
   const p=P.produto,m=$('#main'),nn=(P.novas||[]).length;
-  const passos=ETAPAS.map(([k,t],i)=>{const s=status(k),c=CLS_ST[s]||'';return`<div class="st ${k===ETAPA?'on':''}" data-k="${k}"><span class="nn ${c}">${s==='aprovado'?ic('ok'):i+1}</span><div style="min-width:0"><b>${t}</b><small class="${c}">${NOME_ST[s]||(k==='final'?((itensFinal().length||'nenhuma')+(itensFinal().length===1?' imagem':' imagens')):'Pendente')}</small></div></div>`}).join('');
+  const passos=ETAPAS.map(([k,t],i)=>{const s=status(k),c=CLS_ST[s]||'';return`<div class="st ${k===ETAPA?'on':''}" data-k="${k}"><span class="nn ${c}">${s==='aprovado'?ic('ok'):k==='final'?ic('zip'):ETAPAS.filter(e=>e[0]!=='final').findIndex(e=>e[0]===k)+1}</span><div style="min-width:0"><b>${t}</b><small class="${c}">${NOME_ST[s]||(k==='final'?resumoFinal():'Pendente')}</small></div></div>`}).join('');
   const baixado=P.baixado;
   m.innerHTML=`<div class="cont"><div class="topo"><div><h2>${esc((P.dados&&P.dados.meta.titulo_site)||p.nome)}</h2>
     <div class="meta"><span>ref. ${p.ref}${p.kit?' · kit':''}</span><a href="${esc(p.url)}" target="_blank" rel="noopener">${ic('ext')} abrir anúncio</a></div></div>
@@ -382,8 +695,9 @@ function render(){
       <button class="btn" id="rebaixar" title="Só confere o que já existe; não sobrescreve nada">${ic('re')} Reconferir</button></div>`:''}</div>
     ${filaBar()}
     <div class="mkbar" id="mkbar"></div>
+    <div id="reusobar"></div>
     <div class="steps">${passos}</div><div id="corpo"></div></div>`;
-  pintaMarcas();
+  pintaMarcas();pintaReuso();
   if($('#fpular'))$('#fpular').onclick=pularFila;if($('#fsair'))$('#fsair').onclick=sairFila;
   $('.steps').onclick=e=>{const s=e.target.closest('.st');if(s){ETAPA=s.dataset.k;render()}};
   const rb=$('#rebaixar');if(rb)rb.onclick=()=>baixar();
@@ -439,6 +753,30 @@ setInterval(()=>{if(LOTE&&LOTE.ativo)pintaLote()},3000);
 const SUGESTOES=['Falta foto de costas','Deixei para depois','Aguardando detalhe (Studio)','Refazer fundo infinito','Conferir cor','Conferir descrição'];
 const marcasDe=()=>(P&&P.estado&&P.estado.marcas)||[];
 async function salvaMarcas(m){await salvar({marcas:m});await abrir(SEL,true)}
+// fotos já prontas (produção final) em outros anúncios do mesmo produto: avisa e oferece reaproveitar (nada é copiado sem o clique)
+function pintaReuso(){
+  const el=$('#reusobar');if(!el)return;const r=P&&P.reuso;
+  if(!r||r.status==='nenhum'||!P.baixado){el.innerHTML='';return}
+  const tit=r.status==='completo'?'Fotos prontas em outros anúncios':'Parte das fotos já está pronta em outros anúncios';
+  const lig=Object.keys((P.estado&&P.estado.reaproveitados)||{}).length;
+  el.innerHTML=`<details class="reuso ${r.status}" ${r.novas?'open':''}><summary><b>${ic('ok')} ${tit}</b><span>${r.total} imagem(ns) · ${r.novas?r.novas+' ainda fora da produção final':'todas já estão na produção final'}${r.faltam.length?' · falta '+r.faltam.length+' item(ns)':''}</span></summary>
+   <div class="rc"><ul>${r.fontes.map(f=>`<li><b>${esc(f.comp)}</b>: do anúncio <a data-rid="${esc(f.id)}">ref. ${f.ref}</a> · ${f.cores.length} cor(es)${f.semCores.length?` <span style="color:var(--wa)">(sem foto em ${esc(f.semCores.join(', '))})</span>`:''}</li>`).join('')}</ul>
+   ${r.faltam.length?`<div class="falta2"><b>Falta fazer:</b> ${r.faltam.map(esc).join(' · ')}</div>`:'<div class="ok2">Nada falta: este anúncio já tem tudo o que precisa.</div>'}
+   <div class="fa" style="margin:0"><button class="btn pri" id="reap" ${r.novas?'':'disabled'}>${ic('plus')} Reaproveitar ${r.novas} imagem(ns)</button><span style="color:var(--mu);font-size:12px">Copia arquivos novos para a pasta deste produto e para a produção final. Nada é apagado nem sobrescrito.</span></div>${lig?`<div class="ok2" style="margin-top:8px"><b>Vinculado.</b> Estas imagens acompanham a produção final dos anúncios de origem: se lá uma foto for trocada ou sair, aqui ela é trocada ou sai da lista sozinha (os arquivos continuam na pasta).</div>`:''}</div></details>`;
+  el.querySelectorAll('[data-rid]').forEach(a=>a.onclick=()=>abrir(a.dataset.rid));
+  if($('#reap'))$('#reap').onclick=()=>confirmarReuso(r);
+}
+function confirmarReuso(r){
+  const porComp={};r.copiar.filter(c=>!c.jaCopiado).forEach(c=>{(porComp[c.rotuloComp]||=[]).push(c)});
+  const d=$('#dlg');d.className='';
+  d.innerHTML=`<h3 style="margin-top:0">Reaproveitar as fotos prontas?</h3><p>Vou copiar <b>${r.novas} imagem(ns)</b> de outros anúncios para a pasta deste produto (<code>_final</code>) e colocá-las na produção final.</p>
+  <ul style="padding-left:18px;margin:6px 0">${Object.entries(porComp).map(([k,l])=>`<li>${esc(k)}: ${l.length} imagem(ns) do anúncio ref. ${l[0].srcRef}</li>`).join('')}</ul>
+  ${r.faltam.length?`<p class="aviso">Continua faltando: ${r.faltam.map(esc).join(' · ')}.</p>`:''}
+  <p style="color:var(--mu);font-size:12.5px">As fotos originais dos outros anúncios não são alteradas. Nada é apagado ou sobrescrito.</p>
+  <div class="acoes" style="border:0"><button class="btn pri" id="sim">Copiar e reaproveitar</button><button class="btn" id="nao">Cancelar</button></div>`;
+  d.showModal();$('#nao').onclick=()=>d.close();
+  $('#sim').onclick=async()=>{$('#sim').disabled=true;try{const x=await post(`/api/produto/${SEL}/reaproveitar`,{confirmo:true});d.close();aviso(x.copiadas+' imagem(ns) reaproveitada(s). Veja na produção final.','ok');ETAPA='final';await abrir(SEL,true)}catch(e){d.close();aviso('Não copiou: '+e.message,'er')}};
+}
 function pintaMarcas(){
   const el=$('#mkbar');if(!el)return;const m=marcasDe();
   el.innerHTML=`${m.map((t,k)=>`<span class="mk">${ic('flag')} ${esc(t)}<button data-mx="${k}" title="Tirar esta marca">${ic('x')}</button></span>`).join('')}
@@ -466,12 +804,17 @@ function rodape(k,extra=''){
     ${rec.map(r=>`<div class="rec-lista">${r.de==='claude'?'Claude':'Você'}: ${esc(r.texto)}</div>`).join('')}</details>
     <div class="bts">${extra}<button class="btn" data-ap="ajuste">Pedir ajuste</button><button class="btn ok" data-ap="aprovado">${ic('ok')} Aprovar etapa</button></div></div>`;
 }
+// as fotos deste anúncio vieram todas de outros anúncios (reaproveitadas) e nada falta
+const reusoCompleto=()=>{const r=P&&P.reuso;return!!(r&&r.status==='completo'&&!r.faltam.length&&!r.novas&&Object.keys((P.estado&&P.estado.reaproveitados)||{}).length&&itensFinal().length)};
 function ligarRodape(k,antes){
   document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{
     if(antes)await antes();
     const r=$('#recado').value.trim();
-    await salvar({etapas:{[k]:b.dataset.ap},recado:r||undefined});
-    aviso(b.dataset.ap==='aprovado'?'Etapa aprovada.':'Pedido de ajuste enviado ao Claude.','ok');
+    // fotos todas reaproveitadas de outros anúncios (nada falta): aprovar a produção final dá o check nas demais etapas
+    const tudo=k==='final'&&b.dataset.ap==='aprovado'&&reusoCompleto(),et={[k]:b.dataset.ap};
+    if(tudo)ETAPAS.forEach(([e])=>{if(e!=='final'&&status(e)!=='aprovado')et[e]='aprovado'});
+    await salvar({etapas:et,recado:r||undefined});
+    aviso(tudo?'Produção final aprovada. As fotos já estavam todas prontas em outros anúncios, então as demais etapas também receberam o check.':b.dataset.ap==='aprovado'?'Etapa aprovada.':'Pedido de ajuste enviado ao Claude.','ok');
     if(FILA&&b.dataset.ap==='aprovado'){await carregarLista();await proxFila()}else await abrir(SEL,true)
   });
 }
@@ -504,9 +847,10 @@ function zoom(src){
 // ── 1. Fotos ──
 function vFotos(){
   const fs=fotosCor();
-  $('#corpo').innerHTML=`<div class="card"><h3>Fotos do anúncio</h3><p class="d">Confira o tipo de cada foto (o palpite é automático) e o ângulo das de fundo infinito. As que não servem: “Ignorar”.</p>${chips()}
-  <div class="grade">${fs.map(f=>{const c=classeDe(f),fi=c.tipo==='fundo_infinito';return`<div class="foto"><div class="ibs">${btnBaixar(f.arquivo)}${btnPasta(f.arquivo)}</div><img data-z src="${urlImg(f.arquivo)}" loading="lazy"><div class="c">
-   <div class="n"><span>${esc(f.arquivo)}</span><span>palpite: ${(TIPOS.find(t=>t[0]===f.sugestao)||[0,'—'])[1]}</span></div>
+  $('#corpo').innerHTML=`<div class="card"><h3>Fotos do anúncio</h3><p class="d">Confira o tipo de cada foto (o palpite é automático) e o ângulo das de fundo infinito. As que não servem: “Ignorar”.</p>
+  <div class="envbar"><button class="btn pri" id="fup2">${ic('up')} Enviar fotos do computador</button><input type="file" id="fin2" accept="image/png,image/jpeg,image/webp" multiple hidden><span>Use para as fotos antigas já melhoradas. Elas ganham a marca <b class="selo env" style="position:static">Enviada</b> e passam a valer como origem nas etapas seguintes (ambiente, detalhes, cores).</span></div>${chips()}
+  <div class="grade">${fs.map(f=>{const c=classeDe(f),fi=c.tipo==='fundo_infinito';return`<div class="foto ${f.enviada?'env':''}">${selo(f.arquivo)}<div class="ibs">${btnBaixar(f.arquivo)}${btnPasta(f.arquivo)}${f.enviada?`<button class="ib" data-eh="${esc(f.arquivo)}" title="Tirar da lista (o arquivo continua na pasta _enviadas)">${ic('x')}</button>`:''}</div><img data-z src="${urlImg(f.arquivo)}" loading="lazy"><div class="c">
+   <div class="n"><span>${esc(f.arquivo.split('/').pop())}</span>${f.enviada?'<span>enviada do computador</span>':`<span>palpite: ${(TIPOS.find(t=>t[0]===f.sugestao)||[0,'—'])[1]}</span>`}</div>
    <div class="sel2"><select data-f="${esc(f.arquivo)}" data-c="tipo" ${fi?'':'style="grid-column:1/-1"'}>${TIPOS.map(([v,t])=>`<option value="${v}" ${v===c.tipo?'selected':''}>${t}</option>`).join('')}</select>
    <select data-f="${esc(f.arquivo)}" data-c="angulo" ${fi?'':'style="display:none"'}>${ANGULOS.map(([v,t])=>`<option value="${v}" ${v===c.angulo?'selected':''}>${t}</option>`).join('')}</select></div></div></div>`}).join('')}</div>
   <div class="aviso">${VARS().length?`Este anúncio tem ${VARS().length} cores, cada uma com a sua galeria. Aprovar confirma as fotos de todas as cores.`:'Anúncio sem variação de cor.'} Sem foto de costas, a etapa 3 gera só a frente.</div>
@@ -516,6 +860,8 @@ function vFotos(){
     await salvar({classes:{[f]:{tipo:t.value,angulo:a.value}}});const fi=t.value==='fundo_infinito';a.style.display=fi?'':'none';t.style.gridColumn=fi?'':'1/-1';
   });
   ligaChips();
+  $('#fup2').onclick=()=>$('#fin2').click();$('#fin2').onchange=()=>enviarFotos([...$('#fin2').files]);
+  document.querySelectorAll('[data-eh]').forEach(b=>b.onclick=async()=>{try{await post(`/api/produto/${SEL}/estado`,{enviadaOculta:{arquivo:b.dataset.eh,oculta:true}});await abrir(SEL,true)}catch(e){aviso(e.message,'er')}});
   // grava os palpites ainda não confirmados ao aprovar
   ligarRodape('fotos',async()=>{const cl={};todasFotos().forEach(f=>{cl[f.arquivo]=classeDe(f)});document.querySelectorAll('select[data-f]').forEach(s=>{cl[s.dataset.f]={...cl[s.dataset.f],[s.dataset.c]:s.value}});await salvar({classes:cl})});
 }
@@ -573,11 +919,12 @@ function kitHtml(){
   if(KITN_PROD!==P.produto.id){KITN=kitPadrao();KITN_PROD=P.produto.id}
   const runs=(P.estado.runs||[]).filter(r=>r.alvo==='kit'&&(!VARS().length||r.cor===COR)),vivos=runs.filter(r=>!r.descartado),desc=runs.filter(r=>r.descartado&&r.status==='pronto');
   const nov=(P.estado.runs||[]).filter(r=>r.status==='pronto'&&!r.descartado&&['frente45','costas45'].includes(r.alvo)&&(!VARS().length||r.cor===COR)).flatMap(r=>(r.arquivos||[]).map(a=>({rel:'_novas/'+a,rot:NOMEALVO[r.alvo][1]+' (gerada)'})));
-  const org=fotosCor().filter(f=>classeDe(f).tipo==='fundo_infinito').map(f=>({rel:f.arquivo,rot:'original · '+((ANGULOS.find(a=>a[0]===classeDe(f).angulo)||[0,'ângulo ?'])[1])}));
+  const org=fotosCor().filter(f=>classeDe(f).tipo==='fundo_infinito').map(f=>({rel:f.arquivo,rot:(f.enviada?'enviada':'original')+' · '+((ANGULOS.find(a=>a[0]===classeDe(f).angulo)||[0,'ângulo ?'])[1])}));
   const fontes=[...nov,...org],ocupado=r=>vivos.some(x=>x.status==='rodando'&&x.foto===r),sel=KITN.length;
   return`<div class="sec">Kit</div>
   <div class="aviso ${P.produto.kit?'ok':''}">${P.produto.kit?`Este anúncio foi detectado como <b>kit</b>${(P.estado.ident||{}).qtd?` (identificação: ${esc(P.estado.ident.qtd)} peça(s))`:''}.`:'Este anúncio não foi detectado como kit. Se quiser, gere mesmo assim.'} O kit é montado pela ferramenta de kits (mesmo layout do gerador): o produto é repetido numa tela branca. Roda no computador, <b>não gasta créditos</b>, e o resultado vai para <code>_novas</code>.</div>
   <div class="fa" style="margin:8px 0;align-items:center"><span style="color:var(--mu);font-size:12.5px">Tamanhos:</span>${KITS_OK.map(n=>`<label style="display:inline-flex;gap:4px;align-items:center;cursor:pointer"><input type="checkbox" data-kn="${n}" ${KITN.includes(n)?'checked':''}> kit ${n}</label>`).join('')}</div>
+  ${kitMistoHtml()}
   <div id="kitres">
   ${vivos.length?`<div class="sec">Kits gerados (${vivos.length})</div>`+vivos.slice().reverse().map(r=>{
     const est=r.status==='rodando'?'<span class="spin"></span> gerando':r.status==='erro'?`<span class="er">erro: ${esc(r.erro)}</span>`:'<span class="ok">pronto</span>';
@@ -586,9 +933,27 @@ function kitHtml(){
   ${desc.length?`<details style="margin-top:12px"><summary style="cursor:pointer;color:var(--mu)">Kits descartados (${desc.length})</summary>${desc.map(r=>`<div class="lin"><b>Kit ${r.kit} · ${esc(r.foto)} · ${hora(r.em)}</b><button class="btn sm" data-rs="${esc(r.runId)}">Restaurar</button></div>`).join('')}</details>`:''}
   </div>
   <div class="sec">Gerar a partir de</div>
-  ${fontes.length?`<div class="grade">${fontes.map(o=>`<div class="foto"><div class="ibs">${btnBaixar(o.rel)}${btnPasta(o.rel)}</div><img data-z src="${urlImg(o.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(o.rel.split('/').pop())}</span><span>${esc(o.rot)}</span></div><button class="btn sm" data-kg="${esc(o.rel)}" ${sel&&!ocupado(o.rel)?'':'disabled'}>${ic('bolt')} ${ocupado(o.rel)?'Gerando kit...':sel?'Gerar kit '+KITN.slice().sort((a,b)=>a-b).join(', '):'Escolha o tamanho'}</button></div></div>`).join('')}</div>`:'<div class="aviso er">Não há foto de fundo infinito para o kit. Gere a frente 45° acima ou marque uma foto como fundo infinito na etapa 1.</div>'}`;
+  ${fontes.length?`<div class="grade">${fontes.map(o=>`<div class="foto ${o.rel.startsWith('_enviadas/')?'env':''}">${selo(o.rel)}<div class="ibs">${btnBaixar(o.rel)}${btnPasta(o.rel)}</div><img data-z src="${urlImg(o.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(o.rel.split('/').pop())}</span><span>${esc(o.rot)}</span></div><button class="btn sm" data-kg="${esc(o.rel)}" ${sel&&!ocupado(o.rel)?'':'disabled'}>${ic('bolt')} ${ocupado(o.rel)?'Gerando kit...':sel?'Gerar kit '+KITN.slice().sort((a,b)=>a-b).join(', '):'Escolha o tamanho'}</button></div></div>`).join('')}</div>`:'<div class="aviso er">Não há foto de fundo infinito para o kit. Gere a frente 45° acima ou marque uma foto como fundo infinito na etapa 1.</div>'}`;
+}
+// kit com produtos diferentes (1 namoradeira + 2 poltronas...): usa as fotos de frente 45° prontas dos outros anúncios, uma por peça
+function kitMistoHtml(){
+  const r=P.reuso;if(!r||!r.alvo||!r.alvo.misto)return'';
+  const comp=r.alvo.comp,total=comp.reduce((t,c)=>t+c.qtd,0),cores=r.alvo.cores.length?r.alvo.cores:[''];
+  const tem=(cor)=>comp.every(c=>r.copiar.some(x=>x.slot==='frente45'&&x.comp===c.tipo&&x.cor===cor));
+  const prontas=cores.filter(tem),corAtual=VARS().length?COR:'';
+  const layout=total===3?'2 em cima e 1 embaixo (a de mais peças em cima)':`${total} peças`;
+  const rodando=(P.estado.runs||[]).some(x=>x.alvo==='kit'&&x.kit==='misto'&&x.status==='rodando'&&!x.descartado);
+  return`<div class="sec">Kit com produtos diferentes</div>
+  <div class="aviso ${prontas.length?'ok':''}">Composição do anúncio: <b>${comp.map(c=>esc(c.rotulo)).join(' + ')}</b> (${total} peças, ${layout}). Monta o kit com a foto de frente 45° pronta de cada produto, vinda dos outros anúncios. Roda no computador, sem créditos; o resultado vai para <code>_novas</code>.
+  ${prontas.length?`<br>Cores com todas as fotos prontas: ${prontas.map(esc).join(', ')}.`:'<br>Ainda não há foto de frente pronta de todos os produtos em nenhuma cor.'}${cores.length>prontas.length&&prontas.length?`<br><span style="color:var(--wa)">Sem foto de algum produto em: ${cores.filter(c=>!tem(c)).map(esc).join(', ')}.</span>`:''}</div>
+  <div class="fa"><button class="btn sm" id="kmg" ${tem(corAtual)&&!rodando?'':'disabled'}>${ic('bolt')} Gerar kit misto${corAtual?' · '+esc(corAtual):''}</button>
+  ${prontas.length>1?`<button class="btn sm" id="kmt" ${rodando?'disabled':''}>${ic('bolt')} Gerar para todas as cores prontas (${prontas.length})</button>`:''}
+  ${rodando?'<span class="d"><span class="spin"></span> gerando...</span>':''}${VARS().length&&!tem(corAtual)?`<span class="d">Sem as fotos prontas na cor ${esc(corAtual)}: escolha outra cor acima.</span>`:''}</div>`;
 }
 function ligarKit(){
+  const kmCores=async lista=>{try{for(const c of lista)await post(`/api/produto/${SEL}/kit-misto`,{cor:c});aviso('Gerando o kit misto...','ok');await abrir(SEL,true);document.getElementById('kitres')?.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){aviso('Não gerou: '+e.message,'er')}};
+  if($('#kmg'))$('#kmg').onclick=()=>kmCores([VARS().length?COR:'']);
+  if($('#kmt'))$('#kmt').onclick=()=>{const r=P.reuso,comp=r.alvo.comp;kmCores(r.alvo.cores.filter(cor=>comp.every(c=>r.copiar.some(x=>x.slot==='frente45'&&x.comp===c.tipo&&x.cor===cor))))};
   document.querySelectorAll('[data-kn]').forEach(c=>c.onchange=()=>{const n=+c.dataset.kn;KITN=c.checked?[...new Set([...KITN,n])]:KITN.filter(x=>x!==n);vGerar('fundo')});
   document.querySelectorAll('[data-kg]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{await post(`/api/produto/${SEL}/kit`,{foto:b.dataset.kg,kits:KITN,cor:COR});aviso('Gerando o kit...','ok');await abrir(SEL,true);document.getElementById('kitres')?.scrollIntoView({block:'start',behavior:'smooth'})}catch(e){b.disabled=false;aviso('Não gerou: '+e.message,'er')}});
 }
@@ -598,7 +963,7 @@ const MODOS={fundo:{alvos:['frente45','costas45'],titulo:'Fundo infinito: frente
 // imagens que podem servir de origem para o ambiente: as novas geradas primeiro, depois as originais de fundo infinito/ambiente
 function candidatos(){
   const nov=(P.estado.runs||[]).filter(r=>r.status==='pronto'&&!r.descartado&&r.alvo!=='ambiente'&&(!VARS().length||r.cor===COR)).flatMap(r=>(r.arquivos||[]).map(a=>({rel:'_novas/'+a,rot:(r.alvo==='kit'?'Kit '+r.kit:NOMEALVO[r.alvo][1])+' (gerada)'})));
-  const org=fotosCor().filter(f=>['fundo_infinito','ambiente'].includes(classeDe(f).tipo)).map(f=>({rel:f.arquivo,rot:'original · '+(TIPOS.find(t=>t[0]===classeDe(f).tipo)||[0,''])[1]}));
+  const org=fotosCor().filter(f=>['fundo_infinito','ambiente'].includes(classeDe(f).tipo)).map(f=>({rel:f.arquivo,rot:(f.enviada?'enviada':'original')+' · '+(TIPOS.find(t=>t[0]===classeDe(f).tipo)||[0,''])[1]}));
   return [...nov,...org];
 }
 function vGerar(modo){
@@ -611,7 +976,7 @@ function vGerar(modo){
   // só trava o botão do MESMO ângulo (evita clique duplo gastando crédito); frente e costas rodam ao mesmo tempo
   const rodandoAlvo=al=>runs.some(r=>r.status==='rodando'&&r.alvo===alvoDe(al));
   const origens=modo==='fundo'
-    ?fotosCor().filter(f=>classeDe(f).tipo==='fundo_infinito').map(f=>({rel:f.arquivo,rot:(ANGULOS.find(a=>a[0]===classeDe(f).angulo)||[0,'ângulo ?'])[1]}))
+    ?fotosCor().filter(f=>classeDe(f).tipo==='fundo_infinito').map(f=>({rel:f.arquivo,rot:(f.enviada?'enviada · ':'')+(ANGULOS.find(a=>a[0]===classeDe(f).angulo)||[0,'ângulo ?'])[1]}))
     :candidatos();
   const botoes=rel=>modo==='fundo'
     ?`<button class="btn sm" data-fl="${esc(rel)}" data-al="frente" ${rodandoAlvo('frente')||trava?'disabled':''}>${ic('bolt')} Gerar frente 45°</button><button class="btn sm" data-fl="${esc(rel)}" data-al="costas" ${rodandoAlvo('costas')||trava?'disabled':''}>${ic('bolt')} Gerar costas 45°</button>`
@@ -623,7 +988,7 @@ function vGerar(modo){
   ${modo==='fundo'&&Object.keys(PTEC).length?`<div class="sec">Tecido a aplicar</div><div class="fa" style="align-items:center"><select id="tec" style="max-width:300px"><option value="">Não trocar (manter o tecido da foto)</option>${Object.entries(PTEC).flatMap(([t,b])=>Object.keys(b.cores||{}).map(c=>`<option value="${esc(t+'|'+c)}" ${TEC===t+'|'+c?'selected':''}>${esc(t)} · ${esc(c)}</option>`)).join('')}</select>
    <span style="color:var(--mu);font-size:12.5px">${(P.estado.ident||{}).tecido?`Tecido na etapa 2: <b>${esc(P.estado.ident.tecido)}</b>. `:''}Vale para frente e costas 45°; sem escolher, os flows antigos são usados.</span></div>`:''}
   <div class="sec">${modo==='fundo'?'Fotos de origem':'Fotos que podem servir de base'}</div>
-  ${origens.length?`<div class="grade">${origens.map(o=>`<div class="foto"><div class="ibs">${btnBaixar(o.rel)}${btnPasta(o.rel)}</div><img data-z src="${urlImg(o.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(o.rel.split('/').pop())}</span><span>${esc(o.rot)}</span></div>${botoes(o.rel)}</div></div>`).join('')}</div>`:`<div class="aviso er">${modo==='fundo'?'Nenhuma foto marcada como fundo infinito. Volte à etapa 1.':'Nenhuma foto de base ainda. Gere a frente 45° na etapa 3 primeiro.'}</div>`}
+  ${origens.length?`<div class="grade">${origens.map(o=>`<div class="foto ${o.rel.startsWith('_enviadas/')?'env':''}">${selo(o.rel)}<div class="ibs">${btnBaixar(o.rel)}${btnPasta(o.rel)}</div><img data-z src="${urlImg(o.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(o.rel.split('/').pop())}</span><span>${esc(o.rot)}</span></div>${botoes(o.rel)}</div></div>`).join('')}</div>`:`<div class="aviso er">${modo==='fundo'?'Nenhuma foto marcada como fundo infinito. Volte à etapa 1.':'Nenhuma foto de base ainda. Gere a frente 45° na etapa 3 primeiro.'}</div>`}
   <div class="sec">Resultados${runs.length?` (${runs.length})`:''}</div>
   ${runs.length?runs.slice().reverse().map(r=>{
     const nm=NOMEALVO[r.alvo],est=r.status==='rodando'?`<span class="spin"></span> gerando${r.andamento?` (${r.andamento.seg}s)`:''}`:r.status==='erro'?`<span class="er">erro: ${esc(r.erro)}</span>`:'<span class="ok">pronto</span>';
@@ -666,17 +1031,50 @@ function escolhidasFora(ignorarRemovidos){
   const ja=new Set(itensFinal().map(i=>i.rel)),rem=new Set(ignorarRemovidos?[]:((P.estado.final||{}).removidos||[])),esc_=P.estado.escolhas||{},out=[];
   const cores=VARS().length?[corBase(),...VARS().map(v=>v.cor).filter(c=>c!==corBase())]:[''];
   for(const c of cores)for(const al of['frente','costas','ambiente']){
-    const a=esc_[c?c+'|'+al:al];if(!a)continue;const rel='_novas/'+a;
-    if(!(P.novas||[]).includes(a)||ja.has(rel)||rem.has(rel)||out.some(x=>x.rel===rel))continue;
-    out.push({rel,tipo:alvoDe(al),cor:c});}
+    const a=esc_[c?c+'|'+al:al],tp=alvoDe(al);let rel=a?'_novas/'+a:'';
+    // cor-base: a foto enviada (ou a origem escolhida em Cores) vale mais que a marcação antiga de "Usar como"
+    if(c===corBase()){const nv=fonteBase(tp);if(nv)rel=nv}
+    // demais cores: vale a troca de cor mais recente feita a partir da origem atual (a de uma origem antiga sai)
+    else{const rc=recolorAtual(c,tp);if(rc)rel='_novas/'+rc}
+    if(!rel)continue;
+    if(rel.startsWith('_novas/')&&!(P.novas||[]).includes(rel.slice(7)))continue;
+    // sai da lista a imagem antiga do mesmo espaço (mesma cor e tipo): a antiga da cor-base ou uma troca de cor de outra origem
+    const subs=itensFinal().filter(i=>i.cor===c&&i.tipo===tp&&i.rel!==rel&&(c===corBase()?i.rel.startsWith('_novas/'):/_recolor_/.test(i.rel))).map(i=>i.rel);
+    if(ja.has(rel)&&!subs.length)continue;
+    if(rem.has(rel)||out.some(x=>x.rel===rel))continue;
+    out.push({rel,tipo:tp,cor:c,subs,esc:rel.startsWith('_novas/')&&a!==rel.slice(7)?{k:c?c+'|'+al:al,v:rel.slice(7)}:null,jaTem:ja.has(rel)});}
+  // kits das outras cores (montados sozinhos a partir da frente trocada): o mais recente de cada cor entra
+  if(P.produto.kit)for(const c of cores){if(c===corBase())continue;
+    const r=(P.estado.runs||[]).filter(x=>x.alvo==='kit'&&x.cor===c&&x.status==='pronto'&&!x.descartado).slice(-1)[0],a=r&&(r.arquivos||[])[0];if(!a||!(P.novas||[]).includes(a))continue;
+    const rel='_novas/'+a;if(ja.has(rel)||rem.has(rel)||out.some(x=>x.rel===rel))continue;
+    out.push({rel,tipo:'kit',cor:c,subs:[],esc:null,jaTem:false});}
   return out;
+}
+// troca de cor mais recente (pronta, não descartada) feita a partir da foto de origem ATUAL da cor-base
+function recolorAtual(c,tp){
+  const src=fonteBase(tp),r=(P.estado.runs||[]).filter(x=>x.cor===c&&x.alvo===tp&&x.status==='pronto'&&!x.descartado&&String(x.tecido||'').startsWith('recolor')&&x.foto===src).slice(-1)[0];
+  return r&&(r.arquivos||[])[0]||'';
+}
+// foto de origem da cor-base: a escolhida em Cores, depois a enviada do computador, depois a marcada "Usar como"
+function fonteBase(al){
+  const b=corBase(),k=al==='frente45'?'frente':al==='costas45'?'costas':'ambiente',m=(P.estado.coresOrigem||{})[b+'|'+al];if(m)return m;
+  const e=enviadasP().filter(x=>!VARS().length||!x.cor||x.cor===b).slice().reverse().find(x=>{const c=classeDe(fotoEnv(x));return al==='ambiente'?c.tipo==='ambiente':c.tipo==='fundo_infinito'&&(al==='frente45'?['frente','frente45']:['costas','costas45']).includes(c.angulo)});
+  if(e)return e.arquivo;
+  const a=(P.estado.escolhas||{})[b?b+'|'+k:k];return a?'_novas/'+a:'';
 }
 const AUTO_FINAL=new Set();
 let FCOR='',FCOR_PROD='';   // filtro de cor da produção final ('' = todas)
 // botões de cor (como na etapa Fotos) com a quantidade de imagens de cada cor na lista
+const coresFinal=it=>[...new Set([...VARS().map(v=>v.cor),...it.map(i=>i.cor||'')])].filter(c=>c!==''||it.some(i=>!i.cor));
+// ao abrir um produto, a produção final já vem filtrada na cor Bege; se ele não tem Bege, na primeira cor que aparece (o "Todas" continua à mão)
+function fcorInicial(it){
+  if(FCOR_PROD===SEL)return;FCOR_PROD=SEL;
+  const cores=coresFinal(it),norm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+  FCOR=cores.length<2?'':(cores.find(c=>norm(c)==='bege')||cores[0]||'');
+}
 function chipsFinal(it){
-  if(FCOR_PROD!==SEL){FCOR='';FCOR_PROD=SEL}
-  const cores=[...new Set([...VARS().map(v=>v.cor),...it.map(i=>i.cor||'')])].filter(c=>c!==''||it.some(i=>!i.cor)),n=c=>it.filter(i=>(i.cor||'')===c).length;
+  fcorInicial(it);
+  const cores=coresFinal(it),n=c=>it.filter(i=>(i.cor||'')===c).length;
   if(cores.length<2)return'';
   if(FCOR&&!cores.includes(FCOR))FCOR='';
   return`<div class="chips"><button class="chip ${FCOR===''?'on':''}" data-fc="">Todas<small>${it.length}</small></button>${cores.map(c=>`<button class="chip ${c===FCOR?'on':''}" data-fc="${esc(c)}" ${n(c)?'':'style="opacity:.55"'}>${esc(c||'sem cor')}<small>${c===corBase()?'cor-base · ':''}${n(c)} ${n(c)===1?'imagem':'imagens'}</small></button>`).join('')}</div>`;
@@ -689,14 +1087,39 @@ function origemDe(rel){
   if(f){const c=classeDe(f);let t='outro';
     if(c.tipo==='fundo_infinito')t=['frente45','costas45','lado'].includes(c.angulo)?c.angulo:c.angulo==='frente'?'frente45':c.angulo==='costas'?'costas45':'outro';
     else if(['detalhe','croqui','ambiente','modelo'].includes(c.tipo))t=c.tipo;
-    return{tipo:t,cor:rel.includes('/')?rel.split('/')[0]:'',rot:'original · '+((TIPOS.find(x=>x[0]===c.tipo)||[0,''])[1])};}
+    return{tipo:t,cor:f.enviada?f.cor:(rel.includes('/')?rel.split('/')[0]:''),rot:(f.enviada?'enviada':'original')+' · '+((TIPOS.find(x=>x[0]===c.tipo)||[0,''])[1])};}
   return{tipo:'detalhe',cor:COR,rot:rel.startsWith('_final/')?'enviada':'arquivo'};
+}
+// selo de origem de cada imagem: Site (original do anúncio), Enviada (do computador) ou Gerada (feita aqui)
+function selo(rel){rel=String(rel||'');return rel.startsWith('_enviadas/')||(rel.startsWith('_final/')&&!/^_final\/detalhe_/.test(rel))?'<span class="selo env">Enviada</span>':rel.startsWith('_novas/')||rel.startsWith('_final/')?'<span class="selo nov">Gerada</span>':'<span class="selo">Site</span>'}
+function tipoFinalDe(f){const c=classeDe(f);if(c.tipo==='fundo_infinito')return['frente45','costas45','lado'].includes(c.angulo)?c.angulo:c.angulo==='frente'?'frente45':c.angulo==='costas'?'costas45':'outro';return['detalhe','croqui','ambiente','modelo'].includes(c.tipo)?c.tipo:'outro'}
+const corDeFoto=f=>f.enviada?(f.cor||''):(f.arquivo.includes('/')?f.arquivo.split('/')[0]:'');
+// fotos atuais do site que continuam valendo: cada imagem nova (mesmo tipo e mesma cor) faz sair uma antiga
+function atuaisSite(){
+  if(status('final')==='aprovado')return[];   // produção final aprovada: a lista é só o que está nela (o que ficou do site já foi decidido)
+  const it=itensFinal(),usados=new Set(it.map(i=>i.rel)),cont={},disp=new Set((P.estado.final||{}).dispensadas||[]);
+  it.filter(i=>/^_(novas|final|enviadas)\//.test(i.rel)).forEach(i=>{const k=i.tipo+'|'+(i.cor||'');cont[k]=(cont[k]||0)+1});
+  const out=[];
+  todasFotos().filter(f=>!f.enviada&&classeDe(f).tipo!=='ignorar'&&!usados.has(f.arquivo)&&!disp.has(f.arquivo)).forEach(f=>{const t=tipoFinalDe(f),c=corDeFoto(f),k=t+'|'+c;if(cont[k]>0){cont[k]--;return}out.push({rel:f.arquivo,tipo:t,cor:c})});
+  return out;
+}
+function resumoFinal(){const n=itensFinal().length;let m=0;try{m=P&&P.dados?atuaisSite().length:0}catch{}return n?`${n} nova${n===1?'':'s'}${m?' · '+m+' do site':''}`:(m?m+' do site (atuais)':'nenhuma')}
+async function enviarFotos(files){
+  let ok=0;
+  for(const f of files){try{const r=await fetch(`/api/produto/${SEL}/foto/upload?nome=${encodeURIComponent(f.name)}&cor=${encodeURIComponent(COR||'')}`,{method:'POST',body:f}),j=await r.json();if(!r.ok)throw new Error(j.erro||r.status);ok++}catch(e){aviso(f.name+': '+e.message,'er')}}
+  if(ok){aviso(ok+' foto(s) enviada(s). Confira o tipo e o ângulo de cada uma.','ok');await abrir(SEL,true)}
 }
 function vFinal(){
   // as cores já trocadas entram sozinhas na lista (uma tentativa por produto e por quantidade, para não repetir se o salvamento falhar)
-  const auto=escolhidasFora(false),ak=SEL+'#'+auto.length;
-  if(auto.length&&!AUTO_FINAL.has(ak)){AUTO_FINAL.add(ak);salvaFinal([...itensFinal(),...auto],auto.length+' imagem(ns) das cores adicionada(s) à produção final.').catch(e=>aviso(e.message,'er'));return}
-  const it=itensFinal(),cont=t=>it.filter(i=>i.tipo===t||(t==='croqui'&&i.tipo==='modelo')).length;
+  const auto=escolhidasFora(false),pc=(P.estado.detalhes||{}).porCor||{},
+    dupDet=itensFinal().filter(i=>i.tipo==='detalhe'&&pc[i.cor]&&i.rel!==pc[i.cor]&&/^_final\/detalhe_/.test(i.rel)).map(i=>i.rel),   // detalhes automáticos de rodadas antigas: só vale o atual de cada cor
+    ak=SEL+'#'+auto.length+'#'+dupDet.length+'#'+auto.map(x=>x.rel).join('|').length;
+  if((auto.length||dupDet.length)&&!AUTO_FINAL.has(ak)){AUTO_FINAL.add(ak);
+    const subs=new Set([...auto.flatMap(x=>x.subs||[]),...dupDet]),sai=itensFinal().filter(i=>subs.has(i.rel)).map(i=>i.rel),
+      adds=auto.filter(x=>!x.jaTem).map(({rel,tipo,cor})=>({rel,tipo,cor})),escs={};auto.forEach(x=>{if(x.esc)escs[x.esc.k]=x.esc.v});
+    (async()=>{if(Object.keys(escs).length)await salvar({escolhas:escs});await salvaFinal([...itensFinal().filter(i=>!subs.has(i.rel)),...adds],(adds.length||sai.length)?`Produção final atualizada: ${adds.length} imagem(ns) nova(s), ${sai.length} antiga(s) substituída(s).`:null,sai.length?sai:undefined)})().catch(e=>aviso(e.message,'er'));return}
+  fcorInicial(itensFinal());
+  const it=itensFinal(),cont=t=>it.filter(i=>i.tipo===t||(t==='croqui'&&i.tipo==='modelo')).length,sit=atuaisSite(),sitF=sit.filter(x=>!FCOR||x.cor===FCOR);
   $('#corpo').innerHTML=`<div class="card"><h3>Produção final</h3>
   <p class="d">As imagens que serão usadas neste produto, na ordem em que valem. Só o que está aqui conta; tirar da lista não apaga o arquivo.</p>
   <div class="fa" style="margin-bottom:14px">${ESPERADOS.map(t=>`<span class="ck ${cont(t)?'ok':''}">${cont(t)?ic('ok'):''} ${nomeTipoF(t)}${cont(t)>1?' ×'+cont(t):''}${cont(t)?'':' · falta'}</span>`).join('')}</div>
@@ -704,23 +1127,27 @@ function vFinal(){
    <button class="btn" id="fesc" title="Adiciona o que você marcou como escolhida nas etapas 3 e 4">${ic('ok')} Adicionar as escolhidas</button>
    <span style="display:inline-flex;gap:6px;align-items:center;margin-left:auto"><select id="uptipo" style="width:auto">${TIPOS_FINAL.map(([v,t])=>`<option value="${v}" ${v==='detalhe'?'selected':''}>${t}</option>`).join('')}</select><button class="btn" id="fup" title="Envia uma imagem do computador (ex.: o detalhe feito no D'Rossi Studio) para a pasta _final deste produto">${ic('up')} Enviar do computador</button></span>
    <input type="file" id="fin" accept="image/png,image/jpeg,image/webp" multiple hidden></div>
+  ${sit.length?`<div class="aviso"><b>Produção final em transição.</b> Enquanto você não aprova as imagens novas, a produção final é o que está hoje no site (fotos com o selo <b>Site</b>, mais abaixo). Cada imagem nova adicionada aqui faz sair, sozinha, uma foto antiga do mesmo tipo e da mesma cor. As antigas continuam na pasta; só deixam de aparecer nesta lista.</div>`:''}
   ${chipsFinal(it)}
-  <div class="sec">Imagens (${FCOR?it.filter(i=>(i.cor||'')===FCOR).length+' de '+it.length:it.length})</div>
-  ${it.length?`<div class="grade">${it.map((i,k)=>FCOR&&(i.cor||'')!==FCOR?'':`<div class="foto"><span class="pos">${k+1}</span><div class="ibs">${btnBaixar(i.rel)}${btnPasta(i.rel)}<button class="ib" data-fx="${k}" title="Tirar da lista (o arquivo continua na pasta)">${ic('x')}</button></div><img data-z src="${urlImg(i.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(i.rel.split('/').pop())}</span>${i.cor?`<span>${esc(i.cor)}</span>`:''}</div>
+  <div class="sec">Imagens novas (${FCOR?it.filter(i=>(i.cor||'')===FCOR).length+' de '+it.length:it.length})</div>
+  ${it.length?`<div class="grade">${it.map((i,k)=>FCOR&&(i.cor||'')!==FCOR?'':`<div class="foto ${i.rel.startsWith('_enviadas/')?'env':''}"><span class="pos">${k+1}</span>${selo(i.rel)}<div class="ibs">${btnBaixar(i.rel)}${btnPasta(i.rel)}<button class="ib" data-fx="${k}" title="Tirar da lista (o arquivo continua na pasta)">${ic('x')}</button></div><img data-z src="${urlImg(i.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(i.rel.split('/').pop())}</span>${i.cor?`<span>${esc(i.cor)}</span>`:''}</div>
    <select data-ft="${k}">${TIPOS_FINAL.map(([v,t])=>`<option value="${v}" ${v===i.tipo?'selected':''}>${t}</option>`).join('')}</select>
    <div class="fa"><button class="btn sm" data-fm="${k}" data-d="-1" ${k?'':'disabled'} title="Mover para antes">${ic('left')} Antes</button><button class="btn sm" data-fm="${k}" data-d="1" ${k<it.length-1?'':'disabled'} title="Mover para depois">Depois ${ic('right')}</button></div></div></div>`).join('')}</div>`
-   :'<div class="aviso">Lista vazia. Use “Adicionar imagens do produto” para escolher entre as fotos novas e as originais, ou “Enviar do computador” para o detalhe feito fora.</div>'}
+   :`<div class="aviso">${sit.length?'Nenhuma imagem nova ainda: por enquanto vale o que está no site (abaixo).':'Lista vazia.'} Use “Adicionar imagens do produto” para escolher entre as fotos novas e as originais, ou “Enviar do computador” para o detalhe feito fora.</div>`}
+  ${sit.length?`<div class="sec">Ainda valendo: fotos atuais do site (${sitF.length}${FCOR?' de '+sit.length:''})</div><div class="fa" style="margin-bottom:10px"><button class="btn" id="kdall" title="Marca todas as fotos do site que estão nesta lista como “não valem mais” (os arquivos continuam na pasta)">Nenhuma vale mais (${sitF.length})</button><span class="d">Use quando a lista nova já está completa. Aprovar a produção final também encerra esta lista.</span></div><div class="grade">${sitF.map(x=>`<div class="foto sit">${selo(x.rel)}<div class="ibs">${btnBaixar(x.rel)}${btnPasta(x.rel)}</div><img data-z src="${urlImg(x.rel)}" loading="lazy"><div class="c"><div class="n"><span>${esc(x.rel.split('/').pop())}</span><span>${esc(nomeTipoF(x.tipo))}${x.cor?' · '+esc(x.cor):''}</span></div><div class="fa"><button class="btn sm" data-km="${esc(x.rel)}" data-kt="${esc(x.tipo)}" data-kc="${esc(x.cor)}" title="Fixa esta foto antiga na lista da produção final (ela deixa de sair quando chegar uma nova)">Manter na lista</button><button class="btn sm" data-kd="${esc(x.rel)}" title="Esta foto do site não vale mais: some daqui (o arquivo continua na pasta)">Não vale mais</button></div></div></div>`).join('')}</div>`:''}
   ${rodape('final')}</div>`;
   document.querySelectorAll('[data-fc]').forEach(b=>b.onclick=()=>{FCOR=b.dataset.fc;vFinal()});
   document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>salvaFinal(it.filter((_,k)=>k!==+b.dataset.fx),null,[it[+b.dataset.fx].rel]));
   document.querySelectorAll('[data-ft]').forEach(s=>s.onchange=()=>salvaFinal(it.map((i,k)=>k===+s.dataset.ft?{...i,tipo:s.value}:i)));
   document.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{const k=+b.dataset.fm,j=k+ +b.dataset.d,n=it.slice();[n[k],n[j]]=[n[j],n[k]];salvaFinal(n)});
   $('#fad').onclick=pickerFinal;
+  const dispensar=async rels=>{try{await salvar({final:{itens:it,dispensadas:[...((P.estado.final||{}).dispensadas||[]),...rels]}});await abrir(SEL,true)}catch(e){aviso(e.message,'er')}};
+  document.querySelectorAll('[data-kd]').forEach(b=>b.onclick=()=>dispensar([b.dataset.kd]));
+  if($('#kdall'))$('#kdall').onclick=()=>{if(confirm('Tirar '+sitF.length+' foto(s) antiga(s) do site desta lista? Os arquivos continuam na pasta.'))dispensar(sitF.map(x=>x.rel))};
+  document.querySelectorAll('[data-km]').forEach(b=>b.onclick=()=>salvaFinal([...it,{rel:b.dataset.km,tipo:b.dataset.kt,cor:b.dataset.kc}],'Foto do site mantida na produção final.'));
   $('#fesc').onclick=()=>{
-    const ja=new Set(it.map(i=>i.rel)),novos=[];
-    Object.entries(P.estado.escolhas||{}).forEach(([k,arq])=>{const [cor,al]=k.includes('|')?k.split('|'):['',k],rel='_novas/'+arq;
-      if(!ja.has(rel)&&(P.novas||[]).includes(arq)){ja.add(rel);novos.push({rel,tipo:alvoDe(al),cor})}});
-    novos.length?salvaFinal([...it,...novos],novos.length+' imagem(ns) adicionada(s).'):aviso('Nada novo para adicionar: use “Usar como…” nas etapas 3 e 4 para marcar as escolhidas.');
+    const novos=escolhidasFora(true),subs=new Set(novos.flatMap(x=>x.subs||[])),sai=it.filter(i=>subs.has(i.rel)).map(i=>i.rel),adds=novos.filter(x=>!x.jaTem).map(({rel,tipo,cor})=>({rel,tipo,cor})),escs={};novos.forEach(x=>{if(x.esc)escs[x.esc.k]=x.esc.v});
+    adds.length||sai.length?(async()=>{if(Object.keys(escs).length)await salvar({escolhas:escs});await salvaFinal([...it.filter(i=>!subs.has(i.rel)),...adds],adds.length+' imagem(ns) adicionada(s)'+(sai.length?', '+sai.length+' antiga(s) substituída(s)':'')+'.',sai.length?sai:undefined)})().catch(e=>aviso(e.message,'er')):aviso('Nada novo para adicionar: use “Usar como…” nas etapas 3 e 4 para marcar as escolhidas.');
   };
   $('#fup').onclick=()=>$('#fin').click();
   $('#fin').onchange=async()=>{
@@ -735,7 +1162,7 @@ function pickerFinal(){
   const it=itensFinal(),ja=new Set(it.map(i=>i.rel));
   const novos=[...(P.novas||[]).map(a=>'_novas/'+a),...(P.extras||[]).map(a=>'_final/'+a)];
   const orig=todasFotos().filter(f=>classeDe(f).tipo!=='ignorar').map(f=>f.arquivo);
-  const card=rel=>{const o=origemDe(rel),no=ja.has(rel);return`<label class="${no?'off':''}"><input type="checkbox" value="${esc(rel)}" ${no?'disabled':''}><img src="${urlImg(rel)}" loading="lazy"><small>${no?'já na lista · ':''}${esc(o.rot)}${o.cor?' · '+esc(o.cor):''}${o.descartada?' · descartada':''}</small></label>`};
+  const card=rel=>{const o=origemDe(rel),no=ja.has(rel);return`<label class="${no?'off':''} ${rel.startsWith('_enviadas/')?'env':''}"><input type="checkbox" value="${esc(rel)}" ${no?'disabled':''}><img src="${urlImg(rel)}" loading="lazy"><small>${no?'já na lista · ':''}${esc(o.rot)}${o.cor?' · '+esc(o.cor):''}${o.descartada?' · descartada':''}</small></label>`};
   const d=$('#dlg');d.className='amplo';
   d.innerHTML=`<h3 style="margin-top:0">Adicionar à produção final</h3><p class="d" style="color:var(--mu);margin:0 0 10px">Marque as imagens e confirme. Elas entram no fim da lista; depois você reordena.</p>
   <div style="max-height:62vh;overflow:auto;display:grid;gap:14px">
@@ -747,6 +1174,13 @@ function pickerFinal(){
     d.close();await salvaFinal([...it,...sel.map(rel=>{const o=origemDe(rel);return{rel,tipo:o.tipo,cor:o.cor}})],sel.length+' imagem(ns) adicionada(s).')};
 }
 
+// foto de frente sugerida como base do detalhe: a que você escolheu em Cores > origem, depois a enviada do computador, depois a marcada "Usar como"
+function pickFrente(cs){
+  const b=corBase(),man=(P.estado.coresOrigem||{})[b+'|frente45'];if(man&&cs.some(c=>c.rel===man))return man;
+  const e=enviadasP().filter(x=>!VARS().length||!x.cor||x.cor===b).slice().reverse().find(x=>{const c=classeDe(fotoEnv(x));return c.tipo==='fundo_infinito'&&['frente','frente45'].includes(c.angulo)});
+  if(e&&cs.some(c=>c.rel===e.arquivo))return e.arquivo;
+  const pref=(P.estado.escolhas||{})[(COR?COR+'|':'')+'frente'];return pref?'_novas/'+pref:(cs[0]||{}).rel;
+}
 // ── 4. Detalhes ──
 function vDetalhes(){
   const dt=P.estado.detalhes||{};
@@ -757,7 +1191,7 @@ function vDetalhes(){
   ${dt.avisos?`<div class="aviso">${esc(dt.avisos)}</div>`:''}
   <div class="sec">Arte do detalhe (D'Rossi Studio)</div>
   <p class="d">Monta a foto de detalhe com lupas ampliadas apontando para o produto, usando os textos acima. Escolha a foto de base e abra o Studio; ao salvar, a arte vai direto para a <b>Produção final</b>.</p>
-  <div class="fa" style="align-items:center"><select id="stbase" style="max-width:340px">${(()=>{const cs=candidatos(),pref=(P.estado.escolhas||{})[(COR?COR+'|':'')+'frente'],pr=pref?'_novas/'+pref:(cs[0]||{}).rel;return cs.map(c=>`<option value="${esc(c.rel)}" ${c.rel===pr?'selected':''}>${esc(c.rel.split('/').pop())} · ${esc(c.rot)}</option>`).join('')||'<option value="">Sem foto de base ainda</option>'})()}</select>
+  <div class="fa" style="align-items:center"><select id="stbase" style="max-width:340px">${(()=>{const cs=candidatos(),pr=pickFrente(cs);return cs.map(c=>`<option value="${esc(c.rel)}" ${c.rel===pr?'selected':''}>${esc(c.rel.split('/').pop())} · ${esc(c.rot)}</option>`).join('')||'<option value="">Sem foto de base ainda</option>'})()}</select>
    <button class="btn pri" id="stopen">${ic('bolt')} ${dt.studio?'Refazer do zero com os textos':'Montar a arte no Studio'}</button>${dt.studio?`<button class="btn" id="stcont">${ic('re')} Continuar a edição salva</button>`:''}</div>
   ${rodape('detalhes',`<button class="btn pri" id="pedir">${ic('msg')} Pedir os textos ao Claude</button>`)}</div>`;
   $('#stopen').onclick=()=>{const r=$('#stbase').value;r?abrirStudio(r,false):aviso('Escolha uma foto de base.','er')};
@@ -902,28 +1336,41 @@ function editarMascara(rel){
 }
 
 function vCores(){
-  const base=corBase(),outras=VARS().filter(v=>v.cor!==base),esc_=P.estado.escolhas||{},runs=(P.estado.runs||[]).filter(r=>!r.descartado),dt=P.estado.detalhes||{},porCor=dt.porCor||{};
+  const base=corBase(),outras=VARS().filter(v=>v.cor!==base),baseV=VARS().find(v=>v.cor===base),alvos=baseV?[baseV,...outras]:outras,esc_=P.estado.escolhas||{},runs=(P.estado.runs||[]).filter(r=>!r.descartado),dt=P.estado.detalhes||{},porCor=dt.porCor||{};
   const tecs=Object.keys(BANCO);
   if(!CORES_TEC||P.produto.id!==CORES_TEC.split('@')[1]){const t=tecs.find(x=>norm(x)===norm((P.estado.ident||{}).tecido||''))||'';CORES_TEC=t+'@'+P.produto.id;CORES_BASE=baseDoIdent()}
   const tec=CORES_TEC.split('@')[0],emCurso=runs.some(r=>r.status==='rodando');
   const ult=(cor,alvo,so)=>runs.filter(r=>r.cor===cor&&r.alvo===alvo&&r.status==='pronto'&&(so?r.tecido&&String(r.tecido).startsWith('recolor'):true)).slice(-1)[0];
   const arq=r=>r&&(r.arquivos||[])[0];
   const FONTES=[['frente45','Frente 45°','frente'],['costas45','Costas 45°','costas'],['ambiente','Ambiente','ambiente']];
-  const fonte=al=>{const k=FONTES.find(f=>f[0]===al)[2],a=esc_[base+'|'+k]||arq(ult(base,al));return a?'_novas/'+a:''};
+  const envFonte=al=>{const e=enviadasP().filter(x=>!VARS().length||!x.cor||x.cor===base);for(let i=e.length-1;i>=0;i--){const c=classeDe(fotoEnv(e[i])),okk=al==='ambiente'?c.tipo==='ambiente':c.tipo==='fundo_infinito'&&(al==='frente45'?['frente','frente45']:['costas','costas45']).includes(c.angulo);if(okk)return e[i].arquivo}return''};
+  // origem de cada foto: 1) a que você escolheu aqui; 2) a foto enviada do computador; 3) a marcada "Usar como"; 4) a última gerada
+  const ORI=P.estado.coresOrigem||{};
+  const opcoes=al=>{const k=FONTES.find(f=>f[0]===al)[2],out=[],vistos=new Set(),add=(rel,rot)=>{if(rel&&!vistos.has(rel)){vistos.add(rel);out.push({rel,rot})}};
+    enviadasP().filter(x=>!VARS().length||!x.cor||x.cor===base).slice().reverse().forEach(e=>{const c=classeDe(fotoEnv(e)),okk=al==='ambiente'?c.tipo==='ambiente':c.tipo==='fundo_infinito'&&(al==='frente45'?['frente','frente45']:['costas','costas45']).includes(c.angulo);if(okk)add(e.arquivo,'Enviada · '+e.arquivo.split('/').pop())});
+    if(esc_[base+'|'+k])add('_novas/'+esc_[base+'|'+k],'Gerada (usar como) · '+esc_[base+'|'+k]);
+    runs.filter(r=>r.cor===base&&r.alvo===al&&r.status==='pronto'&&!(r.tecido&&String(r.tecido).startsWith('recolor'))).slice().reverse().forEach(r=>(r.arquivos||[]).forEach(a=>add('_novas/'+a,'Gerada · '+a)));
+    return out};
+  const ultG=(cor,alvo)=>runs.filter(r=>r.cor===cor&&r.alvo===alvo&&r.status==='pronto'&&!(r.tecido&&String(r.tecido).startsWith('recolor'))).slice(-1)[0];   // última gerada pelo flow (nunca uma troca de cor)
+  const fonte=al=>{const k=FONTES.find(f=>f[0]===al)[2],m=ORI[base+'|'+al];if(m)return m;const e=envFonte(al);if(e)return e;const a=esc_[base+'|'+k];return a?'_novas/'+a:(arq(ultG(base,al))?'_novas/'+arq(ultG(base,al)):'')};
   const fontes=FONTES.map(f=>({al:f[0],nome:f[1],rel:fonte(f[0])}));
   fontes.forEach(f=>f.mk=f.rel?mkEstado(f.rel):{st:''});
   const aprov=fontes.filter(f=>f.rel&&f.mk.st==='aprovada'),gerandoM=fontes.some(f=>f.mk.st==='gerando');
-  const img=(r,t,tipo,c)=>{const a=arq(r);return a?`<figure><figcaption><span>${t}</span>${r.de!=null?`<span class="badge ${r.de<=3?'sel':''}" title="Diferença de cor para o banco (ΔE ≤ 3 é bom)">ΔE ${r.de}</span>`:''}</figcaption><img data-z src="${urlImg('_novas/'+a)}"><div class="fa"><button class="btn sm" data-pf="_novas/${esc(a)}" data-t="${tipo}" data-c="${esc(c)}" ${itensFinal().some(i=>i.rel==='_novas/'+a)?'disabled':''}>${ic('plus')} Produção final</button><button class="btn sm" data-rv="_novas/${esc(a)}">${ic('folder')} Na pasta</button></div></figure>`
+  const img=(r,t,tipo,c)=>{const a=arq(r);return a?`<figure><figcaption><span>${t}</span>${r.de!=null?`<span class="badge ${r.de<=3?'sel':''}" title="Diferença de cor para o banco (ΔE ≤ 3 é bom)">ΔE ${r.de}</span>`:''}${r.foto&&r.foto!==(fontes.find(f=>f.al===tipo)||{}).rel?'<span class="badge" style="color:var(--wa);border-color:var(--wa)" title="Esta imagem foi feita a partir de outra foto de origem. Troque a cor de novo para refazer com a foto atual.">origem antiga</span>':''}</figcaption><img data-z src="${urlImg('_novas/'+a)}"><div class="fa"><button class="btn sm" data-pf="_novas/${esc(a)}" data-t="${tipo}" data-c="${esc(c)}" ${itensFinal().some(i=>i.rel==='_novas/'+a)?'disabled':''}>${ic('plus')} Produção final</button><button class="btn sm" data-rv="_novas/${esc(a)}">${ic('folder')} Na pasta</button></div></figure>`
     :`<figure><figcaption><span>${t}</span></figcaption><div class="d" style="padding:30px 10px;text-align:center">${runs.some(x=>x.cor===c&&x.alvo===tipo&&x.status==='rodando')?'<span class="spin"></span> trocando...':'ainda não gerado'}</div></figure>`};
+  // kit da cor (anúncio de kit): montado sozinho com a frente trocada, pela ferramenta de kits (local, sem crédito)
+  const kitFig=c=>{const all=(P.estado.runs||[]).filter(r=>r.alvo==='kit'&&r.cor===c&&!r.descartado),ok=all.filter(r=>r.status==='pronto').slice(-1)[0],rod=all.some(r=>r.status==='rodando'),er=all.filter(r=>r.status==='erro').slice(-1)[0],a=ok&&(ok.arquivos||[])[0];
+    if(a)return`<figure><figcaption><span>Kit ${esc(ok.kit)}</span></figcaption><img data-z src="${urlImg('_novas/'+a)}"><div class="fa"><button class="btn sm" data-pf="_novas/${esc(a)}" data-t="kit" data-c="${esc(c)}" ${itensFinal().some(i=>i.rel==='_novas/'+a)?'disabled':''}>${ic('plus')} Produção final</button></div></figure>`;
+    return`<figure><figcaption><span>Kit</span></figcaption><div class="d" style="padding:30px 10px;text-align:center">${rod?'<span class="spin"></span> montando...':er?'<span class="er">erro: '+esc(er.erro||'')+'</span>':'sai sozinho depois da frente'}</div></figure>`};
   const card=v=>{
-    const c=v.cor,bc=corDoBanco(c,tec),rf=ult(c,'frente45'),rc=ult(c,'costas45'),ra=ult(c,'ambiente'),err=runs.filter(r=>r.cor===c&&r.status==='erro').slice(-1)[0],det=porCor[c];
-    return`<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">${esc(c)} <small style="color:var(--mu);font-weight:400">${esc(v.ref_sku||'')} · cor no banco: ${bc?`<b>${esc(bc)}</b>`:'<span class="er">não encontrada</span>'}</small></h3>
+    const c=v.cor,eb=c===base,bc=corDoBanco(c,tec),rf=ult(c,'frente45',eb),rc=ult(c,'costas45',eb),ra=ult(c,'ambiente',eb),err=runs.filter(r=>r.cor===c&&r.status==='erro').slice(-1)[0],detB=eb&&!porCor[c]?((itensFinal().filter(i=>i.tipo==='detalhe'&&(i.cor===c||!i.cor)).slice(-1)[0])||{}).rel||'':'',det=porCor[c]||detB;
+    return`<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">${esc(c)} ${eb?'<span class="badge sel" title="Refaz frente, costas e ambiente da cor-base com a cor exata do banco, a partir das fotos de origem acima">cor-base · ajuste ao banco</span> ':''}<small style="color:var(--mu);font-weight:400">${esc(v.ref_sku||'')} · cor no banco: ${bc?`<b>${esc(bc)}</b>`:'<span class="er">não encontrada</span>'}</small></h3>
     <div class="fa"><button class="btn pri" data-g="${esc(c)}" ${emCurso||!bc||!tec||!aprov.length?'disabled':''}>${ic('bolt')} Trocar para ${esc(c)}</button><span class="d">${aprov.map(f=>f.nome).join(', ')||'aprove a máscara primeiro'}</span></div>
     ${err?`<div class="aviso er">Último erro: ${esc(err.erro||'')}</div>`:''}
-    <div class="grade">${img(rf,'Frente 45°','frente45',c)}${img(rc,'Costas 45°','costas45',c)}${img(ra,'Ambiente','ambiente',c)}
-    ${det?`<figure><figcaption><span>Detalhe</span><span class="badge sel">automático</span></figcaption><img data-z src="${urlImg(det)}"><div class="fa"><button class="btn sm" data-pf="${esc(det)}" data-t="detalhe" data-c="${esc(c)}" ${itensFinal().some(i=>i.rel===det)?'disabled':''}>${ic('plus')} Produção final</button></div></figure>`:`<figure><figcaption><span>Detalhe</span></figcaption><div class="d" style="padding:30px 10px;text-align:center">${rf?(dt.studio?'<span class="spin"></span> montando...':'faça a arte na etapa Detalhes primeiro'):'sai sozinho depois da frente'}</div></figure>`}</div></div>`;
+    <div class="grade">${img(rf,'Frente 45°','frente45',c)}${img(rc,'Costas 45°','costas45',c)}${img(ra,'Ambiente','ambiente',c)}${P.produto.kit&&!eb?kitFig(c):''}
+    ${detB?`<figure><figcaption><span>Detalhe</span><span class="badge sel" title="Feito na etapa Detalhes">etapa Detalhes</span></figcaption><img data-z src="${urlImg(detB)}"><div class="fa"><button class="btn sm" disabled>${ic('ok')} Na produção final</button><button class="btn sm" data-ird="1">${ic('re')} Refazer na etapa Detalhes</button></div></figure>`:det?`<figure><figcaption><span>Detalhe</span>${rf&&(dt.porCorFonte||{})[c]!=='_novas/'+arq(rf)?'<span class="badge" style="color:var(--wa);border-color:var(--wa)" title="Feito com outra foto de frente">desatualizado</span>':'<span class="badge sel">automático</span>'}</figcaption><img data-z src="${urlImg(det)}"><div class="fa"><button class="btn sm" data-pf="${esc(det)}" data-t="detalhe" data-c="${esc(c)}" ${itensFinal().some(i=>i.rel===det)?'disabled':''}>${ic('plus')} Produção final</button>${rf&&dt.studio?`<button class="btn sm" data-dr="${esc(c)}">${ic('re')} Refazer detalhe</button>`:''}</div></figure>`:`<figure><figcaption><span>Detalhe</span></figcaption><div class="d" style="padding:30px 10px;text-align:center">${eb?'o detalhe da cor-base é feito na etapa Detalhes':rf?(dt.studio?'<span class="spin"></span> montando...':'faça a arte na etapa Detalhes primeiro'):'sai sozinho depois da frente'}</div></figure>`}</div></div>`;
   };
-  const validas=outras.filter(v=>corDoBanco(v.cor,tec));
+  const validas=alvos.filter(v=>corDoBanco(v.cor,tec));
   $('#corpo').innerHTML=`<div class="card"><h3>Cores</h3><p class="d">Usa a <b>ferramenta de troca de cor</b> (recolor): parte das fotos novas da cor-base <b>${esc(base||'?')}</b> e recolore o tecido com a cor do banco, mantendo luz, sombra e trama. Roda no seu computador, <b>não gasta crédito</b>. A arte de detalhe é refeita sozinha com a frente nova.</p>
   ${!base?'<div class="aviso er">Defina a cor-base na etapa 2.</div>':''}
   <div class="fa" style="align-items:center"><span class="d">Tecido do banco:</span><select id="ctec" style="max-width:200px"><option value="">Escolher...</option>${tecs.map(t=>`<option ${t===tec?'selected':''}>${esc(t)}</option>`).join('')}</select>
@@ -936,9 +1383,10 @@ function vCores(){
     const mm=`<button class="btn sm" data-mm="${esc(f.rel)}" data-ex="${m.st===''||m.st==='erro'?'':'1'}" title="Máscara binária feita pela Magnific: mais precisa em fotos de ambiente. Gasta créditos e pede confirmação.">${ic('bolt')} Máscara Magnific</button>`;
     const bt=m.st===''||m.st==='erro'?`<button class="btn sm pri" data-mg="${esc(f.rel)}">${ic('bolt')} Gerar máscara</button>${mm}`:m.st==='gerando'?`<span class="d"><span class="spin"></span> gerando...</span>`:
       `<button class="btn sm" data-me="${esc(f.rel)}">Editar</button><button class="btn sm" data-mr="${esc(f.rel)}">${ic('re')} Refazer</button>${mm}${m.st==='aprovada'?`<button class="btn sm" data-mx="${esc(f.rel)}">Reabrir</button>`:`<button class="btn sm ok" data-ma="${esc(f.rel)}">${ic('ok')} Aprovar</button>`}`;
-    return`<figure><figcaption><span>${f.nome}</span><span class="badge ${m.st==='aprovada'?'sel':''}">${rot}${m.editada&&m.st!==''?' · editada':''}${m.origem==='magnific'&&!m.editada&&m.st!==''?' · Magnific':''}</span></figcaption><div class="mkw"><img data-z src="${urlImg(f.rel)}">${m.st==='pronta'||m.st==='aprovada'?`<div class="mkov" style="--m:url('/api/produto/${SEL}/mascara?foto=${encodeURIComponent(f.rel)}&t=${encodeURIComponent(m.em)}')"></div>`:''}</div>${m.erro&&m.st==='erro'?`<div class="aviso er" style="margin:8px 12px">${esc(m.erro)}</div>`:''}<div class="fa">${bt}</div></figure>`}).join('')}</div>
+    const op=opcoes(f.al);
+    return`<figure><figcaption><span>${f.nome} ${selo(f.rel)}</span><span class="badge ${m.st==='aprovada'?'sel':''}">${rot}${m.editada&&m.st!==''?' · editada':''}${m.origem==='magnific'&&!m.editada&&m.st!==''?' · Magnific':''}</span></figcaption><div class="mkw"><img data-z src="${urlImg(f.rel)}">${m.st==='pronta'||m.st==='aprovada'?`<div class="mkov" style="--m:url('/api/produto/${SEL}/mascara?foto=${encodeURIComponent(f.rel)}&t=${encodeURIComponent(m.em)}')"></div>`:''}</div>${m.erro&&m.st==='erro'?`<div class="aviso er" style="margin:8px 12px">${esc(m.erro)}</div>`:''}${op.length>1?`<div class="fa" style="padding-bottom:0"><select data-co="${f.al}" style="width:100%" title="Foto de origem usada para trocar as cores">${op.map(o=>`<option value="${esc(o.rel)}" ${o.rel===f.rel?'selected':''}>${esc(o.rot)}</option>`).join('')}</select></div>`:''}<div class="fa">${bt}</div></figure>`}).join('')}</div>
   ${aprov.length?'':'<div class="aviso">Aprove ao menos uma máscara para liberar a troca de cor.</div>'}
-  ${outras.length?'':'<div class="aviso">Este produto só tem uma cor.</div>'}</div>${outras.map(card).join('')}<div class="card">${rodape('cores')}</div>`;
+  ${outras.length?'':'<div class="aviso">Este produto só tem uma cor.</div>'}</div>${alvos.map(card).join('')}<div class="card">${rodape('cores')}</div>`;
   $('#ctec').onchange=()=>{CORES_TEC=$('#ctec').value+'@'+P.produto.id;vCores()};
   $('#cbase').onchange=()=>{CORES_BASE=$('#cbase').value};
   document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=async()=>{await salvaFinal([...itensFinal(),{rel:b.dataset.pf,tipo:b.dataset.t,cor:b.dataset.c}],'Adicionada à produção final.')});
@@ -946,14 +1394,20 @@ function vCores(){
   const trocar=async lista=>{
     try{for(const f of aprov)await post(`/api/produto/${SEL}/recolor`,{foto:f.rel,alvo:f.al,tecido:tec,base:CORES_BASE,cores:lista.map(v=>({cor:v.cor,banco:corDoBanco(v.cor,tec)}))});
       aviso('Trocando de cor. A primeira vez de cada foto leva mais (gera a máscara).','ok');await abrir(SEL,true)}catch(e){aviso('Não iniciou: '+e.message,'er')}};
-  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>trocar(outras.filter(v=>v.cor===b.dataset.g)));
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>trocar(alvos.filter(v=>v.cor===b.dataset.g)));
   $('#gtodas').onclick=()=>trocar(validas);
   // depois que a frente da cor fica pronta: escolhe sozinha e monta a arte de detalhe
   outras.forEach(v=>{const c=v.cor,a=arq(ult(c,'frente45'));if(!a)return;
     if(!esc_[c+'|frente'])salvar({escolhas:{[c+'|frente']:a}}).catch(()=>{});
     const rc=arq(ult(c,'costas45'));if(rc&&!esc_[c+'|costas'])salvar({escolhas:{[c+'|costas']:rc}}).catch(()=>{});
     const ra=arq(ult(c,'ambiente'));if(ra&&!esc_[c+'|ambiente'])salvar({escolhas:{[c+'|ambiente']:ra}}).catch(()=>{});
-    if(dt.studio&&!porCor[c]&&!_detRodando.has(c)){_detRodando.add(c);detalheCor(c,'_novas/'+a).finally(()=>_detRodando.delete(c))}});
+    // refaz o detalhe sempre que a frente da cor for outra (ou o detalhe ainda não existir); uma tentativa por cor e por frente em cada abertura da página
+    // anúncio de kit: monta o kit da cor com a frente trocada, uma vez por cor e frente (nunca refaz um kit que você descartou)
+    const kk=c+'|'+a;if(P.produto.kit&&!_kitTentou.has(kk)&&!(P.estado.runs||[]).some(r=>r.alvo==='kit'&&r.cor===c&&r.foto==='_novas/'+a&&r.status!=='erro')){_kitTentou.add(kk);post(`/api/produto/${SEL}/kit`,{foto:'_novas/'+a,kits:kitPadrao(),cor:c}).then(()=>setTimeout(()=>{if(ETAPA==='cores'&&SEL===P.produto.id)abrir(SEL,true)},3000)).catch(e=>aviso('Kit de '+c+': '+e.message,'er'))}
+    const tk=c+'|'+a;if(dt.studio&&!_detRodando.has(c)&&!_detTentou.has(tk)&&(!porCor[c]||(dt.porCorFonte||{})[c]!=='_novas/'+a)){_detTentou.add(tk);_detRodando.add(c);detalheCor(c,'_novas/'+a).finally(()=>_detRodando.delete(c))}});
+  document.querySelectorAll('[data-ird]').forEach(b=>b.onclick=()=>{ETAPA='detalhes';render()});
+  document.querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{const c=b.dataset.dr,a=arq(ult(c,'frente45'));if(!a||_detRodando.has(c))return;_detRodando.add(c);b.disabled=true;aviso('Refazendo o detalhe de '+c+'...');detalheCor(c,'_novas/'+a).finally(()=>_detRodando.delete(c))});
+  document.querySelectorAll('[data-co]').forEach(s=>s.onchange=async()=>{try{await post(`/api/produto/${SEL}/estado`,{coresOrigem:{[base+'|'+s.dataset.co]:s.value}});aviso('Origem trocada. Gere/aprove a máscara desta foto e troque as cores de novo.','ok');await abrir(SEL,true)}catch(e){aviso(e.message,'er')}});
   document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mkAcao(b.dataset.mg,'gerar',{}));
   document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>confirmarMascaraMagnific(b.dataset.mm,b.dataset.ex==='1'));
   document.querySelectorAll('[data-mr]').forEach(b=>b.onclick=()=>{if(confirm('Refazer a máscara? A atual (com suas edições) fica guardada em data/mascaras/antigas.'))mkAcao(b.dataset.mr,'gerar',{refazer:true})});
@@ -963,6 +1417,7 @@ function vCores(){
   if(emCurso||gerandoM)setTimeout(()=>{if(ETAPA==='cores'&&SEL===P.produto.id&&!$('#dlgst').open)abrir(SEL,true)},4000);
 }
 // refaz a arte de detalhe salva (mesmas posições e estilo) com a foto de frente de outra cor, num Studio escondido
+const _detTentou=new Set(),_kitTentou=new Set();
 async function detalheCor(cor,rel){
   const dt=P.estado.detalhes||{},id=SEL;
   const fr=document.createElement('iframe');fr.style.cssText='position:fixed;left:-3000px;top:0;width:900px;height:900px;border:0';document.body.append(fr);
@@ -976,7 +1431,9 @@ async function detalheCor(cor,rel){
         else if(ev.data.type==='drossi:exported'||ev.data.type==='drossi:export-failed'){clearTimeout(to);window.removeEventListener('message',on);ev.data.type==='drossi:exported'?ok(ev.data):no(new Error(ev.data.error||'falha'))}};
       window.addEventListener('message',on);fr.src='/studio/index.html?embed=1&modo=lupa';});
     const blob=await (await fetch(r.dataUrl)).blob(),up=await fetch(`/api/produto/${id}/final/upload?nome=${encodeURIComponent('detalhe_'+cor.replace(/[^\w-]+/g,'_')+'.png')}`,{method:'POST',body:blob}),j=await up.json();if(!up.ok)throw new Error(j.erro||up.status);
-    if(SEL===id){const atual=(P.estado.detalhes||{}).porCor||{};await salvar({detalhes:{porCor:{...atual,[cor]:j.rel}},final:{itens:[...itensFinal(),{rel:j.rel,tipo:'detalhe',cor}]}});aviso('Detalhe de '+cor+' montado sozinho.','ok');await abrir(SEL,true)}
+    if(SEL===id){const dd=P.estado.detalhes||{},atual=dd.porCor||{},antigo=atual[cor],fontes=dd.porCorFonte||{};
+      // o detalhe novo substitui o antigo da mesma cor na produção final (o arquivo antigo continua na pasta)
+      await salvar({detalhes:{porCor:{...atual,[cor]:j.rel},porCorFonte:{...fontes,[cor]:rel}},final:{itens:[...itensFinal().filter(i=>i.rel!==antigo),{rel:j.rel,tipo:'detalhe',cor}],...(antigo?{removidos:[...((P.estado.final||{}).removidos||[]),antigo]}:{})}});aviso('Detalhe de '+cor+' refeito com a frente atual.','ok');await abrir(SEL,true)}
   }catch(e){aviso('Detalhe de '+cor+': '+e.message,'er')}
   finally{fr.remove()}
 }
@@ -1097,6 +1554,203 @@ setInterval(async()=>{try{const a=await api('/api/atividade');if(JSON.stringify(
 // atualização ao vivo quando o Claude altera o estado
 setInterval(async()=>{try{const v=(await api('/api/versao')).v;if(VER&&v!==VER&&SEL&&!document.activeElement.matches('input,textarea,select')&&!$('#dlg').open)abrir(SEL,true);VER=v}catch{}},4000);
 window.addEventListener('hashchange',()=>{const p=LISTA.find(x=>x.id===location.hash.slice(1));if(p){ABA=p.aba;abrir(p.id)}});
+
+// ═════ Ateliê: efeitos (pinceladas, tinta no clique, atalhos, tema, tela inicial). Só aparência e navegação. ═════
+const RAIZ=document.documentElement;
+// as animações de entrada só rodam quando você muda de produto/etapa/cor/lista; as atualizações ao vivo redesenham "quietas"
+let CHAVE_VISTA='',T_QUIETO=0;const ULT_ON={};
+const GRUPOS_ON=[['#tabs','a'],['#filtro','f'],['.steps','k'],['.chips','cor'],['#lista','id']];
+const TINTAS={preto:'#1f1d1b',preta:'#1f1d1b',grafite:'#46474a',chumbo:'#55585c',cinza:'#8e8c88',bege:'#d6c1a1',areia:'#d8c8ab',creme:'#ebdfc6','off white':'#eee8dc',branco:'#f7f5f0',marrom:'#6a4932','marrom rato':'#7b6b5d',cappuccino:'#a48a72',caramelo:'#a96a30',whisky:'#995a29',terracota:'#b45f3e',terra:'#9c5b3a',mostarda:'#c79a2c',amarelo:'#e0bd48',rose:'#d7a6a3','rosa bebe':'#ebc5c4',rosa:'#d993a0',vermelho:'#a8302f',vinho:'#6c2230',marsala:'#7d2e37',verde:'#5c7b57',menta:'#a8d0be',pistache:'#b4c689',azul:'#3e68a6','azul marinho':'#22335a',petroleo:'#245562',nude:'#d6b49b',fendi:'#b8a797',natural:'#cdbfa8',champanhe:'#cdb48a',dourado:'#c19a3e'};
+const corTinta=t=>{const n=' '+norm(t)+' ';let m='';for(const k in TINTAS)if(n.includes(' '+k+' ')&&k.length>m.length)m=k;return m?TINTAS[m]:''};
+function aposDesenho(){
+  const k=[SEL,ETAPA,COR].join('|');
+  if(k!==CHAVE_VISTA){CHAVE_VISTA=k;RAIZ.classList.remove('quieto');clearTimeout(T_QUIETO);T_QUIETO=setTimeout(()=>RAIZ.classList.add('quieto'),1200)}
+  const l=$('#lista'),lk=[ABA,FILTRO,$('#busca').value].join('|');
+  if(l){if(l.dataset.k===lk)l.classList.add('quieto');else{l.dataset.k=lk;l.classList.remove('quieto')}}
+  for(const [s,d] of GRUPOS_ON)document.querySelectorAll(s).forEach((g,i)=>{const el=g.querySelector('.on');if(!el)return;const v=el.dataset[d],kk=s+i;
+    if(ULT_ON[kk]===v)el.classList.add('fixo');else{ULT_ON[kk]=v;if(s==='#lista')el.scrollIntoView({block:'nearest',behavior:'smooth'})}});
+  document.querySelectorAll('#lista,.grade,.pk').forEach(c=>{let i=0;for(const x of c.children)if(!x.style.getPropertyValue('--i'))x.style.setProperty('--i',i++);else i++});
+  document.querySelectorAll('.chip:not([data-sw])').forEach(c=>{c.dataset.sw=1;const t=corTinta(c.dataset.cor||c.textContent);if(t)c.style.setProperty('--cor',t)});
+}
+new MutationObserver(aposDesenho).observe(document.body,{childList:true,subtree:true});
+
+// tinta que se espalha no clique (forma irregular, gira um pouco ao secar)
+const BLOBS=['55% 45% 52% 48%/48% 56% 44% 52%','45% 55% 48% 52%/56% 44% 54% 46%','60% 40% 46% 54%/50% 58% 42% 50%'];
+document.addEventListener('pointerdown',e=>{
+  if(MENOS_MOV.matches||e.button!==0)return;
+  const b=e.target.closest('.btn,.chip,.filtro button,.st,.tabs button,.ib,.menu .pop button');if(!b||b.disabled||b.hasAttribute('disabled'))return;
+  const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.3,t=document.createElement('span');
+  t.className='tinta';t.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px;border-radius:${BLOBS[Math.random()*3|0]}`;
+  b.append(t);t.addEventListener('animationend',()=>t.remove());
+},{passive:true});
+
+// avisos saem com animação (e fecham no clique)
+aviso=function(txt,tipo=''){const d=document.createElement('div');d.className='aviso '+tipo;d.textContent=txt;
+  const fecha=()=>{if(d.classList.contains('sai'))return;d.classList.add('sai');setTimeout(()=>d.remove(),320)};d.onclick=fecha;$('#toast').append(d);setTimeout(fecha,tipo==='er'?9000:5000)};
+
+// atalhos: / busca · J/K próximo/anterior produto · ←/→ etapa · Esc limpa a busca
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
+  if(e.target===$('#busca')&&e.key==='Escape'){$('#busca').value='';carregarLista();$('#busca').blur();return}
+  if(e.target.matches&&e.target.matches('input,textarea,select,[contenteditable]'))return;
+  if(e.key==='/'){e.preventDefault();$('#busca').focus();$('#busca').select();return}
+  const k=e.key.toLowerCase();
+  if(k==='j'||k==='k'){const its=[...document.querySelectorAll('#lista .it')];if(!its.length)return;e.preventDefault();
+    let i=its.findIndex(x=>x.dataset.id===SEL);i=i<0?0:Math.max(0,Math.min(its.length-1,i+(k==='j'?1:-1)));if(its[i].dataset.id!==SEL)abrir(its[i].dataset.id);return}
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&P&&$('.steps')){const ks=ETAPAS.map(x=>x[0]),i=ks.indexOf(ETAPA)+(e.key==='ArrowRight'?1:-1);if(i<0||i>=ks.length)return;e.preventDefault();ETAPA=ks[i];render()}
+});
+
+// tema: automático → claro → escuro; a nova cor se espalha a partir do botão
+const TEMAS=['','l','d'],NOME_TEMA={'':'Automático',l:'Claro',d:'Escuro'};
+let TEMA=guard(()=>localStorage.getItem('cfa_tema'))||'';
+const aplicaTema=t=>{if(t)RAIZ.dataset.t=t;else delete RAIZ.dataset.t;$('#tema span').textContent=NOME_TEMA[t]};
+aplicaTema(TEMA);
+$('#tema').onclick=e=>{TEMA=TEMAS[(TEMAS.indexOf(TEMA)+1)%3];guard(()=>localStorage.setItem('cfa_tema',TEMA));
+  if(!document.startViewTransition||MENOS_MOV.matches){aplicaTema(TEMA);return}
+  const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,raio=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  RAIZ.classList.add('vt-tema');const t=document.startViewTransition(()=>aplicaTema(TEMA));
+  t.ready.then(()=>RAIZ.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${raio}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.22,.8,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+  t.finished.finally(()=>RAIZ.classList.remove('vt-tema'));
+};
+
+// ═════ Onda de pinceladas: a marca visual do site ═════
+// Faixas em onda (senoides somadas, cada uma uma "fita" de tinta) desenhadas com pinceladas curtas que seguem a direção da faixa.
+// A espessura de cada pincelada é a intensidade naquele ponto (como a rampa de caracteres de uma onda ASCII); a cor vem da fita dominante.
+// Uma cópia desfocada por baixo faz a "aguada". Se curva de leve na direção do mouse. Um único laço anima todas as ondas da página.
+const FITAS=[{a:9,f:6,s:.35,p:0,a2:3,f2:11,s2:.21,w:1,b:1,c:0},{a:11,f:5.4,s:.29,p:3.3,a2:2,f2:9,s2:.17,w:.8,b:.6,c:1},{a:10,f:5,s:.27,p:2.4,a2:3,f2:8,s2:.13,w:1.8,b:.55,c:2},
+  {a:12,f:4.1,s:.22,p:4.1,a2:4,f2:7,s2:.11,w:3.8,b:.32,c:2},{a:7,f:7.4,s:.41,p:1.2,a2:3,f2:5,s2:.09,w:6.5,b:.18,c:1}];
+FITAS[2].c=0;   // paleta contida: carmim e ocre nas fitas fortes, ultramar só na fita larga e fraca
+const ruido=(c,r)=>{const h=Math.sin(c*127.1+r*311.7)*43758.5453;return h-Math.floor(h)};
+const ONDAS=new Set();let ONDA_T=0,ONDA_ULT=0,ONDA_RAF=0,ONDA_CORES=null,ONDA_CORES_EM=0;
+function criaOnda(el,o={}){
+  if(!el)return null;el.classList.add('onda');el.setAttribute('aria-hidden','true');
+  el.innerHTML='<canvas class="lav"></canvas><canvas class="nit"></canvas>';
+  const w={el,nit:el.querySelector('.nit'),lav:el.querySelector('.lav'),cel:o.cel||9,forca:o.forca||1,meio:o.meio??.45,amp:o.amp||1,mouse:null,alvo:null,W:0,H:0};
+  w.cn=w.nit.getContext('2d');w.cl=w.lav.getContext('2d');
+  const sobre=o.sobre||el;
+  w.energia=0;
+  // só reage com o mouse SOBRE a onda (a parte visível dela); fora disso, ela volta ao lugar
+  sobre.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),p=[e.clientX-r.left,e.clientY-r.top];
+    if(p[0]<0||p[1]<0||p[0]>r.width||p[1]>r.height*(o.alcance||.75)){w.alvo=null;return}
+    if(w.alvo)w.energia=Math.min(1,w.energia+Math.hypot(p[0]-w.alvo[0],p[1]-w.alvo[1])/140);w.alvo=p},{passive:true});
+  sobre.addEventListener('pointerleave',()=>{w.alvo=null});
+  ONDAS.add(w);if(!ONDA_RAF)ONDA_RAF=requestAnimationFrame(lacoOnda);return w;
+}
+function coresOnda(){const cs=getComputedStyle(RAIZ);return['--ac','--wa','--ul'].map(v=>cs.getPropertyValue(v).trim()||'#888')}
+function desenhaOnda(w,t){
+  const d=Math.min(2,devicePixelRatio||1),W=w.el.clientWidth,H=w.el.clientHeight;if(!W||!H)return;
+  if(W!==w.W||H!==w.H){w.W=W;w.H=H;w.nit.width=W*d;w.nit.height=H*d;w.lav.width=Math.ceil(W/2);w.lav.height=Math.ceil(H/2)}
+  const x=w.cn,cel=w.cel,cols=Math.ceil(W/cel)+1,rows=Math.ceil(H/cel)+1,esc=rows/46*w.amp,meio=rows*w.meio;
+  // mouse suavizado: as fitas são puxadas de leve para ele
+  // mouse suavizado; "energia" = quão rápido ele se mexeu (mais rápido, mais a tinta se agita)
+  if(w.alvo){w.mouse=w.mouse?[w.mouse[0]+(w.alvo[0]-w.mouse[0])*.12,w.mouse[1]+(w.alvo[1]-w.mouse[1])*.12,Math.min(1,w.mouse[2]+.05)]:[...w.alvo,0]}
+  else if(w.mouse){w.mouse[2]*=.95;if(w.mouse[2]<.01)w.mouse=null}
+  w.energia*=.95;
+  const mk=w.mouse?w.mouse[2]:0,mxp=w.mouse?w.mouse[0]:-1e5,myp=w.mouse?w.mouse[1]:-1e5,mc=mxp/cel,mr=myp/cel,en=w.energia;
+  const sig=Math.max(55,Math.min(W,H)*.24),sig2=2*sig*sig;
+  const baldes=[];for(let i=0;i<3*5;i++)baldes.push([]);
+  const yc=new Float32Array(FITAS.length);
+  for(let c=0;c<cols;c++){
+    // perto do mouse as fitas são puxadas para ele (mais forte que antes)
+    const u=c/cols,env=.62+.38*Math.exp(-((u-.52)**2)/.12),puxa=mk*Math.exp(-((c-mc)**2)/(2*(cols*.1)**2))*.45;
+    for(let k=0;k<FITAS.length;k++){const F=FITAS[k];let y=meio+esc*(F.a*Math.sin(u*F.f+t*F.s+F.p)+F.a2*Math.sin(u*F.f2-t*F.s2+F.p*1.7));const lim=rows*.1;y+=Math.max(-lim,Math.min(lim,(mr-y)*puxa));yc[k]=y}   // a fita se curva para o mouse, mas no máximo um pouco
+    for(let r=0;r<rows;r++){
+      let I=0,mx=0,kd=0;
+      for(let k=0;k<FITAS.length;k++){const F=FITAS[k],e=r-yc[k],v=F.b*Math.exp(-(e*e)/(2*F.w*F.w*esc*esc));I+=v;if(v>mx){mx=v;kd=k}}
+      I=I*env+(ruido(c,r)-.5)*.07;
+      // pontilhismo: cada ponto sai um pouco da grade, como feito à mão
+      let px=c*cel+(ruido(c,r+7)-.5)*cel*.8,py=r*cel+(ruido(r+3,c)-.5)*cel*.8;
+      if(mk){ // água tocada: os pontos fogem do cursor e ondulações correm em volta dele
+        const dx=px-mxp,dy=py-myp,dd=dx*dx+dy*dy;
+        if(dd<sig2*4){const di=Math.sqrt(dd)||1,g=Math.exp(-dd/sig2),emp=mk*(g*(5+en*12)+Math.sin(di/16-t*10)*Math.exp(-di/sig)*(1.5+en*3.5));px+=dx/di*emp;py+=dy/di*emp;I*=1+mk*g*(.3+en*.35)}
+      }
+      if(I<.1)continue;I=Math.min(.999,I);
+      baldes[FITAS[kd].c*5+Math.min(4,I*5|0)].push(px,py,cel*(.1+.4*I));
+    }
+  }
+  x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
+  for(let i=0;i<baldes.length;i++){const b=baldes[i];if(!b.length)continue;const n=i%5;
+    x.fillStyle=ONDA_CORES[i/5|0];x.globalAlpha=Math.min(1,(.34+n*.13)*w.forca);x.beginPath();
+    for(let j=0;j<b.length;j+=3){x.moveTo(b[j]+b[j+2],b[j+1]);x.arc(b[j],b[j+1],b[j+2],0,6.2832)}x.fill()}
+  x.globalAlpha=1;w.cl.clearRect(0,0,w.lav.width,w.lav.height);w.cl.drawImage(w.nit,0,0,w.lav.width,w.lav.height);
+}
+function lacoOnda(agora){
+  ONDA_RAF=0;for(const w of ONDAS)if(!w.el.isConnected)ONDAS.delete(w);if(!ONDAS.size)return;
+  ONDA_RAF=requestAnimationFrame(lacoOnda);
+  if(document.hidden||agora-ONDA_ULT<33)return;   // ~30 quadros por segundo bastam e poupam o computador
+  const dt=ONDA_ULT?Math.min(.1,(agora-ONDA_ULT)/1000):0;ONDA_ULT=agora;if(!MENOS_MOV.matches)ONDA_T+=dt*.95;
+  if(!ONDA_CORES||agora-ONDA_CORES_EM>1500){ONDA_CORES=coresOnda();ONDA_CORES_EM=agora}
+  for(const w of ONDAS)if(w.el.offsetParent!==null)desenhaOnda(w,ONDA_T);
+}
+// a onda fica no fundo de todas as telas (atrás do conteúdo, some para baixo) e na lateral, atrás do nome
+criaOnda($('#ondafundo'),{cel:10,forca:.9,meio:.3,alcance:.55,sobre:$('.centro')});
+criaOnda($('#ondamarca'),{cel:6,forca:.75,meio:.5,amp:.8,sobre:$('aside.esq')});
+function telaInicio(){
+  const m=$('#main');if(SEL||ABA==='__est'||!m||!LISTA.length)return;
+  const ok=p=>ETAPAS.every(([k])=>p.etapas[k]==='aprovado'),da=LISTA.filter(p=>p.aba===ABA),tot=LISTA.length,ap=LISTA.filter(ok).length;
+  const n={ap,pend:da.filter(p=>!ok(p)).length,baix:LISTA.filter(p=>p.baixado).length,pr:LISTA.filter(p=>p.reuso).length};
+  if(!m.querySelector('.inicio')||m.dataset.ini!==ABA){
+    m.dataset.ini=ABA;m.style.padding='';m.innerHTML=`<div class="inicio"><div class="onda-hero" id="ondahero"></div><div>
+      <div class="olho2">Ateliê de correção · ${esc(ABA)}</div>
+      <h2>Escolha um produto e <em>devolva a cor</em> às fotos antigas.</h2>
+      <p>Cada anúncio passa por fotos, identificação, fundo infinito, ambiente, detalhes, croqui e cores até chegar à produção final.</p>
+      <div class="pt"><span><b data-n="ap">0</b> de ${tot} produtos aprovados</span><span>${Math.round(ap/tot*100)}%</span></div><div class="prog"><i style="width:0"></i></div>
+      <div class="stats"><div><b data-n="pend">0</b><span>pendentes em ${esc(ABA)}</span></div><div><b data-n="baix">0</b><span>baixados</span></div><div><b data-n="pr">0</b><span>com fotos prontas em outro anúncio</span></div></div>
+      <div class="fa"><button class="btn pri" id="iniprox">${ic('right')} Abrir o próximo pendente</button></div>
+      <div class="atl"><kbd>/</kbd> buscar <kbd>J</kbd><kbd>K</kbd> próximo e anterior <kbd>←</kbd><kbd>→</kbd> etapas</div>
+    </div></div>`;
+    criaOnda($('#ondahero'),{cel:7,forca:1.2,meio:.5,amp:1,sobre:m});
+    $('#iniprox').onclick=()=>{const p=da.find(p=>p.baixado&&!ok(p))||da.find(p=>!ok(p));if(p)abrir(p.id);else aviso('Nada pendente nesta aba.','ok')};
+    requestAnimationFrame(()=>{const i=m.querySelector('.inicio .prog i');if(i)i.style.width=(ap/tot*100)+'%'});
+  }
+  m.querySelectorAll('.inicio [data-n]').forEach(el=>{const v=n[el.dataset.n];contar(el,Number(el.dataset.v||0),v);el.dataset.v=v});
+}
+// ── mais movimento ──
+const ANIMA=()=>!MENOS_MOV.matches;
+// traço de tinta no topo: rolagem da página; ao abrir outro produto vira barra de carregamento
+const RASTRO=$('#rastro');
+$('#main').addEventListener('scroll',()=>{const m=$('#main'),t=m.scrollHeight-m.clientHeight;RASTRO.firstElementChild.style.width=(t>40?m.scrollTop/t*100:0)+'%'},{passive:true});
+const _abrir=abrir;
+abrir=async(id,manter,...r)=>{const t=manter?0:setTimeout(()=>RASTRO.classList.add('carregando'),120);
+  try{return await _abrir(id,manter,...r)}finally{clearTimeout(t);RASTRO.classList.remove('carregando');if(!manter)$('#main').scrollTo({top:0,behavior:'instant'})}};
+// itens aparecem ao rolar (só numa vista nova)
+const IO=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting){const el=e.target,d=n++*55;IO.unobserve(el);el.style.setProperty('--d',d+'ms');el.classList.add('vis');
+  setTimeout(()=>{el.classList.remove('rv','vis');el.style.removeProperty('--d')},1300+d)}},{root:$('#main'),rootMargin:'0px 0px -6% 0px'});
+let SEL_TIT='',ET_ANT={sel:'',e:{}};
+function respingo(el,cores){if(!el)return;const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='respingo';
+  d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';d.style.setProperty('--c0',cores[0]);
+  let h='<b></b>';for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,dist=24+Math.random()*46,s=3+Math.random()*7;h+=`<i style="--x:${(Math.cos(a)*dist).toFixed(1)}px;--y:${(Math.sin(a)*dist).toFixed(1)}px;--s:${s.toFixed(1)}px;--c:${cores[i%cores.length]};animation-delay:${Math.random()*70|0}ms"></i>`}
+  d.innerHTML=h;document.body.append(d);setTimeout(()=>d.remove(),1150)}
+function maisMovimento(){
+  if(!ANIMA())return;const m=$('#main');
+  // foto antiga ganhando cor: chega em sépia e desfocada
+  m.querySelectorAll('img:not([data-rv])').forEach(img=>{img.dataset.rv=1;if(!img.complete){img.classList.add('revelando');const ok=()=>img.classList.remove('revelando');img.addEventListener('load',ok,{once:true});img.addEventListener('error',ok,{once:true})}});
+  if(!RAIZ.classList.contains('quieto'))m.querySelectorAll('.grade>*:not([data-io]),.sec:not([data-io]),.res:not([data-io]),.par figure:not([data-io])').forEach(el=>{el.dataset.io=1;el.classList.add('rv');IO.observe(el)});
+  // título do produto entra palavra por palavra (só quando muda de produto)
+  const h=m.querySelector('.topo h2');
+  if(h&&!h.dataset.sp&&SEL!==SEL_TIT){SEL_TIT=SEL;h.dataset.sp=1;h.innerHTML=h.textContent.split(/\s+/).filter(Boolean).map((w,i)=>`<span class="pal" style="--i:${i}">${esc(w)}</span>`).join(' ')}
+  // etapa aprovada agora: respingo de tinta no número dela
+  if(P&&P.estado){const e=P.estado.etapas||{};if(ET_ANT.sel===SEL)for(const [k] of ETAPAS)if(e[k]==='aprovado'&&ET_ANT.e[k]!=='aprovado')respingo(m.querySelector(`.st[data-k="${k}"] .nn`),['var(--ok)','var(--wa)','var(--ac)']);ET_ANT={sel:SEL,e:{...e}}}
+  // créditos mudaram no painel de cima: respingo no ícone
+  document.querySelectorAll('.hb .pop:not([data-sp])').forEach(p=>{p.dataset.sp=1;const b=p.closest('.hb');respingo(b.querySelector('.asa'),b.classList.contains('e')?['var(--ok)','#e3c25b','#ffffff']:['var(--ac)','var(--wa)'])});
+}
+new MutationObserver(maisMovimento).observe(document.body,{childList:true,subtree:true});
+// fotos inclinam levemente seguindo o mouse, com brilho de verniz
+let TILT=null,TILT_RAF=0;
+const solta=()=>{if(!TILT)return;const f=TILT;TILT=null;f.classList.remove('inclina');f.style.transform=''};
+$('#main').addEventListener('pointermove',e=>{if(!ANIMA()||e.pointerType!=='mouse')return;const f=e.target.closest('.grade figure,.foto');
+  if(TILT&&TILT!==f)solta();if(!f)return;TILT=f;f.classList.add('inclina');cancelAnimationFrame(TILT_RAF);
+  TILT_RAF=requestAnimationFrame(()=>{if(TILT!==f)return;const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    f.style.transform=`perspective(900px) rotateX(${((.5-y)*4).toFixed(2)}deg) rotateY(${((x-.5)*5).toFixed(2)}deg) translateY(-3px)`;f.style.setProperty('--mx',(x*100).toFixed(1)+'%');f.style.setProperty('--my',(y*100).toFixed(1)+'%')})});
+$('#main').addEventListener('pointerleave',solta);
+// botões principais "magnéticos": acompanham um pouco o mouse
+document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.btn.pri,.btn.ok');if(!b||!ANIMA())return;const r=b.getBoundingClientRect();
+  b.style.setProperty('--bx',(((e.clientX-r.left)/r.width-.5)*6).toFixed(1)+'px');b.style.setProperty('--by',(((e.clientY-r.top)/r.height-.5)*5).toFixed(1)+'px')},{passive:true});
+document.addEventListener('pointerout',e=>{const b=e.target.closest&&e.target.closest('.btn.pri,.btn.ok');if(b&&!b.contains(e.relatedTarget)){b.style.removeProperty('--bx');b.style.removeProperty('--by')}});
+const _carregarLista=carregarLista;
+carregarLista=async(...a)=>{const r=await _carregarLista(...a);
+  const ok=p=>ETAPAS.every(([k])=>p.etapas[k]==='aprovado');const pi=$('#progl i');if(pi&&LISTA.length)pi.style.width=(LISTA.filter(ok).length/LISTA.length*100)+'%';
+  telaInicio();return r};
 carregarLista().then(()=>{const id=location.hash.slice(1);const p=LISTA.find(x=>x.id===id);if(p){ABA=p.aba;abrir(p.id)}});
 </script>
 </body>

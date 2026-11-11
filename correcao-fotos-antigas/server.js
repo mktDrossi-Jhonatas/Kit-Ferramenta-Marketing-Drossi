@@ -7,6 +7,7 @@ import path from 'path';
 import os from 'os';
 import { spawn } from 'child_process';
 import { fileURLToPath } from 'url';
+import { construirFontes, calcularReuso } from './reuso.js';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const PORTA = Number(process.env.PORT) || 3700;
@@ -50,15 +51,18 @@ const CUSTOS_PADRAO = {
 function custos() { const f = ler('custos.json', {}); return { gasto: { ...CUSTOS_PADRAO.gasto, ...(f.gasto || {}) }, economia: { ...CUSTOS_PADRAO.economia, ...(f.economia || {}) } }; }
 const chaveGasto = (alvo, tecido) => (alvo === 'ambiente' ? 'ambiente' : alvo === 'mascara' ? 'mascara' : (alvo === 'costas45' ? 'costas45' : 'frente45') + (tecido ? '_tecido' : ''));
 const custoFlow = (alvo, tecido) => custos().gasto[chaveGasto(alvo, tecido)];
+// chave de um detalhe: a cor (ou, sem cor, o nome do arquivo sem o sufixo _2, _3...), para a arte refeita contar uma vez só
+const kDet = (rel, cor) => String(cor || String(rel).replace(/^_final\/detalhe_/, '').replace(/(_\d+)?\.\w+$/, '')).toLowerCase().replace(/[\s_-]+/g, '_');
 // histórico linha a linha (gerações na Magnific e trabalho local), do mais novo para o mais antigo
 function historicoUso() {
   const C = custos(), e = estado(), gastos = [], salvos = [];
   for (const p of produtos()) {
     const s = e[p.id]; if (!s) continue;
     const base = { id: p.id, ref: p.ref, produto: tituloDe(p) };
+    const jaTroca = new Set();   // a economia conta UMA vez por entrega (cor + ângulo); refazer a mesma troca não soma de novo
     for (const r of s.runs || []) {
       if (r.alvo === 'kit') { if (r.status === 'pronto') salvos.push({ ...base, em: r.em, tipo: 'kit', nome: NOMES_ECONOMIA.kit + ' ' + (r.kit || ''), cor: r.cor || '', creditos: C.economia.kit || 0 }); continue; }
-      if (String(r.tecido || '').startsWith('recolor')) { if (r.status === 'pronto') { const k = 'troca_' + r.alvo; salvos.push({ ...base, em: r.em, tipo: k, nome: NOMES_ECONOMIA[k] || k, cor: r.cor || '', creditos: C.economia[k] || 0 }); } continue; }
+      if (String(r.tecido || '').startsWith('recolor')) { const tk = (r.cor || '') + '|' + r.alvo; if (r.status === 'pronto' && !r.descartado && !jaTroca.has(tk)) { jaTroca.add(tk); const k = 'troca_' + r.alvo; salvos.push({ ...base, em: r.em, tipo: k, nome: NOMES_ECONOMIA[k] || k, cor: r.cor || '', creditos: C.economia[k] || 0 }); } continue; }
       const k = chaveGasto(r.alvo, r.tecido); gastos.push({ ...base, em: r.em, tipo: k, nome: NOMES_GASTO[k] || k, cor: r.cor || '', creditos: C.gasto[k] || 0, status: r.status });
     }
     for (const [rel, m] of Object.entries(s.mascaras || {})) {
@@ -70,7 +74,9 @@ function historicoUso() {
     for (const i of s.final?.itens || []) if (i.tipo === 'detalhe') { rels.add(i.rel); cores[i.rel] = i.cor || ''; }
     for (const r of s.final?.removidos || []) if (String(r).startsWith('_final/detalhe')) rels.add(r);
     for (const [cor, v] of Object.entries(s.detalhes?.porCor || {})) { rels.add(v); cores[v] = cores[v] || cor; }
+    const jaDet = new Set();   // detalhe: uma economia por cor, mesmo que a arte tenha sido refeita (_2, _3...)
     for (const rel of rels) {
+      const dk = kDet(rel, cores[rel]); if (jaDet.has(dk)) continue; jaDet.add(dk);
       let em = ''; try { if (pasta) em = fs.statSync(path.join(pasta, rel)).mtime.toISOString(); } catch {}
       salvos.push({ ...base, em, tipo: 'detalhe', nome: NOMES_ECONOMIA.detalhe, cor: cores[rel] || '', creditos: C.economia.detalhe || 0 });
     }
@@ -79,7 +85,48 @@ function historicoUso() {
   return { gastos: gastos.sort(ord).slice(0, 1000), salvos: salvos.sort(ord).slice(0, 1000) };
 }
 // soma tudo o que está guardado: gerações na Magnific (gasto) e trabalho local que, sem a ferramenta, seria outra geração (economia)
+// ── reaproveitamento: imagens prontas (produção final) de outros anúncios do mesmo produto; só calcula, copiar exige clique ──
+const ctxReuso = () => ({ produtos: produtos(), estado: estado(), meta: (p) => ler(`produtos/${p.id}.json`, null)?.meta || {} });
 const tituloDe = (p) => ler(`produtos/${p.id}.json`, null)?.meta?.titulo_site || p.nome;
+// copia (só arquivos NOVOS, nunca sobrescreve) as imagens de outros anúncios para a pasta _final do produto; devolve o que entrou
+function copiarReuso(p, pasta, copiar) {
+  const destDir = path.join(pasta, '_final'); fs.mkdirSync(destDir, { recursive: true });
+  const novos = [], mapa = {}; let puladas = 0;
+  for (const it of copiar) {
+    if (it.jaCopiado) { puladas++; continue; }
+    const src = achar(it.srcId), pa = src && pastaDoProduto(src), arq = pa && seguro(pa, it.srcRel);
+    if (!arq || !fs.existsSync(arq)) { puladas++; continue; }
+    const ext = path.extname(arq).toLowerCase() || '.png', base = `reuso${it.srcRef}_${it.comp}_${it.slot}_${nomePasta(it.cor || 'sem-cor').replace(/ /g, '-')}`;
+    let n = 1, nome; do { nome = `${base}_v${n++}${ext}`; } while (fs.existsSync(path.join(destDir, nome)));
+    fs.copyFileSync(arq, path.join(destDir, nome), fs.constants.COPYFILE_EXCL);
+    novos.push({ rel: '_final/' + nome, tipo: it.slot, cor: it.cor || '' }); mapa[`${it.srcId}|${it.srcRel}`] = '_final/' + nome;
+  }
+  return { novos, mapa, puladas };
+}
+// VÍNCULO com o anúncio de origem: um produto que já reaproveitou fotos acompanha a produção final de quem as forneceu.
+// Cópia cuja origem saiu da produção final de lá → sai da lista daqui (o arquivo fica na pasta); foto nova/trocada lá → entra aqui.
+async function sincronizarReuso(p) {
+  const pasta = pastaDoProduto(p); if (!pasta) return null;
+  const mapa0 = estado()[p.id]?.reaproveitados || {}; if (!Object.keys(mapa0).length) return null;   // só acompanha quem já reaproveitou (com o clique)
+  const naFinal = (id) => new Set((estado()[id]?.final?.itens || []).map((i) => i.rel));
+  const obs = {}, cache = {};
+  for (const [k, copia] of Object.entries(mapa0)) { const i = k.indexOf('|'), sid = k.slice(0, i), srel = k.slice(i + 1); const set = (cache[sid] ||= naFinal(sid)); if (!set.has(srel)) obs[k] = copia; }
+  const sai = new Set(Object.values(obs));
+  if (sai.size) await mexerEstado((e) => { const s = e[p.id]; if (!s) return;
+    s.reaproveitados = Object.fromEntries(Object.entries(s.reaproveitados || {}).filter(([k]) => !(k in obs)));
+    if (s.final) s.final = { ...s.final, itens: (s.final.itens || []).filter((i) => !sai.has(i.rel)) }; });
+  const c = ctxReuso(), r = calcularReuso(c, p, construirFontes(c));
+  const { novos, mapa } = copiarReuso(p, pasta, r.copiar);
+  if (novos.length) await mexerEstado((e) => { const s = (e[p.id] ||= {}); const itens = [...(s.final?.itens || [])]; for (const n of novos) if (!itens.some((i) => i.rel === n.rel)) itens.push(n);
+    s.final = { ...(s.final || {}), removidos: s.final?.removidos || [], itens: itens.slice(0, 200) }; s.reaproveitados = { ...(s.reaproveitados || {}), ...mapa }; });
+  if (sai.size || novos.length) ativ({ estado: 'aguardando', quem: 'sistema', produto: p.nome, texto: `Produção final de ${p.ref} atualizada pelo anúncio de origem: ${novos.length} nova(s), ${sai.size} que saiu/saíram.` }, `Reuso sincronizado: ${p.ref} (+${novos.length} / -${sai.size})`);
+  return { removidas: sai.size, copiadas: novos.length };
+}
+// depois que a produção final de um anúncio muda, atualiza quem reaproveitou fotos dele
+async function sincronizarDependentes(origemId) {
+  for (const q of produtos()) { if (q.id === origemId) continue; const m = estado()[q.id]?.reaproveitados || {}; if (!Object.keys(m).some((k) => k.startsWith(origemId + '|'))) continue;
+    try { await sincronizarReuso(q); } catch (e) { console.error('sincronizarReuso', q.id, e.message); } }
+}
 function calcularUso() {
   const C = custos(), e = estado(), hoje = new Date().toLocaleDateString('sv');
   const dia = (iso) => { try { return new Date(iso).toLocaleDateString('sv'); } catch { return ''; } };
@@ -87,11 +134,11 @@ function calcularUso() {
   const add = (o, k, cred, h) => { const x = (o[k] ||= { n: 0, creditos: 0, hoje: 0, hojeCreditos: 0 }); x.n++; x.creditos += cred; if (h) { x.hoje++; x.hojeCreditos += cred; } };
   for (const p of produtos()) {
     const s = e[p.id]; if (!s) continue;
-    const detalhes = new Set();
+    const detalhes = new Set(), jaTroca = new Set();   // economia: uma vez por entrega (cor + ângulo / cor), refazer não soma de novo
     for (const r of s.runs || []) {
       const h = dia(r.em) === hoje;
       if (r.alvo === 'kit') { if (r.status === 'pronto') add(eco, 'kit', C.economia.kit || 0, h); continue; }
-      if (String(r.tecido || '').startsWith('recolor')) { if (r.status === 'pronto') { const k = 'troca_' + r.alvo; add(eco, k, C.economia[k] || 0, h); } continue; }
+      if (String(r.tecido || '').startsWith('recolor')) { const tk = (r.cor || '') + '|' + r.alvo; if (r.status === 'pronto' && !r.descartado && !jaTroca.has(tk)) { jaTroca.add(tk); const k = 'troca_' + r.alvo; add(eco, k, C.economia[k] || 0, h); } continue; }
       const k = chaveGasto(r.alvo, r.tecido); add(gasto, k, C.gasto[k] || 0, h);
       ultimas.push({ em: r.em, produto: tituloDe(p), ref: p.ref, tipo: k, creditos: C.gasto[k] || 0, status: r.status });
     }
@@ -103,7 +150,9 @@ function calcularUso() {
     for (const i of s.final?.itens || []) if (i.tipo === 'detalhe') detalhes.add(i.rel);
     for (const r of s.final?.removidos || []) if (String(r).startsWith('_final/detalhe')) detalhes.add(r);
     for (const v of Object.values(s.detalhes?.porCor || {})) detalhes.add(v);
-    for (let i = 0; i < detalhes.size; i++) add(eco, 'detalhe', C.economia.detalhe || 0, false);
+    const corDet = {}; for (const i of s.final?.itens || []) if (i.tipo === 'detalhe') corDet[i.rel] = i.cor || ''; for (const [c, v] of Object.entries(s.detalhes?.porCor || {})) corDet[v] = corDet[v] || c;
+    const chavesDet = new Set([...detalhes].map((rel) => kDet(rel, corDet[rel])));   // uma por cor, mesmo com a arte refeita (_2, _3...)
+    for (let i = 0; i < chavesDet.size; i++) add(eco, 'detalhe', C.economia.detalhe || 0, false);
   }
   const linhas = (nomes, unit, o) => Object.keys(nomes).map((k) => ({ k, nome: nomes[k], unit: unit[k] || 0, n: o[k]?.n || 0, creditos: o[k]?.creditos || 0, hoje: o[k]?.hoje || 0 }));
   const soma = (o, campo) => Object.values(o).reduce((t, x) => t + x[campo], 0);
@@ -370,8 +419,8 @@ function rodarKit(prodId, trabalho) {   // trabalho: {foto(rel), cor, kits:[{n, 
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'corr_kit_'));
     const marcar = (filtro, st) => mexerEstado((x) => { const s = (x[prodId] ||= {}); s.runs = (s.runs || []).map((r) => filtro(r) ? { ...r, ...st } : r); });
     const falha = (msg) => marcar((r) => trabalho.kits.some((k) => k.runId === r.runId) && r.status === 'rodando', { status: 'erro', erro: msg });
-    const stem = path.basename(trabalho.foto, path.extname(trabalho.foto)).replace(/[^\w-]+/g, '-').slice(0, 40);
-    const proc = spawn(RECOLOR_PY, [path.join(AQUI, 'kit_foto.py'), '--foto', path.join(pasta, trabalho.foto), '--saida', tmp, '--kits', trabalho.kits.map((k) => k.n).join(',')], { cwd: AQUI, env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, windowsHide: true });
+    const stem = trabalho.stem || path.basename(trabalho.foto, path.extname(trabalho.foto)).replace(/[^\w-]+/g, '-').slice(0, 40);
+    const proc = spawn(RECOLOR_PY, [path.join(AQUI, 'kit_foto.py'), ...(trabalho.args ? [...trabalho.args, '--saida', tmp] : ['--foto', path.join(pasta, trabalho.foto), '--saida', tmp, '--kits', trabalho.kits.map((k) => k.n).join(',')])], { cwd: AQUI, env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, windowsHide: true });
     let buf = '', erro = '';
     const tratar = async (l) => {
       let e; try { e = JSON.parse(l); } catch { return; }
@@ -419,7 +468,8 @@ const srv = http.createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && rota === '/api/produtos') {
       const e = estado();
-      return json(res, 200, produtos().map((p) => ({ ...p, baixado: !!pastaDoProduto(p), etapas: e[p.id]?.etapas || {}, marcas: e[p.id]?.marcas || [], ident: e[p.id]?.ident || null, titulo: ler(`produtos/${p.id}.json`, null)?.meta?.titulo_site || null, cores: (ler(`produtos/${p.id}.json`, null)?.meta?.variacoes || []).map((v) => v.cor) })));
+      const reusos = new Map(); try { const c = ctxReuso(), f = construirFontes(c); for (const p of c.produtos) { const r = calcularReuso(c, p, f).status; if (r !== 'nenhum') reusos.set(p.id, r); } } catch {}
+      return json(res, 200, produtos().map((p) => ({ ...p, baixado: !!pastaDoProduto(p), etapas: e[p.id]?.etapas || {}, marcas: e[p.id]?.marcas || [], ident: e[p.id]?.ident || null, titulo: ler(`produtos/${p.id}.json`, null)?.meta?.titulo_site || null, reuso: reusos.get(p.id) || '', cores: (ler(`produtos/${p.id}.json`, null)?.meta?.variacoes || []).map((v) => v.cor) })));
     }
     if (req.method === 'GET' && rota === '/api/versao') { let m = 0; try { m = fs.statSync(jf('estado.json')).mtimeMs; } catch {} return json(res, 200, { v: m }); }
     if (req.method === 'GET' && rota === '/api/prompts-tecido') { const o = ler('prompts_tecido.json', {}); delete o._nota; return json(res, 200, o); }
@@ -472,11 +522,12 @@ const srv = http.createServer(async (req, res) => {
     let m;
     if (req.method === 'GET' && (m = rota.match(/^\/api\/produto\/([^/]+)$/))) {
       const p = achar(m[1]); if (!p) return json(res, 404, { erro: 'produto não existe' });
+      let reusoSync = null; try { reusoSync = await sincronizarReuso(p); } catch (e) { console.error('sincronizarReuso', e.message); }
       const cache = ler(`produtos/${p.id}.json`, null);
       const novas = (() => { const pa = pastaDoProduto(p); try { return pa ? fs.readdirSync(path.join(pa, '_novas')) : []; } catch { return []; } })();
       const runs = (estado()[p.id]?.runs || []).map((r) => ({ ...r, andamento: rodando.get(r.runId) || null }));
       const extras = (() => { const pa = pastaDoProduto(p); try { return pa ? fs.readdirSync(path.join(pa, '_final')) : []; } catch { return []; } })();
-      return json(res, 200, { produto: p, baixado: !!pastaDoProduto(p), dados: cache, estado: { ...(estado()[p.id] || {}), runs }, novas, extras, mascarasArq: (() => { try { return fs.readdirSync(path.join(DATA, 'mascaras')).filter((f) => f.startsWith(p.id + '__') && f.endsWith('.png')).map((f) => f.slice(p.id.length + 2, -4)); } catch { return []; } })(), custo: custoFlow('frente45', false), custoAmbiente: custoFlow('ambiente', false), custoMascara: custoFlow('mascara', false), custos: custos().gasto, flow: !!MAG_KEY });
+      return json(res, 200, { reusoSync, produto: p, baixado: !!pastaDoProduto(p), dados: cache, estado: { ...(estado()[p.id] || {}), runs }, novas, extras, mascarasArq: (() => { try { return fs.readdirSync(path.join(DATA, 'mascaras')).filter((f) => f.startsWith(p.id + '__') && f.endsWith('.png')).map((f) => f.slice(p.id.length + 2, -4)); } catch { return []; } })(), reuso: (() => { try { const c = ctxReuso(); return calcularReuso(c, p, construirFontes(c)); } catch (e) { return { status: 'nenhum', erro: String(e.message || e), copiar: [], faltam: [], fontes: [] }; } })(), custo: custoFlow('frente45', false), custoAmbiente: custoFlow('ambiente', false), custoMascara: custoFlow('mascara', false), custos: custos().gasto, flow: !!MAG_KEY });
     }
     if (req.method === 'POST' && (m = rota.match(/^\/api\/produto\/([^/]+)\/baixar$/))) {
       const p = achar(m[1]); if (!p) return json(res, 404, { erro: 'produto não existe' });
@@ -492,6 +543,8 @@ const srv = http.createServer(async (req, res) => {
       await mexerEstado((e) => {
         const s = (e[p.id] ||= {});
         if (typeof b.corBase === 'string') s.corBase = b.corBase;
+        // foto enviada: "tirar" só esconde da lista (o arquivo continua em _enviadas)
+        if (b.enviadaOculta && typeof b.enviadaOculta.arquivo === 'string') { const x = (s.enviadas || []).find((y) => y.arquivo === b.enviadaOculta.arquivo); if (x) x.oculta = b.enviadaOculta.oculta !== false; }
         // marcas/pendências do produto (ex.: "falta foto de costas"); lista inteira substitui a anterior
         if (Array.isArray(b.marcas)) s.marcas = [...new Set(b.marcas.map((t) => String(t).trim().slice(0, 80)).filter(Boolean))].slice(0, 10);
         // descartar um resultado = só esconde da lista (os arquivos ficam em _novas); restaurar desfaz
@@ -506,14 +559,16 @@ const srv = http.createServer(async (req, res) => {
         if (b.final && Array.isArray(b.final.itens)) {
           const pasta = pastaDoProduto(p), tipos = ['frente45', 'costas45', 'kit', 'lado', 'ambiente', 'detalhe', 'croqui', 'modelo', 'outro'], vistos = new Set();
           const removidos = Array.isArray(b.final.removidos) ? [...new Set(b.final.removidos.map((x) => String(x).slice(0, 200)))].slice(-400) : (s.final?.removidos || []);
-          s.final = { removidos, itens: b.final.itens.slice(0, 200).map((i) => ({ rel: String(i.rel || ''), tipo: tipos.includes(i.tipo) ? i.tipo : 'outro', cor: String(i.cor || '').slice(0, 80) }))
+          const dispensadas = Array.isArray(b.final.dispensadas) ? [...new Set(b.final.dispensadas.map((x) => String(x).slice(0, 200)))].slice(-600) : (s.final?.dispensadas || []);   // fotos antigas do site que o usuário disse que não valem mais
+          s.final = { removidos, dispensadas, itens: b.final.itens.slice(0, 200).map((i) => ({ rel: String(i.rel || ''), tipo: tipos.includes(i.tipo) ? i.tipo : 'outro', cor: String(i.cor || '').slice(0, 80) }))
             .filter((i) => { const a = pasta && seguro(pasta, i.rel); if (!a || !fs.existsSync(a) || vistos.has(i.rel)) return false; vistos.add(i.rel); return true; }) };
         }
-        for (const k of ['classes', 'ident', 'etapas', 'escolhas', 'detalhes', 'croqui']) if (b[k] !== undefined) s[k] = { ...(s[k] || {}), ...b[k] };
+        for (const k of ['classes', 'ident', 'etapas', 'escolhas', 'detalhes', 'croqui', 'coresOrigem']) if (b[k] !== undefined) s[k] = { ...(s[k] || {}), ...b[k] };
         if (b.recado) ativ({ estado: 'aguardando', quem: 'sistema', texto: 'Você deixou um recado. O Claude vai ler.' }, 'Recado do usuário: ' + String(b.recado).slice(0, 80));
         if (b.recado) (s.recados ||= []).push({ em: new Date().toISOString(), de: 'usuario', texto: String(b.recado).slice(0, 2000) });
         s.atualizado = new Date().toISOString();
       });
+      if (b.final) sincronizarDependentes(p.id).catch(() => {});   // quem reaproveitou fotos deste anúncio acompanha a mudança
       return json(res, 200, { ok: true });
     }
     if (req.method === 'POST' && (m = rota.match(/^\/api\/produto\/([^/]+)\/flow$/))) {
@@ -544,6 +599,17 @@ const srv = http.createServer(async (req, res) => {
       acompanhar(p.id, runId, alvo, cor);
       return json(res, 200, { ok: true, runId });
     }
+    if (req.method === 'POST' && (m = rota.match(/^\/api\/produto\/([^/]+)\/reaproveitar$/))) {   // copia as imagens prontas de outros anúncios para a produção final deste (só adiciona arquivos novos)
+      const p = achar(m[1]); if (!p) return json(res, 404, { erro: 'produto não existe' });
+      const b = await corpo(req); if (b.confirmo !== true) return json(res, 400, { erro: 'sem confirmação do usuário' });
+      const pasta = pastaDoProduto(p); if (!pasta) return json(res, 400, { erro: 'produto não baixado' });
+      const c = ctxReuso(), r = calcularReuso(c, p, construirFontes(c));
+      const { novos, mapa, puladas } = copiarReuso(p, pasta, r.copiar);
+      await mexerEstado((e) => { const s = (e[p.id] ||= {}); const itens = [...(s.final?.itens || [])]; for (const n of novos) if (!itens.some((i) => i.rel === n.rel)) itens.push(n);
+        s.final = { ...(s.final || {}), removidos: s.final?.removidos || [], itens: itens.slice(0, 200) }; s.reaproveitados = { ...(s.reaproveitados || {}), ...mapa }; });
+      ativ({ estado: 'aguardando', quem: 'sistema', produto: p.nome, texto: `${novos.length} imagem(ns) prontas de outros anúncios foram para a produção final.` }, `Reaproveitado: ${p.ref} (${novos.length} imagens copiadas, ${puladas} puladas)`);
+      return json(res, 200, { ok: true, copiadas: novos.length, puladas, faltam: r.faltam });
+    }
     if (req.method === 'POST' && (m = rota.match(/^\/api\/produto\/([^/]+)\/recolor$/))) {
       const p = achar(m[1]); if (!p) return json(res, 404, { erro: 'produto não existe' });
       const b = await corpo(req); const pasta = pastaDoProduto(p);
@@ -560,6 +626,32 @@ const srv = http.createServer(async (req, res) => {
       await mexerEstado((e) => { const s = (e[p.id] ||= {}); for (const c of cores) (s.runs ||= []).push({ runId: c.runId, foto: b.foto, cor: c.cor, alvo, em: agora, status: 'rodando', custo: 0, tecido: 'recolor · ' + c.banco }); });
       rodarRecolor(p.id, { foto: String(b.foto), alvo, tecido, base, cores });
       return json(res, 200, { ok: true, runs: cores.map((c) => c.runId) });
+    }
+    if (req.method === 'POST' && (m = rota.match(/^\/api\/produto\/([^/]+)\/kit-misto$/))) {   // kit com produtos diferentes (ex.: 1 namoradeira + 2 poltronas), a partir das fotos prontas de outros anúncios
+      const p = achar(m[1]); if (!p) return json(res, 404, { erro: 'produto não existe' });
+      const b = await corpo(req); const pasta = pastaDoProduto(p); if (!pasta) return json(res, 400, { erro: 'produto não baixado' });
+      if (!fs.existsSync(RECOLOR_PY)) return json(res, 400, { erro: 'Não achei o Python da ferramenta de recolor (recolor-estofado/.venv).' });
+      const c = ctxReuso(), r = calcularReuso(c, p, construirFontes(c));
+      if (!r.alvo.misto) return json(res, 400, { erro: 'Este anúncio não é um kit de produtos diferentes.' });
+      const cor = String(b.cor || ''); const total = r.alvo.comp.reduce((t, x) => t + x.qtd, 0);
+      if (![2, 3, 4, 6, 8].includes(total)) return json(res, 400, { erro: `O kit tem ${total} peças e não há layout para isso (use 2, 3, 4, 6 ou 8).` });
+      // uma foto de frente por componente, na cor pedida (as fotos vêm da produção final dos outros anúncios, nunca do cliente)
+      const fotoDe = (tipo) => { const it = r.copiar.find((x) => x.slot === 'frente45' && x.comp === tipo && x.cor === cor); const src = it && achar(it.srcId), pa = src && pastaDoProduto(src), arq = pa && it && seguro(pa, it.srcRel); return arq && fs.existsSync(arq) ? arq : null; };
+      const faltando = r.alvo.comp.filter((x) => !fotoDe(x.tipo)).map((x) => x.rotulo);
+      if (faltando.length) return json(res, 400, { erro: `Falta a foto de frente 45° de ${faltando.join(' e ')} na cor ${cor || '(única)'}.` });
+      // ordem das células: no layout de 3, o tipo com mais peças vai nas duas de cima e o outro na célula larga de baixo; nos demais, na ordem do título
+      const ordem = [...r.alvo.comp]; if (total === 3) ordem.sort((x, y) => y.qtd - x.qtd);
+      const fotos = ordem.flatMap((x) => Array.from({ length: x.qtd }, () => fotoDe(x.tipo)));
+      // altura real (cm) de cada componente, lida da descrição ("Dimensões da Poltrona: ... Altura total: 82 cm"): mantém a proporção entre os produtos no kit
+      const desc = String(ler(`produtos/${p.id}.json`, null)?.descricao || '').replace(/\uFFFD/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const medida = (tipo, campo) => { const nome = { sofa: 'namoradeira|sofa', poltrona: 'poltrona', puff: 'puff|banqueta' }[tipo]; const m = nome && desc.match(new RegExp(String.raw`Dimens\w*\s+d\w*\s+(?:sof\w*\s+)?(?:${nome})[^\n]*\n[\s\S]{0,260}?${campo} total:\s*(\d{2,3})`, 'i')); return m ? Number(m[1]) : 0; };
+      const dimDe = (tipo) => [medida(tipo, 'Altura'), medida(tipo, 'Largura'), medida(tipo, 'Profundidade')];
+      const dims = ordem.flatMap((x) => Array.from({ length: x.qtd }, () => dimDe(x.tipo)));
+      const runId = 'kt' + Date.now().toString(36) + 'm' + Math.random().toString(36).slice(2, 5);
+      const descricao = r.alvo.comp.map((x) => x.rotulo).join(' + ');
+      await mexerEstado((e) => { const s = (e[p.id] ||= {}); (s.runs ||= []).push({ runId, foto: descricao, cor, alvo: 'kit', kit: 'misto', em: new Date().toISOString(), status: 'rodando', custo: 0 }); });
+      rodarKit(p.id, { stem: 'misto-' + total, foto: '', cor, kits: [{ n: 'misto', runId }], args: ['--misto', '--layout', String(total), ...fotos.flatMap((f) => ['--foto', f]), ...(dims.every((d) => d[0] > 0) ? dims.flatMap((d) => ['--dim', d.join(',')]) : [])] });
+      return json(res, 200, { ok: true, runs: [runId] });
     }
     if (req.method === 'POST' && (m = rota.match(/^\/api\/produto\/([^/]+)\/kit$/))) {   // gera kits 2/3/4/6/8 de uma foto de fundo infinito (local, sem crédito)
       const p = achar(m[1]); if (!p) return json(res, 404, { erro: 'produto não existe' });
@@ -648,6 +740,20 @@ const srv = http.createServer(async (req, res) => {
       spawn('explorer.exe', args, { detached: true, stdio: 'ignore', windowsVerbatimArguments: true }).unref();
       return json(res, 200, { ok: true });
     }
+    // foto enviada do computador (ex.: foto antiga já melhorada) para <produto>\_enviadas; nome novo, nunca sobrescreve; fica registrada no estado para aparecer nas etapas
+    if (req.method === 'POST' && (m = rota.match(/^\/api\/produto\/([^/]+)\/foto\/upload$/))) {
+      const p = achar(m[1]); const pasta = p && pastaDoProduto(p); if (!pasta) return json(res, 404, { erro: 'produto não baixado' });
+      const ext = path.extname(String(u.searchParams.get('nome') || '')).toLowerCase(); if (!['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) return json(res, 400, { erro: 'Use JPG, PNG ou WEBP.' });
+      const partes = []; let n = 0; for await (const c of req) { n += c.length; if (n > 40e6) return json(res, 400, { erro: 'Arquivo maior que 40 MB.' }); partes.push(c); }
+      const dir = path.join(pasta, '_enviadas'); fs.mkdirSync(dir, { recursive: true });
+      const base = nomePasta(path.basename(String(u.searchParams.get('nome')), ext)).replace(/ /g, '-').slice(0, 60) || 'foto'; let k = 1, nome;
+      do { nome = `${base}${k > 1 ? '_' + k : ''}${ext}`; k++; } while (fs.existsSync(path.join(dir, nome)));
+      fs.writeFileSync(path.join(dir, nome), Buffer.concat(partes), { flag: 'wx' });
+      const rel = '_enviadas/' + nome, cor = String(u.searchParams.get('cor') || '').slice(0, 80);
+      await mexerEstado((e) => { const st = (e[p.id] ||= {}); (st.enviadas ||= []).push({ arquivo: rel, cor, em: new Date().toISOString() }); });
+      ativ({ quem: 'sistema', produto: p.nome }, `Foto enviada do computador: ${nome}`);
+      return json(res, 200, { ok: true, rel });
+    }
     // envio de uma imagem do computador (ex.: detalhe feito no D'Rossi Studio) para <produto>\_final; nome novo, nunca sobrescreve
     if (req.method === 'POST' && (m = rota.match(/^\/api\/produto\/([^/]+)\/final\/upload$/))) {
       const p = achar(m[1]); const pasta = p && pastaDoProduto(p); if (!pasta) return json(res, 404, { erro: 'produto não baixado' });
@@ -705,4 +811,11 @@ const srv = http.createServer(async (req, res) => {
     res.writeHead(404); res.end('não encontrado');
   } catch (e) { json(res, 500, { erro: String(e.message || e) }); }
 });
+// trabalhos locais (troca de cor, kits e máscara) morrem junto com o servidor; sem isto ficariam "rodando" para sempre e travariam os botões
+mexerEstado((e) => {
+  for (const s of Object.values(e)) {
+    for (const r of s.runs || []) if (r.status === 'rodando' && !(r.custo > 0) && (String(r.tecido || '').startsWith('recolor') || r.alvo === 'kit')) { r.status = 'erro'; r.erro = 'Interrompido: o servidor foi reiniciado durante a troca. Gere de novo.'; }
+    for (const m of Object.values(s.mascaras || {})) if (m.status === 'gerando') { m.status = 'erro'; m.erro = 'Interrompido: o servidor foi reiniciado. Gere a máscara de novo.'; }
+  }
+}).catch(() => {});
 srv.listen(PORTA, () => console.log(`Correção de Fotos Antigas em http://localhost:${PORTA}  (flow ${MAG_KEY ? 'configurado' : 'SEM chave'})`));
