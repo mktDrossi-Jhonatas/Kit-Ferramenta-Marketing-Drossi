@@ -340,6 +340,17 @@ aside .sub{padding:12px 18px 4px;font-size:12px}
 .hb{border-width:1.5px;border-radius:12px;font-family:var(--f-mono);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 11%,var(--sf)),var(--sf));transition:transform .25s var(--ease),box-shadow .3s}
 .hb:hover{transform:translateY(-2px)}
 .hb.g.bate .asa{animation:giraY .8s ease-in-out}
+/* Gastos e Salvos: cartão de papel com uma onda de pontos na cor de cada um por dentro */
+.hb{isolation:isolate;overflow:hidden;border-width:1px;border-color:color-mix(in srgb,var(--c) 55%,var(--bd));padding:8px 18px 8px 12px;min-width:250px;
+  background:color-mix(in srgb,var(--sf) 82%,transparent);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 10px 26px -16px color-mix(in srgb,var(--c) 70%,transparent)}
+.hb:hover{box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 14px 30px -14px color-mix(in srgb,var(--c) 80%,transparent);border-color:var(--c)}
+.hb .hbo{position:absolute;inset:0;z-index:-1;opacity:.38;-webkit-mask:linear-gradient(90deg,transparent 0,#000 45%,#000 80%,transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 45%,#000 80%,transparent 100%)}
+.hb .hbo canvas{mix-blend-mode:normal}
+.hb b{font:500 25px/1 var(--f-disp);font-variation-settings:"opsz" 72;letter-spacing:-.01em;text-shadow:none}
+.hb .rot{font:600 9.5px/1 var(--f-ui);letter-spacing:.2em;margin-bottom:3px}
+.hb small{font-family:var(--f-ui);font-size:11px;color:var(--tx);opacity:.75;position:relative}
+.hb .asa{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c) 45%,transparent))}
+.hb .pop{top:4px;font-family:var(--f-mono);text-shadow:none}
 main{padding:30px 40px 110px;scroll-behavior:smooth}
 #main{view-transition-name:palco}
 .cont{max-width:1080px}
@@ -631,7 +642,7 @@ async function abrir(id,manter){
 }
 // troca o conteúdo central com uma pincelada (View Transitions); sem suporte, só desenha
 const MENOS_MOV=matchMedia('(prefers-reduced-motion: reduce)');
-async function trocaPalco(f,anima){if(anima&&document.startViewTransition&&!MENOS_MOV.matches){const t=document.startViewTransition(f);try{await t.updateCallbackDone}catch{}}else f()}
+async function trocaPalco(f,anima){if(anima&&document.startViewTransition&&!MENOS_MOV.matches){const t=document.startViewTransition(f);t.ready.catch(()=>{});t.finished.catch(()=>{});try{await t.updateCallbackDone}catch{}}else f()}
 
 api('/api/banco').then(b=>{BANCO=b.tecidos||{}}).catch(()=>{});
 let PTEC={},TEC='';   // banco de prompts de tecido e a escolha atual ("Tecido|Cor" ou vazio = não trocar)
@@ -1497,14 +1508,19 @@ function hudBase(){
    <button class="hb g" id="hbg" title="Créditos gastos nas gerações da Magnific. Clique para ver o detalhe."><svg class="i asa"><use href="#i-moeda"/></svg><span class="tx"><span class="rot">Gastos</span><b id="hg">0</b></span><small id="hgs"></small></button>
    <button class="hb e" id="hbe" title="Créditos que teriam sido gastos se o que foi feito no computador (detalhes e troca de cor) fosse gerado na Magnific. Clique para ver o detalhe."><svg class="i asa" viewBox="0 0 32 24"><use href="#i-asas"/></svg><span class="tx"><span class="rot">Salvos</span><b id="he">0</b></span><small id="hes"></small></button></div>`;
   $('#hbg').onclick=()=>abrirUso('g');$('#hbe').onclick=()=>abrirUso('e');
+  // dentro de cada um, uma onda de pontos na cor dele: mais tinta quanto mais foi gasto/salvo hoje
+  for(const k of ['g','e']){const b=$('#hb'+k),s=document.createElement('span');s.className='hbo';b.prepend(s);
+    HUDW[k]=criaOnda(s,{cel:4,forca:.6,meio:.52,amp:.75,cor:k==='g'?'--ac':'--ok',alcance:1,sobre:b})}
 }
+const HUDW={};
 function hudAtualiza(u,anterior){
   if(!$('#hg'))hudBase();
   const pares=[['g',u.totalGasto,anterior?anterior.totalGasto:0,`${u.geracoes} geraç${u.geracoes===1?'ão':'ões'}${u.hoje.geracoes?' · hoje '+fmt(u.hoje.gasto):''}`],
                ['e',u.totalEconomia,anterior?anterior.totalEconomia:0,`${u.feitosLocal} feitos no PC${u.hoje.local?' · hoje '+fmt(u.hoje.economia):''}`]];
   for(const [k,v,antes,sub] of pares){
     const el=$('#h'+k),btn=$('#hb'+k),de=Number((el.dataset.v)||0);el.dataset.v=v;contar(el,anterior?de:0,v);$('#h'+k+'s').textContent=sub;
-    if(anterior&&v>antes){btn.classList.remove('bate');void btn.offsetWidth;btn.classList.add('bate');const p=document.createElement('span');p.className='pop';p.textContent='+'+fmt(v-antes);btn.append(p);setTimeout(()=>p.remove(),1400)}}
+    const w=HUDW[k],hoje=k==='g'?u.hoje.gasto:u.hoje.economia;if(w)w.forca=.35+Math.min(1,hoje/1200)*.4;   // mais tinta conforme o dia
+    if(anterior&&v>antes){if(w)w.energia=1;btn.classList.remove('bate');void btn.offsetWidth;btn.classList.add('bate');const p=document.createElement('span');p.className='pop';p.textContent='+'+fmt(v-antes);btn.append(p);setTimeout(()=>p.remove(),1400)}}
 }
 async function pintaHud(){try{const u=await api('/api/uso');if(JSON.stringify(u)===JSON.stringify(USO))return;const ant=USO;USO=u;hudAtualiza(u,ant);if($('#dlg').open&&$('#dlg').classList.contains('uso'))refrescaUso()}catch{}}
 const TIPO_ULT=k=>({frente45:'frente 45°',costas45:'costas 45°',frente45_tecido:'frente 45° + tecido',costas45_tecido:'costas 45° + tecido',ambiente:'ambiente',mascara:'máscara'})[k]||k;
@@ -1610,7 +1626,7 @@ $('#tema').onclick=e=>{TEMA=TEMAS[(TEMAS.indexOf(TEMA)+1)%3];guard(()=>localStor
   const r=e.currentTarget.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,raio=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
   RAIZ.classList.add('vt-tema');const t=document.startViewTransition(()=>aplicaTema(TEMA));
   t.ready.then(()=>RAIZ.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${raio}px at ${x}px ${y}px)`]},{duration:700,easing:'cubic-bezier(.22,.8,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
-  t.finished.finally(()=>RAIZ.classList.remove('vt-tema'));
+  t.finished.catch(()=>{}).finally(()=>RAIZ.classList.remove('vt-tema'));
 };
 
 // ═════ Onda de pinceladas: a marca visual do site ═════
@@ -1625,7 +1641,7 @@ const ONDAS=new Set();let ONDA_T=0,ONDA_ULT=0,ONDA_RAF=0,ONDA_CORES=null,ONDA_CO
 function criaOnda(el,o={}){
   if(!el)return null;el.classList.add('onda');el.setAttribute('aria-hidden','true');
   el.innerHTML='<canvas class="lav"></canvas><canvas class="nit"></canvas>';
-  const w={el,nit:el.querySelector('.nit'),lav:el.querySelector('.lav'),cel:o.cel||9,forca:o.forca||1,meio:o.meio??.45,amp:o.amp||1,mouse:null,alvo:null,W:0,H:0};
+  const w={el,nit:el.querySelector('.nit'),lav:el.querySelector('.lav'),cel:o.cel||9,forca:o.forca||1,meio:o.meio??.45,amp:o.amp||1,corVar:o.cor||'',corV:'',mouse:null,alvo:null,W:0,H:0};
   w.cn=w.nit.getContext('2d');w.cl=w.lav.getContext('2d');
   const sobre=o.sobre||el;
   w.energia=0;
@@ -1670,7 +1686,7 @@ function desenhaOnda(w,t){
   }
   x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
   for(let i=0;i<baldes.length;i++){const b=baldes[i];if(!b.length)continue;const n=i%5;
-    x.fillStyle=ONDA_CORES[i/5|0];x.globalAlpha=Math.min(1,(.34+n*.13)*w.forca);x.beginPath();
+    x.fillStyle=w.corV||ONDA_CORES[i/5|0];x.globalAlpha=Math.min(1,(.34+n*.13)*w.forca);x.beginPath();
     for(let j=0;j<b.length;j+=3){x.moveTo(b[j]+b[j+2],b[j+1]);x.arc(b[j],b[j+1],b[j+2],0,6.2832)}x.fill()}
   x.globalAlpha=1;w.cl.clearRect(0,0,w.lav.width,w.lav.height);w.cl.drawImage(w.nit,0,0,w.lav.width,w.lav.height);
 }
@@ -1679,7 +1695,7 @@ function lacoOnda(agora){
   ONDA_RAF=requestAnimationFrame(lacoOnda);
   if(document.hidden||agora-ONDA_ULT<33)return;   // ~30 quadros por segundo bastam e poupam o computador
   const dt=ONDA_ULT?Math.min(.1,(agora-ONDA_ULT)/1000):0;ONDA_ULT=agora;if(!MENOS_MOV.matches)ONDA_T+=dt*.95;
-  if(!ONDA_CORES||agora-ONDA_CORES_EM>1500){ONDA_CORES=coresOnda();ONDA_CORES_EM=agora}
+  if(!ONDA_CORES||agora-ONDA_CORES_EM>1500){ONDA_CORES=coresOnda();ONDA_CORES_EM=agora;const cs=getComputedStyle(RAIZ);for(const w of ONDAS)if(w.corVar)w.corV=cs.getPropertyValue(w.corVar).trim()}
   for(const w of ONDAS)if(w.el.offsetParent!==null)desenhaOnda(w,ONDA_T);
 }
 // a onda fica no fundo de todas as telas (atrás do conteúdo, some para baixo) e na lateral, atrás do nome
