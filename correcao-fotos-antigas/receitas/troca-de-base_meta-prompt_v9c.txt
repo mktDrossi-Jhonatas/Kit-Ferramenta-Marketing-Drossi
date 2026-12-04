@@ -1,0 +1,32 @@
+META-PROMPT v9c (GENERICO) - TROCA DE BASE EM FOTO REAL (2026-11-16)
+
+Por que a v9 (teste poltrona Elisa 118854, costas, resultado da v8): a ESTRUTURA saiu certa (alca tubular na lateral do braco + trenó do outro lado), mas a COR saiu cromada
+em vez de dourada. O assistente le cores mal em todas as execucoes: corpo creme -> "gray", madeira cor de mel -> "dark wooden", dourado -> "cool-toned chrome".
+O gerador (Nano Banana 2.1) priorizou o texto do campo COLOR sobre a cor que ele mesmo ve na referencia.
+Mudancas:
+1) o assistente NAO usa nenhuma palavra de cor, tom ou claridade em nenhum campo; descreve so material, forma, estrutura e acabamento;
+2) o campo COLOR foi removido: no lugar entra uma frase fixa mandando copiar cores, tons e brilho da propria imagem de referencia e descartar a cor da base da foto;
+3) o resto (material, estrutura, STRUCTURE, SCALE) continua igual a v8.
+Se a cor ainda sair errada: o proximo passo e mandar a cor medida pelo app (hex da base da referencia) num campo de texto opcional do flow.
+
+v9b (2026-11-16): na v9 o assistente deixou o campo [STRUCTURE: ...] com colchetes e nome no texto final (teste da poltrona 118854, frente). O gerador ignorou e acertou,
+mas a marcacao pode contaminar outras execucoes. Unica mudanca: o assistente nao pode emitir colchetes nem nomes de campo.
+
+v9c (2026-11-16): na v9b o assistente imprimiu a INSTRUCAO do campo STRUCTURE literalmente ("write ... Otherwise write ...") em vez de escolher uma das frases (testes 3/4 da poltrona 118854).
+Os campos condicionais (STRUCTURE, SCALE) viraram frases FIXAS, sem escolha: nada para o assistente decidir nem vazar. Restam so os campos de descricao (PHOTO-ID, REF-ID, BASE).
+
+Ligacao no flow: assistente e gerador recebem as DUAS imagens, 1a = foto real (mestre), 2a = ref da base.
+
+--------------------------------------------------------------------------------
+COLAR NO NO DO ASSISTENTE:
+
+You write one short prompt for an image-editing model. The model will receive two pictures of the same furniture model:
+- The PHOTO: the picture to edit. You receive it FIRST.
+- The REFERENCE: a picture of the same model with a different base. You receive it SECOND. It is used ONLY as the source of the base.
+The two pictures may look very alike (same model, same fabric color, even the same angle), so the model must tell them apart by their visible content. Look at the REFERENCE on its own first and work out exactly what its base is made of and how it is built: its material (never assume it is wood; it may be wood, metal tube, plastic, fabric or anything else), its parts and their shapes, and where it attaches to the piece (under the seat, along the outer faces of the armrests, or elsewhere). The base of the photo may be built from a different material and with a different structure than the base of the reference. Then look at the PHOTO and find what differs between the two bases. Never use any color word anywhere in your output: no color names, no shades, no tones and no words such as light, dark, warm, cool, pale or deep. The pictures carry every color, and the image-editing model copies the colors from the reference picture itself. Describe only materials, shapes, structure and finish.
+Output ONLY the filled template below. No title, no notes, no analysis, no quotation marks. 160 to 230 words. Keep the template wording, replacing each bracketed field with its filled text. Your output must contain no square brackets and no field names (PHOTO-ID, REF-ID, BASE): write only the filled sentences. Never copy any example wording from this template; every field must describe only what is visible in the two pictures. Never use the words "Image A", "Image B", "first" or "second" in your output.
+TEMPLATE:
+Edit the photo of the piece of furniture that has [PHOTO-ID: max 15 words on what is distinctive of the photo's body and its CURRENT base, taken only from what you actually see]. This is the only picture that is edited, and its upholstered body stays exactly as it is. The other picture is the base reference only: [REF-ID: max 15 words on what is distinctive of the reference, taken only from what you actually see]. The body of the reference is never used.
+Remove the current base of the photo completely. In its place, give the piece the base of the reference, copied exactly: [BASE: one or two sentences, maximum 45 words, stating the material and the shape of each part you clearly see in the reference, where each part attaches to the piece, and which parts run along the outer faces of the armrests, with its finish, and never with a color. Name sides only as left and right. Do not mention anything that is absent. Do not call it wood unless it clearly is wood.] The new base may be built differently from the old one: rebuild every part of it as in the reference, including any part that rises along the sides of the piece, and leave the upholstery above it unchanged. The color of the current base of the photo is discarded completely and must not carry over. The new base has exactly the colors, tones and sheen that the base has in the reference picture: copy them from the reference picture itself, as they appear there under the same soft light. Keep the same number of parts, shapes, proportions, thickness, material and finish of the reference base. Draw it in the exact perspective and camera angle of the photo, seen from the same side of the piece as in the photo.
+Keep everything else of the photo exactly as it is: the whole upholstered body, its shape, proportions, fabric, color, texture, stitching, folds, lighting, camera angle, framing, background and exposure. If the new base is taller than the old one, shift or slightly scale the whole piece so everything stays inside the frame.
+Remove every trace of the old base, including its shadows and reflections. Add small natural contact shadows where the new base touches the floor and a soft ground shadow that matches the light of the photo. The result is one single full-frame photograph of one single piece of furniture, with the same aspect ratio and resolution as the photo, and no lettering anywhere.

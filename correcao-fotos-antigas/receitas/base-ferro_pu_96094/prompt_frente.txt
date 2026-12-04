@@ -1,0 +1,7 @@
+Image 1 is the photo to edit: a studio photo of an armchair upholstered in beige suede, on four black steel legs, on a white infinite background. Image 2 is ONLY the material and color reference: the same armchair model upholstered in cream beige faux leather (PU).
+
+Edit image 1. Do only one thing: change the upholstery material from suede to the smooth cream beige faux leather of image 2: soft semi-gloss, very fine leather grain, subtle highlights following the light of image 1, exactly the color of image 2.
+
+Keep exactly the same shape, size, position, camera angle, seams and piping of the armchair of image 1. No tufting, no buttons, no cushions, no new seams. DO NOT CHANGE THE BLACK STEEL LEGS in any way: same position, shape, thickness and where they pass over the sides of the upholstery. Keep the same background, floor reflection, shadows and exposure, aligned pixel for pixel with image 1.
+
+One single full-frame square photograph, photorealistic, ultra-detailed, sharp, with no lettering anywhere.

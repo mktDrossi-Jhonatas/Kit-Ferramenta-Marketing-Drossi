@@ -1,0 +1,25 @@
+COSTAS 45° A PARTIR DA FOTO MESTRE (frente 45°) + FOTO DE REFERÊNCIA DAS COSTAS
+=================================================================================
+Entradas no gerador (nesta ordem):
+  Image A = foto mestra: produto de frente a 45° (tecido, cor, pés/base, luz, fundo)
+  Image B = foto de referência: como são as costas reais do produto (só forma/estrutura)
+
+PROMPT
+------
+Image A is the master photo: the product seen from the front at a 45° angle. Image B is a reference photo showing what the back of this same product really looks like.
+
+Create a new photo of the product from the BACK at a 45° angle, in the same camera position, framing, scale, perspective, lighting, soft shadows and plain background as Image A, as if the same camera had been placed behind the product.
+
+Use Image B only as the reference for the shape of the back: structure, silhouette, proportions, seams, stitching, piping, tufting, buttons, legs/base and every visible detail of the rear. Copy the construction of the back from Image B faithfully.
+
+Use Image A as the reference for the material: keep the exact fabric, color, texture, weave, sheen and the legs/base finish from Image A, applied to the back shown in Image B. Do not take the color or fabric from Image B.
+
+Rotate to the back view that matches the 45° side of Image A, so the product looks naturally turned around. Do not add, remove or invent any part that is not visible in Image B. Do not change the product's proportions. Photorealistic, sharp, natural fabric texture, the same soft studio lighting and shadow under the product as Image A. Output a single image, same aspect ratio as Image A.
+
+AJUSTES (acrescentar só se precisar)
+------------------------------------
+- Referência em ângulo diferente de 45°:
+  Image B shows the back from [angle]; adapt it to a 45° back view.
+- Se o gerador pegar cor/tecido da Image B:
+  Fabric and color: identical to Image A only.
+- Mandar sempre a mestra primeiro; se a ordem trocar, ele pode copiar o tecido da referência.

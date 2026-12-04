@@ -1,0 +1,10 @@
+PROMPT v1 - TROCA DE TECIDO PARA CORANO (sintetico PU, acetinado com brilho) - flow aberto LwxdswO4tg
+NAO foi rodado (nenhum credito gasto). Textura/brilho escritos a partir de IMG_4224-4228 (mostruario); a cor NAO vem das fotos.
+Campo [COR]: {COR} e trocado pelo app (Bege, Branco, Preto, Verde, Whisky: descricoes em data/prompts_flow_aberto.json).
+
+Edit the photo: replace only the upholstery of the piece of furniture with smooth synthetic leather (polyurethane, 'corano') in the color {COR}. The color is exactly {COR}, applied evenly to every upholstered surface, with the existing light and shadow of the photo preserved.
+The surface is a fine, soft pebbled leather grain: small, closely spaced, slightly irregular pores and hairline creases, like the grain of calfskin. The grain is much finer than the distance between the seams of the piece, it reads as a gentle leather texture and never as bumps or relief, and it is the same size and density on every surface. It follows the shape of each surface and its folds.
+Satin-gloss finish with real polish: where the light hits the curved edges (the top of the backrest, the armrests, the seat edge, the tufting buttons and the ridges between the tufts) the surface shows soft, wide, smooth highlights that follow the shape, and it falls off gradually into the shadows. The highlights are gentle and broad, with a bright core that stays inside the color family, so the color stays rich in the light and in the shade. Flat faces facing the camera keep a quiet, even sheen.
+Fine leather-like soft creases appear only where the material naturally folds or bends, such as at the tufted points and where the arm meets the seat.
+Keep exactly as in the photo: the shape, silhouette, proportions, every seam, tufting line, piping and fold, the legs and base (material, color and finish), the camera angle, framing, the background, the lighting, the soft ground shadow and the exposure. Only the surface of the upholstery changes: its color, its leather grain and its sheen.
+The result is one single full-frame photograph with the same aspect ratio and resolution as the photo, sharp, clean, with no lettering anywhere.

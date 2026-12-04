@@ -1,0 +1,7 @@
+Image 1 is the photo to edit: an interior with a cream boucle two-seat sofa on a wooden base, standing on a rug. Image 2 is the PRODUCT reference: a studio photo of a two-seat sofa upholstered in smooth cognac whisky faux leather (PU) with a soft semi-gloss and fine grain, on a fixed wooden base.
+
+Edit image 1. Replace only the sofa: put in its place the sofa of image 2, upholstered in the same smooth whisky faux leather with the same seams and piping. Keep exactly the same position, size, camera angle and orientation as the sofa already in image 1, with the same straight wooden rail under the seat and the same four tapered wooden legs in honey-brown wood. No boucle texture anywhere. No tufting, no buttons, no cushions, no throw. Light the leather with the sunlight and shadows of the room, with natural contact shadows under the legs.
+
+KEEP EVERYTHING ELSE IDENTICAL, aligned pixel for pixel with image 1: wall, artwork, sideboard and objects, side table and vase, floor lamp, curtains, olive tree and planter, wood slats, rug, herringbone floor, framing and exposure.
+
+One single full-frame square photograph, photorealistic, ultra-detailed, sharp, with no lettering anywhere.

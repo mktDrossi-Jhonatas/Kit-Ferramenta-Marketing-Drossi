@@ -1,0 +1,11 @@
+PROMPT v1 - TROCA DE TECIDO PARA CORINO (sintetico fosco, sem brilho) - flow aberto LwxdswO4tg
+NAO foi rodado (nenhum credito gasto). Textura escrita a partir de IMG_4224-4228 (mostruario); a cor NAO vem das fotos. Cores do Corino ainda por definir.
+
+Edit the photo: replace only the upholstery of the piece of furniture with matte synthetic leather ('corino') in the color {COR}. The color is exactly {COR}, applied evenly to every upholstered surface, with the existing light and shadow of the photo preserved.
+The surface is a fine, soft pebbled leather grain: small, closely spaced, slightly irregular pores and hairline creases, like the grain of a suede-finished or nubuck-finished hide. The grain is much finer than the distance between the seams of the piece, it reads as a gentle leather texture and never as bumps or relief, and it is the same size and density on every surface. It follows the shape of each surface and its folds.
+Completely matte finish, like dry leather with no polish: the light spreads softly and diffusely over the whole surface and brightens it evenly where it faces the window, and it deepens gently in the shade. The surface stays calm in the light, with no highlights on the edges, the tufting buttons or the ridges between the tufts, and it keeps one steady, velvety-dry look from the brightest area to the darkest. The color stays rich and consistent everywhere.
+Fine leather-like soft creases appear only where the material naturally folds or bends, such as at the tufted points and where the arm meets the seat.
+Keep exactly as in the photo: the shape, silhouette, proportions, every seam, tufting line, piping and fold, the legs and base (material, color and finish), the camera angle, framing, the background, the lighting, the soft ground shadow and the exposure. Only the surface of the upholstery changes: its color, its leather grain and its matte finish.
+The result is one single full-frame photograph with the same aspect ratio and resolution as the photo, sharp, clean, with no lettering anywhere.
+
+v2 (2026-11-25): mesmo texto; cores definidas em data/prompts_flow_aberto.json (medidas nas fotos antigas da 89227).

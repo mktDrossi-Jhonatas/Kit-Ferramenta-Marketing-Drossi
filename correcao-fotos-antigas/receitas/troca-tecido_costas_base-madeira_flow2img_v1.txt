@@ -1,0 +1,4 @@
+Using Image #3 as the upholstery reference and Image #2 as the base photo, replace the upholstery (backrest, seat and arms) of the armchair in Image #2 with the EXACT fabric/material from Image #3, including its color, texture, grain pattern, surface finish and material type.
+The result must look as if the armchair in Image #2 were physically reupholstered with the same material shown in Image #3: same hue, same texture detail, same leather grain, same sheen, same behavior under light.
+Take ONLY the upholstery material from Image #3. Do not copy its wooden base.
+Keep everything else in Image #2 absolutely identical: the wooden base exactly as it is in Image #2 (the same four legs, how they go under the seat, the empty white space between them, no block or hub added), the armchair shape and seams, the position, size, framing, white background, lighting and shadows. Do not change anything else.

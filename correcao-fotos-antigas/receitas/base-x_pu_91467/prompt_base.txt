@@ -1,0 +1,11 @@
+Image 1 is the photo to edit: a studio product photograph of one cream synthetic leather armchair on a seamless white background. Under the armchair there is a roughly pasted, flat gold metal base. Image 2 is the real product photographed with its real gold base: it is only a reference of the base shape and of its metal finish.
+
+Edit image 1. Do only one thing: turn the pasted gold base under the armchair into a real photographed base like the one in image 2: thin round steel tube with a brushed gold finish, with real metal shading, soft studio highlights along the tube and subtle reflections. Follow the pasted drawing exactly: the same position, the same four vertical legs, the same rounded bends, the same two floor bars crossing once in the middle under the seat, the same thickness. The legs go straight into the bottom of the upholstery, with no brackets, stubs, bolts, caps or feet. Where the two floor bars cross they touch and are neatly welded. There is no black metal anywhere: remove the thin dark line under the lower edge of the upholstery. Replace the pale smudges on the floor with a clean white floor and a natural soft contact shadow of the gold tubes, consistent with soft studio light from above.
+
+ON THE FLOOR UNDER THE ARMCHAIR THERE ARE ONLY TWO STRAIGHT BARS, crossing each other in the middle, exactly as drawn. There is NO bar between neighbouring legs, NO square, diamond or triangle outline, NO frame under the upholstery, NO black, NO wood, NO extra or double bars.
+
+DO NOT CHANGE THE UPHOLSTERY IN ANY WAY: the body, backrest, seat and arms keep exactly the same position, size, outline, seams, leather texture, cream color, light and shade as image 1, pixel for pixel.
+
+KEEP EVERYTHING ELSE IDENTICAL, aligned pixel for pixel with image 1, with the same framing and camera angle and the same clean white seamless background. Do not copy the background, the upholstery color or the camera angle of image 2.
+
+One single full-frame square photograph, photorealistic, ultra-detailed, sharp, with no lettering anywhere.

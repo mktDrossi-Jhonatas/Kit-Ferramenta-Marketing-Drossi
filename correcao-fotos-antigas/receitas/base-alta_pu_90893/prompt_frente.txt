@@ -1,0 +1,7 @@
+Create a new high-end studio product photograph of the two-seat sofa shown in the first reference.
+
+GEOMETRY, from the first reference, keep it exactly: the same three-quarter front camera angle, the same proportions, a straight backrest block with rounded top corners, two straight narrow vertical side arms (not flared), one single seat cushion, and the tall matte black square-tube steel base: on each side a rectangular frame that stands on the floor and rises up the OUTSIDE face of the arm panel, with its top bar running along the outer side at about the middle of the arm height, joined by a thin front rail and rear rail under the seat.
+
+MATERIAL AND PHOTOGRAPHY, from the second reference: the same light cream ivory synthetic leather with the same fine natural grain, soft satin sheen and neat stitched seams, the same soft studio lighting, realistic volume, natural creases, and the same seamless white background with a soft contact shadow. The first reference is a flat computer render: make the result look like a real photograph. Smooth upholstery, no tufting, no buttons, no extra cushions.
+
+One single square photograph, the whole sofa centred with even white margins, tack sharp, no text, no logos.

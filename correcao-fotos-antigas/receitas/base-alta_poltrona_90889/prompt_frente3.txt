@@ -1,0 +1,9 @@
+Product photograph of a SINGLE-SEAT ARMCHAIR, the one-seater version of the sofa in the FIRST image. A new real studio photo, not a render.
+
+From the FIRST image copy exactly the look: the same cream ivory synthetic leather with the same colour, fine grain, soft satin sheen and neat topstitched seams; the same soft even studio light; the same pure white seamless background with a soft contact shadow and glossy floor reflection under the steel; the same matte black square-tube tall industrial base.
+
+SHAPE AND CAMERA: take them from the SECOND image, which is only a shape drawing: three-quarter front view from the same side, the same proportions of a compact armchair (64 cm wide, 81 cm tall), a straight backrest block with rounded top corners, two straight narrow vertical arms (not flared), one single seat cushion, and on each side a rectangular black steel frame standing on the floor and rising up the OUTSIDE face of the arm panel, joined by a thin front rail under the seat. Never copy its brown leather or its flat computer-render surface.
+
+FINISH, balanced: well made new furniture. Smooth taut seat and backrest, only a few discreet creases at the corners, visible leather grain and stitching, soft natural volume and slightly rounded foam edges. Not perfectly smooth like plastic and not wrinkled or saggy.
+
+Pure white background 255,255,255 to all four edges. No tufting, no buttons, no cushions, no text. Square image, whole armchair centred.

@@ -1,0 +1,105 @@
+{
+ "escolhas": {
+  "Bege|ambiente": "Bege_ambiente_runKyS7B9_1_v1.png"
+ },
+ "final": {
+  "removidos": [],
+  "dispensadas": [],
+  "itens": [
+   {
+    "rel": "_final/reuso125066_poltrona_frente45_Bege_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_costas45_Bege_v2.png",
+    "tipo": "costas45",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_detalhe_Bege_v1.png",
+    "tipo": "detalhe",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_frente45_Verde_v1.png",
+    "tipo": "frente45",
+    "cor": "Verde",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_costas45_Verde_v2.png",
+    "tipo": "costas45",
+    "cor": "Verde",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_detalhe_Verde_v1.png",
+    "tipo": "detalhe",
+    "cor": "Verde",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_frente45_Whisky_v1.png",
+    "tipo": "frente45",
+    "cor": "Whisky",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_costas45_Whisky_v2.png",
+    "tipo": "costas45",
+    "cor": "Whisky",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_detalhe_Whisky_v1.png",
+    "tipo": "detalhe",
+    "cor": "Whisky",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_novas/Bege_kit2_reuso125066_poltrona_frente45_Bege_v1_ktmww2_v1.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Verde_kit2_reuso125066_poltrona_frente45_Verde_v1_ktmww2_v1.jpg",
+    "tipo": "kit",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Whisky_kit2_reuso125066_poltrona_frente45_Whisky_v1_ktmww2_v1.jpg",
+    "tipo": "kit",
+    "cor": "Whisky"
+   },
+   {
+    "rel": "_novas/Bege_ambiente_runKyS7B9_1_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Verde_ambiente_flow2img_85uqkX_v1.png",
+    "tipo": "ambiente",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Whisky_ambiente_flow2img_XHfQj2_v1.png",
+    "tipo": "ambiente",
+    "cor": "Whisky"
+   }
+  ]
+ },
+ "etapas": {
+  "final": "aprovado",
+  "fotos": "aprovado",
+  "ident": "aprovado",
+  "fundo": "aprovado",
+  "ambiente": "aprovado",
+  "detalhes": "aprovado",
+  "croqui": "aprovado",
+  "cores": "aprovado"
+ }
+}

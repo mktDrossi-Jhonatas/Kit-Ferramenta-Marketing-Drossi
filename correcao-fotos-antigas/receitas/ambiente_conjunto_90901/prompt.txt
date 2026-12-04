@@ -1,0 +1,9 @@
+Image 1 is PRODUCT A: a studio photo of a two-seat sofa upholstered in smooth cognac whisky faux leather (PU) with a soft semi-gloss and fine grain, on a tall matte black square-tube industrial steel base. Image 2 is PRODUCT B: the matching armchair, same leather and same base. Image 3 is only the SCENE: a living room with a dark grey sofa, one dark grey armchair, a round side table, a rug, a stone wall with artwork, wood slat panels with warm light, a low wooden cabinet, curtains, olive tree and a globe floor lamp.
+
+Create the interior of image 3 with exactly THREE seats: one copy of the sofa of image 1 where the sofa of image 3 stands (left side), and TWO IDENTICAL copies of the armchair of image 2 on the right side of the table, side by side with a clear gap between them, both angled toward the centre of the room, both fully visible and not overlapping each other. The grey furniture of image 3 must NOT appear.
+
+Reproduce both products faithfully: same proportions, same straight backrest with rounded top corners rising above the arms, straight narrow vertical arms, one smooth continuous seat, same seams, same leather texture and color, and the whole black steel base exactly as it is, with the open rectangular side frames reaching the floor and high clearance underneath. Respect real sizes: all three pieces are 81 cm tall and 64 cm deep; the sofa is 114 cm wide and each armchair is 64 cm wide, so the sofa is almost twice as wide as one armchair. No tufting, no buttons, no cushions, no throw. The steel frames rest on the rug with natural soft contact shadows, lit by the light of the room.
+
+Keep the rest of the scene identical: same framing, camera angle, walls, artwork, panels, furniture, objects, table, rug, floor and exposure.
+
+One single full-frame square photograph, photorealistic, ultra-detailed, sharp, with no lettering anywhere.

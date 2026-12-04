@@ -1,0 +1,9 @@
+Edit Image #2 so that both armchairs in the foreground take on the base of the armchair in Image #3.
+
+Image #2 is the photograph to edit: two identical upholstered armchairs in a styled living room. It keeps everything it has: the upholstery of both armchairs (color, texture, grain, sheen, tufting, seams and shape), the proportions of the armchairs, their positions, the room, the furniture and decoration around them, the plant, the light, the shadows, the camera angle, the framing, the exposure and the composition.
+
+Image #3 is the reference for the base only. It shows the same armchair model with its real black tubular steel base: the same round tubes in deep matte black, the same rounded corners, the same two parallel skid bars on the floor, the same cross bar under the arm and the same small feet. Replace the gold tubular steel base of both armchairs in Image #2 with the black base copied from Image #3: same tube thickness, same shape, same proportions, same position relative to each armchair, in deep matte black with soft natural highlights that pick up the light of the room in Image #2.
+
+Remove every trace of the gold base, including its old reflections, and add natural contact shadows under the feet and a soft floor shadow that matches the light of Image #2.
+
+The result is one single full-frame photograph with exactly two armchairs, with the framing, size and positions of Image #2. Do not change anything else.

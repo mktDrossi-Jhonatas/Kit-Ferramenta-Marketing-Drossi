@@ -1,0 +1,139 @@
+{
+ "escolhas": {
+  "Bege|frente": "Bege_frente45_runh1YEId_1_v1.png",
+  "Bege|ambiente": "Bege_ambiente_runky8lq5_1_v1.png",
+  "Azul Marinho|frente": "Azul-Marinho_frente45_recolor_rcmwdv_v1.jpg",
+  "Preto|frente": "Preto_frente45_recolor_rcmwdv_v1.jpg",
+  "Marrom|frente": "Marrom_frente45_recolor_rcmwdv_v1.jpg",
+  "Grafite|frente": "Grafite_frente45_recolor_rcmwdv_v1.jpg",
+  "Cinza|frente": "Cinza_frente45_recolor_rcmwdv_v1.jpg",
+  "Marrom Rato|frente": "Marrom-Rato_frente45_recolor_rcmwdv_v1.jpg",
+  "Azul Marinho|ambiente": "Azul-Marinho_ambiente_recolor_rcmwdv_v1.jpg",
+  "Preto|ambiente": "Preto_ambiente_recolor_rcmwdv_v1.jpg",
+  "Marrom|ambiente": "Marrom_ambiente_recolor_rcmwdv_v1.jpg",
+  "Grafite|ambiente": "Grafite_ambiente_recolor_rcmwdv_v1.jpg",
+  "Cinza|ambiente": "Cinza_ambiente_recolor_rcmwdv_v1.jpg",
+  "Marrom Rato|ambiente": "Marrom-Rato_ambiente_recolor_rcmwdv_v1.jpg"
+ },
+ "final": {
+  "removidos": [],
+  "dispensadas": [],
+  "itens": [
+   {
+    "rel": "_novas/Bege_frente45_runh1YEId_1_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Bege_ambiente_runky8lq5_1_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Preto_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Preto_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Marrom_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Grafite_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Cinza_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Bege_kit2_Bege_frente45_runh1YEId_1_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_kit2_Azul-Marinho_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Preto_kit2_Preto_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_kit2_Marrom_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_kit2_Grafite_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_kit2_Cinza_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_kit2_Marrom-Rato_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   }
+  ]
+ },
+ "etapas": {
+  "ident": "aprovado",
+  "fundo": "aprovado",
+  "ambiente": "aprovado",
+  "detalhes": "aprovado",
+  "croqui": "aprovado",
+  "cores": "aprovado",
+  "final": "aprovado",
+  "fotos": "aprovado"
+ }
+}

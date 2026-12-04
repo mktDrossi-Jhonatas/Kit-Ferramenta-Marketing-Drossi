@@ -1,0 +1,11 @@
+Image 1 is the photo to edit: an interior photograph with one dark graphite suede armchair on a light rug. Its metal base has been roughly painted black. Image 2 (studio photo of the same armchair) is only a reference of the real black base and of its metal finish.
+
+Edit image 1. Do only one thing: turn the roughly painted base into a real photographed black base like the one in image 2: thin round steel tube with a matte black powder-coat finish, with real metal shading and soft highlights coming from the light of the room, no gold tint anywhere, and no gold reflection on the rug. Keep exactly the same position, the same four vertical legs, the same rounded bends, the same two floor bars crossing once under the seat, the same thickness. The legs go straight into the bottom of the upholstery. Keep a natural soft contact shadow of the tubes on the rug.
+
+ON THE FLOOR UNDER THE ARMCHAIR THERE ARE ONLY TWO STRAIGHT BARS crossing each other, exactly as in image 1. NO extra bars, NO frame, NO gold, NO wood.
+
+DO NOT CHANGE THE UPHOLSTERY IN ANY WAY: same position, size, outline, seams, suede texture, color, light and shade, pixel for pixel.
+
+KEEP EVERYTHING ELSE IDENTICAL, aligned pixel for pixel with image 1, with the same framing and camera angle: wall, artwork, wood panel, sideboard and objects, side table, curtains, lamp, tree, rug, herringbone floor and exposure.
+
+One single full-frame square photograph, photorealistic, ultra-detailed, sharp, with no lettering anywhere.

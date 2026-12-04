@@ -1,0 +1,10 @@
+s=open('cores.py',encoding='utf-8').read()
+s=s.replace("m=np.where(perto,np.maximum(m,quente),m)\n",'''m=np.where(perto,np.maximum(m,quente),m)
+# sobras de couro coladas nos pes da mesinha (pes sao cinza; couro tem croma alto)
+md=down(mm)
+tira=(cv2.dilate((md>.05).astype(np.uint8),np.ones((15,15),np.uint8))>0)&(cv2.dilate(P,np.ones((3,3),np.uint8))>0)
+tira[:1255]=False
+couro=np.clip((np.hypot(L[...,1],L[...,2])-17)/8,0,1)*np.clip((L[...,0]-5)/6,0,1)*(1-fr)
+m=np.where(tira,np.maximum(m,couro),m)
+''')
+open('cores.py','w',encoding='utf-8').write(s)

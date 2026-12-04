@@ -1,0 +1,9 @@
+Edit the FIRST image, a real studio photograph of a cream armchair. CHANGE ONLY THE BASE AND THE BACKGROUND.
+
+KEEP EXACTLY from the first image: the upholstered armchair itself, with the same camera angle, proportions, straight backrest with rounded top corners, two straight narrow vertical side arms, single seat, the same cream ivory synthetic leather with its colour, grain, satin sheen, creases, topstitched seams and light.
+
+BASE: remove the golden crossed X base completely and give the armchair the tall industrial base shown in the SECOND image: matte black square steel tube; on each side one rectangular frame that stands on the floor and rises up the OUTSIDE face of the arm panel, its top bar running horizontally along the outer side at about the middle of the arm height; the two side frames are joined by a thin straight front rail and rear rail just under the seat. The bottom of the upholstery stays well above the floor. No X, no gold, no wood feet. Take only the base design from the second image, never its brown leather or its computer-render look.
+
+BACKGROUND: pure white seamless infinite background (RGB 255,255,255 up to all edges and corners), no horizon line, with a soft realistic contact shadow and a faint glossy floor reflection under the steel base, so the chair does not look cut out.
+
+Real photograph, not a render. No tufting, no buttons, no cushions, no text. Square image, whole armchair centred.

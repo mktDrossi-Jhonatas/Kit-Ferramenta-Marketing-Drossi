@@ -53,6 +53,9 @@ def main():
     ap.add_argument("--base", default="SEM")
     ap.add_argument("--cores", default="")
     ap.add_argument("--saida", default="")
+    ap.add_argument("--ancora", default="mediana", choices=("mediana", "meio", "meio1", "meio2"))   # "meio": modo opcional p/ fotos com varias pecas de luz diferente; o site nao liga por padrao
+    ap.add_argument("--curva", default="linear", choices=("linear", "doislados"))   # "doislados": opção por anúncio "Luz sem lavar a cor"
+    ap.add_argument("--brilho-claras", dest="brilho_claras", type=float, default=0.0)   # Corano: reflexo somado de volta nas cores claras (ver modulo/aplicar_cores.py)
     a = ap.parse_args()
     foto, mascara, previa = Path(a.foto), Path(a.mascara), Path(a.previa)
     try:
@@ -68,7 +71,7 @@ def main():
     if a.so_mascara:
         return 0
     cmd = [sys.executable, str(RECOLOR / "modulo" / "aplicar_cores.py"), "aplicar", "--ambiente", str(foto), "--mascara", str(mascara),
-           "--tecido", a.tecido, "--base", a.base, "--cores", a.cores, "--saida", a.saida]
+           "--tecido", a.tecido, "--base", a.base, "--cores", a.cores, "--saida", a.saida, "--ancora", a.ancora] + (["--curva", a.curva] if a.curva != "linear" else []) + (["--brilho-claras", str(a.brilho_claras)] if a.brilho_claras > 0 else [])
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", cwd=str(RECOLOR))
     for l in p.stdout:
         print(l.rstrip(), flush=True)

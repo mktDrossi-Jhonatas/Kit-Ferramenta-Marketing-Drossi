@@ -14,7 +14,7 @@ import openpyxl
 from PIL import Image
 
 PLANILHA = r"C:\Users\USER\Downloads\Correção Fotos Antigas.xlsx"
-SAIDA = r"W:\2026\Correção Fotos Antigas\_site"
+SAIDA = r"W:\2026\Dmov\Correções de Fotos"
 UA = {"User-Agent": "Mozilla/5.0"}
 
 def get(url):
@@ -35,8 +35,17 @@ def linhas():
 
 def limpar(s): return re.sub(r'[<>:"/\|?*]', " ", s).strip()[:90]
 
+def titulo_ok(t):
+    """Parece nome de produto: tem tamanho e pelo menos 3 palavras com letras ("0.80 m" não serve)."""
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    return len(t) >= 15 and len([w for w in t.split() if re.search(r"[A-Za-zÀ-ÿ]{2,}", w)]) >= 3
+
 def extrair(txt):
-    titulo = html.unescape((re.search(r"<title>(.*?)</title>", txt, re.S) or [0, ""])[1]).strip()
+    # título do anúncio: a tag <title> da página às vezes traz outra coisa (ex.: "0.80 m"); usa o primeiro candidato que parece nome de produto
+    cands = [html.unescape(x).strip() for x in re.findall(r"<title>(.*?)</title>", txt, re.S)]
+    cands += [html.unescape(x).strip() for x in re.findall(r"<meta[^>]+property=[\"']og:title[\"'][^>]+content=[\"'](.*?)[\"']", txt, re.S)]
+    cands += [html.unescape(re.sub(r"<[^>]+>", "", x)).strip() for x in re.findall(r"<h1[^>]*>(.*?)</h1>", txt, re.S)]
+    titulo = next((c for c in cands if titulo_ok(c)), cands[0] if cands else "")
     # fotos do anúncio: cdn da Tray, pasta da loja, sem ícones; mantém ordem e tira duplicata
     fotos = []
     for u in re.findall(r"https?://images\.tcdn\.com\.br/img/img_prod/[^\"'\s)]+\.(?:jpg|jpeg|png|webp)", txt):

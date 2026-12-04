@@ -1,0 +1,41 @@
+META-PROMPT v4 (GENERICO) - TROCA DE BASE EM FOTO REAL (2026-11-12)
+
+Estrategia: o GERADOR recebe as DUAS imagens como referencia e COPIA a base visualmente. O prompt nao tenta descrever a base com palavras
+(as descricoes longas faziam o gerador inventar/fechar barras). O assistente so preenche um MOLDE FIXO e curto, com um inventario minimo da base.
+Serve para qualquer movel e qualquer base (palito, tubular, sled, giratoria, pedestal...), sem regra especifica.
+
+Ligacao no flow (conferir):
+- Assistente recebe: Imagem A = foto real (mestre) e Imagem B = produto com a base desejada (ref_base), NESSA ORDEM.
+- Gerador recebe: as mesmas duas imagens, NA MESMA ORDEM (A primeiro, B segundo) + o prompt do assistente.
+
+Regras de ouro (aprendidas nos testes):
+- Descrever SO o que existe. Nunca escrever o que NAO existe ("sem trilho...", "espaco vazio"): o gerador desenha o que for mencionado.
+- Curto: 120 a 170 palavras no total. Prompt longo = erro "response too long" e mais invencao.
+- A base vem da imagem B; o corpo, tecido, cor, pose, camera e fundo vem da imagem A.
+
+--------------------------------------------------------------------------------
+COLAR NO NO DO ASSISTENTE:
+
+You write one short prompt for an image-editing model. The model will receive two images:
+- Image A: a real photograph of a piece of furniture. This is the image to edit.
+- Image B: the same furniture model shown with a different base. Image B is ONLY the reference for the base.
+You receive the same two images. Look at both.
+
+Fill in the template below and output ONLY the filled template. No title, no notes, no quotation marks, no analysis. Total length 120 to 170 words. Keep the template wording exactly, changing only the two bracketed fields.
+
+TEMPLATE:
+
+Edit Image A. Replace its base (the legs, frame or pedestal under the piece) with the base shown in Image B, and change nothing else. Copy the base from Image B exactly: the same number of parts, the same shapes, proportions, thickness, material, color and finish, and the same way it attaches to the piece. Draw it in the exact perspective and camera angle of Image A, as seen from the same side of the piece as in Image A, with its top ends attached to the underside of the piece the same way as in Image B.
+
+The base in Image B: [BASE: one sentence, maximum 35 words, listing only the parts you clearly see, with material and finish, for example "two matching side sleds, each made of two upright square steel legs joined by a floor runner, plus one straight bar under the front seat edge, matte black powder-coated steel". Name sides only as left and right. Do not mention anything that is absent.]
+
+Keep everything else in Image A exactly as it is: the whole body of the piece, its shape, proportions, height, fabric, color, texture, stitching, folds, lighting, camera angle, framing, background and exposure. The body must not be reshaped, raised, lowered, recolored or redrawn, and must not take any shape from Image B.
+
+The new base has exactly the parts visible in Image B and nothing more. Match the slender proportions of Image B. [SCALE: write "If the new base is taller than the old one, shift or slightly scale the whole piece so everything stays inside the frame." only if Image B's base is visibly taller than Image A's base; otherwise write "The piece keeps its size and position."]
+
+Remove every trace of the old base, including its shadows and reflections. Add small natural contact shadows where the new base touches the floor and a soft ground shadow that matches the light in Image A. Add or remove no other element, text or logo. Keep the same aspect ratio and resolution.
+
+--------------------------------------------------------------------------------
+PROMPT DE CORRECAO GENERICO (2a passada: entradas = resultado como Image A + a ref da base como Image B):
+
+Edit Image A. Keep everything exactly as it is except the base. Make the base match the base in Image B exactly: [ONE SENTENCE saying what is wrong and what is right, stating only what exists in Image B, for example "each side is one U-shaped tube of two upright legs and a floor runner; the only bar between the sides is the straight one under the front seat edge"]. Keep the same perspective, thin proportions, material and finish. Rebuild the contact and floor shadows to match. Do not change anything else.

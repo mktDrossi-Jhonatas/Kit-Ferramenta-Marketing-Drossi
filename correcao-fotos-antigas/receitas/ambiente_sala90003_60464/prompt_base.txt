@@ -1,0 +1,13 @@
+Image 1 is the photo to edit: an interior photograph with one dark graphite suede armchair on a light rug. Under the armchair there is a rough, flat drawing of a gold metal base, and around it some smudged, blurred patches of rug and floor. Image 2 (the same armchair, seen from the same side) and image 3 (the same armchair, mirrored view) are only references of the real base and of its metal finish.
+
+Edit image 1. Do only two things:
+1) Turn the rough gold drawing under the armchair into the real photographed base of the references: thin round metal tube in satin brushed gold, with real metal shading, soft highlights and reflections coming from the light of the room. Follow the drawing exactly: the same position, the same four vertical legs, the same rounded bends, the same two floor bars crossing once in the middle under the seat, the same thickness. The legs go straight into the bottom of the upholstery, with no brackets, stubs, bolts, caps or feet. Where the two floor bars cross they touch and are neatly welded.
+2) Replace the smudged patches with the sharp woven rug texture and the herringbone wood floor that would naturally be there, continuous with the surroundings. Add natural soft contact shadows and a soft shadow of the armchair and of the tubes on the rug, consistent with the daylight coming from the right window.
+
+ON THE FLOOR UNDER THE ARMCHAIR THERE ARE ONLY TWO STRAIGHT BARS, crossing each other in the middle, exactly as drawn. There is NO bar between neighbouring legs, NO square, diamond or triangle outline, NO frame or rail under the upholstery, NO wood, NO wooden frame, NO square tube, NO extra or double bars. The rug between neighbouring legs is empty.
+
+DO NOT CHANGE THE UPHOLSTERY IN ANY WAY: the body, backrest, seat and arms of the armchair keep exactly the same position, size, outline, seams, suede texture, color, light and shade as image 1, pixel for pixel. The lower edge of the upholstery is clean, straight and exactly where it is in image 1: do not make the upholstery taller or thicker.
+
+KEEP EVERYTHING ELSE IDENTICAL, aligned pixel for pixel with image 1, with the same framing and camera angle: plaster wall with mouldings, artwork, fluted wood panel, LED light, sideboard and all objects, side table and vase, curtains, floor lamp, olive tree and planter, rug outline, herringbone floor and exposure. Do not copy the background, the fabric color or the camera angle of images 2 and 3.
+
+One single full-frame square photograph, photorealistic, ultra-detailed, sharp, with no lettering anywhere.

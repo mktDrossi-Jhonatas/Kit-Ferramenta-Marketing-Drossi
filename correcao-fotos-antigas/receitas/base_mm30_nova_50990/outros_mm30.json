@@ -1,0 +1,1232 @@
+{
+ "elisa-20": {
+  "pasta": "W:\\2026\\Correção Fotos Antigas\\_site\\Elisa\\125066 - Poltrona Sala Decorativa Elisa Base Girat�ria Castanho MM30 Sint�tico PU D03 - D'Rossi",
+  "nome": "Poltrona Sala Decorativa Elisa Base Girat�ria Castanho MM30 Sint�tico PU D03 - D'Rossi",
+  "itens": [
+   {
+    "rel": "_novas/Bege_frente45_baseMM30_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Bege_costas45_baseMM30_v1.png",
+    "tipo": "costas45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Verde_frente45_baseMM30_v1.png",
+    "tipo": "frente45",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Verde_costas45_baseMM30_v1.png",
+    "tipo": "costas45",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Whisky_frente45_baseMM30_v1.png",
+    "tipo": "frente45",
+    "cor": "Whisky"
+   },
+   {
+    "rel": "_novas/Whisky_costas45_baseMM30_v1.png",
+    "tipo": "costas45",
+    "cor": "Whisky"
+   },
+   {
+    "rel": "_final/detalhe_Bege.png",
+    "tipo": "detalhe",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/detalhe_Verde.png",
+    "tipo": "detalhe",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_final/detalhe_Whisky.png",
+    "tipo": "detalhe",
+    "cor": "Whisky"
+   },
+   {
+    "rel": "_novas/Bege_ambiente_run7z33sa_1_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Verde_ambiente_flow2img_xNJOPe_v1.png",
+    "tipo": "ambiente",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Whisky_ambiente_flow2img_xNJOZi_v1.png",
+    "tipo": "ambiente",
+    "cor": "Whisky"
+   }
+  ],
+  "etapa": "aprovado",
+  "rodando": false
+ },
+ "elisa-25": {
+  "pasta": "W:\\2026\\Correção Fotos Antigas\\_site\\Elisa\\125330 - Poltrona Sala Decorativa Kit 2 Elisa Girat�ria Castanho MM30 Sint�tico PU D03 - D'Rossi",
+  "nome": "Poltrona Sala Decorativa Kit 2 Elisa Girat�ria Castanho MM30 Sint�tico PU D03 - D'Rossi",
+  "itens": [
+   {
+    "rel": "_final/reuso125066_poltrona_frente45_Bege_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_costas45_Bege_v1.png",
+    "tipo": "costas45",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_detalhe_Bege_v1.png",
+    "tipo": "detalhe",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_frente45_Verde_v1.png",
+    "tipo": "frente45",
+    "cor": "Verde",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_costas45_Verde_v1.png",
+    "tipo": "costas45",
+    "cor": "Verde",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_detalhe_Verde_v1.png",
+    "tipo": "detalhe",
+    "cor": "Verde",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_frente45_Whisky_v1.png",
+    "tipo": "frente45",
+    "cor": "Whisky",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_costas45_Whisky_v1.png",
+    "tipo": "costas45",
+    "cor": "Whisky",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso125066_poltrona_detalhe_Whisky_v1.png",
+    "tipo": "detalhe",
+    "cor": "Whisky",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_novas/Bege_kit2_reuso125066_poltrona_frente45_Bege_v1_ktmww2_v1.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Verde_kit2_reuso125066_poltrona_frente45_Verde_v1_ktmww2_v1.jpg",
+    "tipo": "kit",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Whisky_kit2_reuso125066_poltrona_frente45_Whisky_v1_ktmww2_v1.jpg",
+    "tipo": "kit",
+    "cor": "Whisky"
+   },
+   {
+    "rel": "_novas/Bege_ambiente_runKyS7B9_1_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Verde_ambiente_flow2img_85uqkX_v1.png",
+    "tipo": "ambiente",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Whisky_ambiente_flow2img_XHfQj2_v1.png",
+    "tipo": "ambiente",
+    "cor": "Whisky"
+   }
+  ],
+  "etapa": "aprovado",
+  "rodando": false
+ },
+ "elisa-32": {
+  "pasta": "W:\\2026\\Correção Fotos Antigas\\_site\\Elisa\\33987 - Puff Banqueta Decorativo Girat�rio MM30 Elisa Suede D03 - D'Rossi�",
+  "nome": "Puff Banqueta Decorativo Girat�rio MM30 Elisa Suede D03 - D'Rossi�",
+  "itens": [
+   {
+    "rel": "_novas/Bege_ambiente_runwAQiU6_1_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_ambiente_recolor_rcmwdw_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Preto_ambiente_recolor_rcmwdw_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_ambiente_recolor_rcmwdw_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_ambiente_recolor_rcmwdw_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_ambiente_recolor_rcmwdw_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_ambiente_recolor_rcmwdw_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom Rato"
+   }
+  ],
+  "etapa": "aprovado",
+  "rodando": false
+ },
+ "elisa-10": {
+  "pasta": "W:\\2026\\Correção Fotos Antigas\\_site\\Elisa\\33943 - Kit 02 Poltronas Girat�ria Elisa e 01 Puff Suede Base Madeira MM30 D'Rossi",
+  "nome": "Kit 02 Poltronas Girat�ria Elisa e 01 Puff Suede Base Madeira MM30 D'Rossi",
+  "itens": [
+   {
+    "rel": "_novas/Azul-Marinho_kitmisto_misto-3_ktmwe0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Bege_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Bege_v1.png",
+    "tipo": "costas45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Bege_v1.png",
+    "tipo": "detalhe",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Azul-Marinho_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Azul-Marinho_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Preto_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Preto_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Marrom_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Marrom_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Grafite_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Grafite_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Cinza_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Cinza_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Marrom-Rato_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Marrom-Rato_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Preto_kitmisto_misto-3_ktmwe0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_kitmisto_misto-3_ktmwe0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_kitmisto_misto-3_ktmwe0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_kitmisto_misto-3_ktmwe0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_kitmisto_misto-3_ktmwe0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Bege_ambiente_runfj09yp_1_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_kitmisto_misto-3_ktmwe0_v2.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Preto_kitmisto_misto-3_ktmwe0_v2.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_kitmisto_misto-3_ktmwe0_v2.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_kitmisto_misto-3_ktmwe0_v2.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_kitmisto_misto-3_ktmwe0_v2.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_kitmisto_misto-3_ktmwe0_v2.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/detalhe_Preto.png",
+    "tipo": "detalhe",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/detalhe_Marrom.png",
+    "tipo": "detalhe",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/detalhe_Grafite.png",
+    "tipo": "detalhe",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/detalhe_Cinza.png",
+    "tipo": "detalhe",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/detalhe_Marrom_Rato_2.png",
+    "tipo": "detalhe",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/detalhe_Azul_Marinho_2.png",
+    "tipo": "detalhe",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_frente45_recolor_rcmwe0_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_costas45_recolor_rcmwe0_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_ambiente_recolor_rcmwe0_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Preto_frente45_recolor_rcmwe0_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Preto_costas45_recolor_rcmwe0_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Preto_ambiente_recolor_rcmwe0_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_frente45_recolor_rcmwe0_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Marrom_costas45_recolor_rcmwe0_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Marrom_ambiente_recolor_rcmwe0_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_frente45_recolor_rcmwe0_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Grafite_costas45_recolor_rcmwe0_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Grafite_ambiente_recolor_rcmwe0_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_frente45_recolor_rcmwe0_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Cinza_costas45_recolor_rcmwe0_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Cinza_ambiente_recolor_rcmwe0_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_frente45_recolor_rcmwe0_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_costas45_recolor_rcmwe0_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_ambiente_recolor_rcmwe0_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Bege_kitmisto_misto-3_ktmwe0_v2.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Bege_v2.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Azul-Marinho_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Preto_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Marrom_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Grafite_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Cinza_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Marrom-Rato_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Bege_v2.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Azul-Marinho_v3.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Preto_v3.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Marrom_v3.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Grafite_v3.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Cinza_v3.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Marrom-Rato_v3.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   }
+  ],
+  "etapa": "aprovado",
+  "rodando": false
+ },
+ "elisa-34": {
+  "pasta": "W:\\2026\\Correção Fotos Antigas\\_site\\Elisa\\33943 - Kit 02 Poltronas Girat�ria Elisa e 01 Puff Suede Base Madeira MM30 D'Rossi",
+  "nome": "Kit 02 Poltronas Girat�ria Elisa e 01 Puff Suede Base Madeira MM30 D'Rossi",
+  "itens": [
+   {
+    "rel": "_novas/Bege_kitmisto_misto-3_ktmwew_v1.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_kitmisto_misto-3_ktmwew_v1.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Preto_kitmisto_misto-3_ktmwew_v1.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_kitmisto_misto-3_ktmwew_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_kitmisto_misto-3_ktmwew_v1.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_kitmisto_misto-3_ktmwew_v1.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_kitmisto_misto-3_ktmwew_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Bege_v2.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Bege_v2.png",
+    "tipo": "costas45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Bege_v2.png",
+    "tipo": "detalhe",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Bege_v3.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Azul-Marinho_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Azul-Marinho_v2.jpg",
+    "tipo": "costas45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Azul-Marinho_v2.png",
+    "tipo": "detalhe",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Azul-Marinho_v3.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Preto_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Preto_v2.jpg",
+    "tipo": "costas45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Preto_v2.png",
+    "tipo": "detalhe",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Preto_v3.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Marrom_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Marrom_v2.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Marrom_v2.png",
+    "tipo": "detalhe",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Marrom_v3.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Grafite_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Grafite_v2.jpg",
+    "tipo": "costas45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Grafite_v2.png",
+    "tipo": "detalhe",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Grafite_v3.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Cinza_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Cinza_v2.jpg",
+    "tipo": "costas45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Cinza_v2.png",
+    "tipo": "detalhe",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Cinza_v3.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Marrom-Rato_v2.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Marrom-Rato_v2.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Marrom-Rato_v2.png",
+    "tipo": "detalhe",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso34015_puff_frente45_Marrom-Rato_v3.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso33943_misto_ambiente_Bege_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Bege_v1.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso33943_misto_ambiente_Azul-Marinho_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Azul-Marinho_v1.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Azul-Marinho_v2.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso33943_misto_ambiente_Preto_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Preto_v1.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Preto_v2.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso33943_misto_ambiente_Marrom_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Marrom_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Marrom_v2.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso33943_misto_ambiente_Grafite_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Grafite_v1.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Grafite_v2.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso33943_misto_ambiente_Cinza_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Cinza_v1.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Cinza_v2.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso33943_misto_ambiente_Marrom-Rato_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Marrom-Rato_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso33943_misto_kit_Marrom-Rato_v2.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   }
+  ],
+  "etapa": "aprovado",
+  "rodando": false
+ },
+ "elisa-37": {
+  "pasta": "W:\\2026\\Correção Fotos Antigas\\_site\\Elisa\\32523 - Kit 01 Namoradeira e 02 Poltronas Girat�ria Elisa Suede Base Madeira MM30 D03 - D'Rossi",
+  "nome": "Kit 01 Namoradeira e 02 Poltronas Girat�ria Elisa Suede Base Madeira MM30 D03 - D'Rossi",
+  "itens": [
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Bege_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Bege_v1.png",
+    "tipo": "costas45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Bege_v1.png",
+    "tipo": "detalhe",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Azul-Marinho_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Azul-Marinho_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Azul-Marinho_v1.png",
+    "tipo": "detalhe",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Cinza_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Cinza_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Cinza_v1.png",
+    "tipo": "detalhe",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Grafite_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Grafite_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Grafite_v1.png",
+    "tipo": "detalhe",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Marrom_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Marrom_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Marrom_v1.png",
+    "tipo": "detalhe",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Marrom-Rato_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Marrom-Rato_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Marrom-Rato_v1.png",
+    "tipo": "detalhe",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_frente45_Preto_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_costas45_Preto_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso31037_poltrona_detalhe_Preto_v1.png",
+    "tipo": "detalhe",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_frente45_Bege_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_costas45_Bege_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_detalhe_Bege_v2.png",
+    "tipo": "detalhe",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_frente45_Azul-Marinho_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_costas45_Azul-Marinho_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_detalhe_Azul-Marinho_v1.png",
+    "tipo": "detalhe",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_frente45_Cinza_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_costas45_Cinza_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_detalhe_Cinza_v1.png",
+    "tipo": "detalhe",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_frente45_Grafite_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_costas45_Grafite_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_detalhe_Grafite_v1.png",
+    "tipo": "detalhe",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_frente45_Marrom_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_costas45_Marrom_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_detalhe_Marrom_v1.png",
+    "tipo": "detalhe",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_frente45_Marrom-Rato_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_costas45_Marrom-Rato_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_detalhe_Marrom-Rato_v1.png",
+    "tipo": "detalhe",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_frente45_Preto_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_costas45_Preto_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_final/reuso32349_sofa_detalhe_Preto_v1.png",
+    "tipo": "detalhe",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Bege_kitmisto_misto-3_ktmwf0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_kitmisto_misto-3_ktmwf0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Cinza_kitmisto_misto-3_ktmwf0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Grafite_kitmisto_misto-3_ktmwf0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Marrom_kitmisto_misto-3_ktmwf0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_kitmisto_misto-3_ktmwf0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Preto_kitmisto_misto-3_ktmwf0_v1.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_enviadas/magnific_tire-esse-vaso-da-frente-da-poltrona_CqGsy7dEEy.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_ambiente_recolor_rcmwf1_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Cinza_ambiente_recolor_rcmwf1_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Grafite_ambiente_recolor_rcmwf1_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Marrom_ambiente_recolor_rcmwf1_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_ambiente_recolor_rcmwf1_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Preto_ambiente_recolor_rcmwf1_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Preto"
+   }
+  ],
+  "etapa": "aprovado",
+  "rodando": false
+ },
+ "elisa-38": {
+  "pasta": "W:\\2026\\Correção Fotos Antigas\\_site\\Elisa\\34015 - Kit 02 Puffs Girat�rio Elisa Suede Base Madeira MM30 D03 - D'Rossi",
+  "nome": "Kit 02 Puffs Girat�rio Elisa Suede Base Madeira MM30 D03 - D'Rossi",
+  "itens": [
+   {
+    "rel": "_novas/Bege_frente45_runh1YEId_1_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Bege_ambiente_runky8lq5_1_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Preto_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Preto_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Marrom_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Grafite_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Cinza_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_frente45_recolor_rcmwdv_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_ambiente_recolor_rcmwdv_v1.jpg",
+    "tipo": "ambiente",
+    "cor": "Marrom Rato"
+   },
+   {
+    "rel": "_novas/Bege_kit2_Bege_frente45_runh1YEId_1_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_kit2_Azul-Marinho_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Preto_kit2_Preto_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Marrom_kit2_Marrom_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Grafite_kit2_Grafite_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_kit2_Cinza_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_kit2_Marrom-Rato_frente45_recolor_rcmwdv_v1_ktmwdv_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   }
+  ],
+  "etapa": "aprovado",
+  "rodando": false
+ }
+}

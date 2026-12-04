@@ -1,0 +1,5 @@
+s=open('cores.py',encoding='utf-8').read()
+s=s.replace("[(1300,300),(1540,300),(1550,384)","[(1300,70),(1500,95),(1535,108),(1550,140),(1550,384)")
+s=s.replace("zona[1100:1325,1760:1900]=True","zona[1000:1325,1760:1900]=True")
+s=s.replace("&(cv2.dilate(P,np.ones((5,5),np.uint8))>0)\n","&(cv2.dilate(P,np.ones((5,5),np.uint8))>0)\nmm=Z4()\nfor g_ in mesa: cv2.fillPoly(mm,[T(oL,g_)],255)\nperto&=~(cv2.dilate((down(mm)>.05).astype(np.uint8),np.ones((15,15),np.uint8))>0)\n")
+open('cores.py','w',encoding='utf-8').write(s)

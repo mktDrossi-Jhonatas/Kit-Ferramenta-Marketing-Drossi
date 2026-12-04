@@ -1,0 +1,9 @@
+Edit the first reference photo, an interior photograph with a two-seat sofa in dark graphite boucle standing on a wooden base with four tapered legs. The second reference photo is only the base reference: the same sofa model standing on a black industrial metal base.
+
+CHANGE ONLY THE BASE OF THE SOFA: remove the whole wooden base (the wooden frame under the upholstery and all its wooden legs) and put in its place the black industrial base of the second reference: thin matte black square steel tube, one rectangular loop on each of the two sides (front leg, floor runner and back leg in one continuous frame) joined to a thin black rectangular frame directly under the upholstery. Same proportions and height as in the second reference, drawn in the perspective of the first reference. No crossed bars, no extra bar along the floor between the two loops, no round tubes. The loops stand firmly on the rug, with natural soft contact shadows consistent with the daylight of the room.
+
+DO NOT CHANGE THE UPHOLSTERY IN ANY WAY: the sofa body, backrest, seat and arms keep exactly the same position, size, outline, seams, boucle fabric grain, color, light and shade as the first reference, pixel for pixel.
+
+KEEP EVERYTHING ELSE IDENTICAL, in the same position, size and framing, aligned pixel for pixel with the first reference: the walls, artwork, fluted wood panels, sideboard and all objects, side table and vase, curtains, floor lamp, olive tree and planter, rug, herringbone floor, exposure and camera angle. Where the wooden base used to be, show the rug and floor that would be behind it.
+
+One single full-frame square photograph, photorealistic, ultra-detailed, sharp, with no lettering anywhere.

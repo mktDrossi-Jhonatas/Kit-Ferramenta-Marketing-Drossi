@@ -1,0 +1,489 @@
+{
+ "final": {
+  "removidos": [
+   "_novas/Bege_kitmisto_misto-3_ktmwzb_v1.jpg",
+   "_final/reuso37010_poltrona_detalhe_Azul-Marinho_v1.png",
+   "_final/reuso37010_poltrona_detalhe_Marrom_v1.png",
+   "_final/reuso37010_poltrona_detalhe_Preto_v1.png",
+   "_final/reuso37010_poltrona_detalhe_Grafite_v1.png",
+   "_final/reuso37010_poltrona_detalhe_Cinza_v1.png",
+   "_final/reuso37010_poltrona_detalhe_Marrom-Rato_v1.png"
+  ],
+  "dispensadas": [],
+  "itens": [
+   {
+    "rel": "_final/reuso37010_poltrona_frente45_Bege_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_costas45_Bege_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_detalhe_Bege_v1.png",
+    "tipo": "detalhe",
+    "cor": "Bege",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_frente45_Azul-Marinho_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_costas45_Azul-Marinho_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Azul Marinho",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/detalhe_poltrona_Azul_Marinho_2.png",
+    "tipo": "detalhe",
+    "cor": "Azul Marinho",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_frente45_Marrom_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_costas45_Marrom_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/detalhe_poltrona_Marrom.png",
+    "tipo": "detalhe",
+    "cor": "Marrom",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_frente45_Preto_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Preto",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_costas45_Preto_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Preto",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/detalhe_poltrona_Preto.png",
+    "tipo": "detalhe",
+    "cor": "Preto",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_frente45_Grafite_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_costas45_Grafite_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Grafite",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/detalhe_poltrona_Grafite.png",
+    "tipo": "detalhe",
+    "cor": "Grafite",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_frente45_Cinza_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_costas45_Cinza_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Cinza",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/detalhe_poltrona_Cinza.png",
+    "tipo": "detalhe",
+    "cor": "Cinza",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_frente45_Marrom-Rato_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso37010_poltrona_costas45_Marrom-Rato_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom Rato",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/detalhe_poltrona_Marrom_Rato.png",
+    "tipo": "detalhe",
+    "cor": "Marrom Rato",
+    "comp": "poltrona"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_frente45_Bege_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Bege",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_costas45_Bege_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Bege",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_detalhe_Bege_v1.png",
+    "tipo": "detalhe",
+    "cor": "Bege",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_frente45_Azul-Marinho_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Azul Marinho",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_costas45_Azul-Marinho_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Azul Marinho",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_detalhe_Azul-Marinho_v1.png",
+    "tipo": "detalhe",
+    "cor": "Azul Marinho",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_frente45_Marrom_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_costas45_Marrom_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_detalhe_Marrom_v1.png",
+    "tipo": "detalhe",
+    "cor": "Marrom",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_frente45_Preto_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Preto",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_costas45_Preto_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Preto",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_detalhe_Preto_v1.png",
+    "tipo": "detalhe",
+    "cor": "Preto",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_frente45_Grafite_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Grafite",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_costas45_Grafite_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Grafite",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_detalhe_Grafite_v1.png",
+    "tipo": "detalhe",
+    "cor": "Grafite",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_frente45_Cinza_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Cinza",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_costas45_Cinza_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Cinza",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_detalhe_Cinza_v1.png",
+    "tipo": "detalhe",
+    "cor": "Cinza",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_frente45_Marrom-Rato_v1.jpg",
+    "tipo": "frente45",
+    "cor": "Marrom Rato",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_costas45_Marrom-Rato_v1.jpg",
+    "tipo": "costas45",
+    "cor": "Marrom Rato",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_final/reuso46929_sofa_detalhe_Marrom-Rato_v1.png",
+    "tipo": "detalhe",
+    "cor": "Marrom Rato",
+    "comp": "sofa"
+   },
+   {
+    "rel": "_novas/Bege_kitmisto_misto-3_ktmwzb_v2.jpg",
+    "tipo": "kit",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Azul-Marinho_kitmisto_misto-3_ktmwzb_v1.jpg",
+    "tipo": "kit",
+    "cor": "Azul Marinho"
+   },
+   {
+    "rel": "_novas/Marrom_kitmisto_misto-3_ktmwzb_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom"
+   },
+   {
+    "rel": "_novas/Preto_kitmisto_misto-3_ktmwzb_v1.jpg",
+    "tipo": "kit",
+    "cor": "Preto"
+   },
+   {
+    "rel": "_novas/Grafite_kitmisto_misto-3_ktmwzb_v1.jpg",
+    "tipo": "kit",
+    "cor": "Grafite"
+   },
+   {
+    "rel": "_novas/Cinza_kitmisto_misto-3_ktmwzb_v1.jpg",
+    "tipo": "kit",
+    "cor": "Cinza"
+   },
+   {
+    "rel": "_novas/Marrom-Rato_kitmisto_misto-3_ktmwzb_v1.jpg",
+    "tipo": "kit",
+    "cor": "Marrom Rato"
+   }
+  ]
+ },
+ "detalhes": {
+  "pecas": {
+   "poltrona": {
+    "pedidos": "tecido\nbase\nestofado",
+    "texto": "DETALHES PARA A FOTO (D'Rossi Studio)\n1. Tecido: Suede | Revestimento do assento e encosto\n2. Base: Industrial\n3. Estofamento: Espuma D-23 | Preenchimento do assento e encosto",
+    "texto_editado": "DETALHES PARA A FOTO (D'Rossi Studio)\n1. Tecido: Suede | Revestimento do assento e encosto\n2. Base: Industrial\n3. Estofamento: Espuma D-23 | Preenchimento do assento e encosto",
+    "studio": {
+     "view": "compose",
+     "template": "lupa",
+     "ratio": "1:1",
+     "theme": "bordo",
+     "bg": null,
+     "bgZoom": 63,
+     "bgX": 39.9,
+     "bgY": 54.1,
+     "bgMirror": false,
+     "bgFlipX": true,
+     "grain": 0,
+     "scrim": 58,
+     "scrimColor": "light",
+     "align": "left",
+     "bandTone": "light",
+     "variationsEnabled": false,
+     "variations": [],
+     "blur": 20,
+     "textScale": 100,
+     "headScale": 100,
+     "accentC": "#0071e3",
+     "inkC": null,
+     "bandBgC": null,
+     "bandInkC": null,
+     "ctaStyle": "solid",
+     "orgIntensity": 60,
+     "shadowInt": 0,
+     "boldCaptions": false,
+     "bandShape": "straight",
+     "bandShapeIntensity": 50,
+     "bandHeight": 27,
+     "bandLayerFreq": 1.8,
+     "bandLayerMix": 35,
+     "bandLayerPos": [
+      0,
+      8,
+      16
+     ],
+     "bandTextY": 0,
+     "heroBadgeOn": true,
+     "heroTitleOn": true,
+     "heroSubOn": true,
+     "heroGlowOn": true,
+     "heroGlowIntensity": 100,
+     "heroKickerOn": false,
+     "heroKicker": "Nova coleção",
+     "heroKickerSize": 1.25,
+     "heroKickerY": 0,
+     "heroKickerBold": false,
+     "heroTitleSpacing": 0.98,
+     "heroTitleY": 0,
+     "fx": {
+      "minimal": "scrim",
+      "spec": "scrim",
+      "hairline": "line",
+      "editorial": "glass",
+      "organic": "both",
+      "palette": "glass",
+      "split": "solid"
+     },
+     "paletteTitle": "ESCOLHA SUA COR",
+     "paletteColors": [
+      {
+       "id": 1,
+       "label": "Cor 1",
+       "img": null
+      }
+     ],
+     "paletteZoom": 140,
+     "paletteCropX": 50,
+     "paletteCropY": 50,
+     "paletteCircle": 6.4,
+     "paletteGap": 0.8,
+     "paletteCardX": 50,
+     "paletteCardY": 8,
+     "eyebrow": "Poltrona Aurora",
+     "headline": "",
+     "accentLine": "",
+     "subtitle": "",
+     "lupaStyle": "chamada",
+     "lupaDesc": false,
+     "chLinha": "media",
+     "chPonto": "cheio",
+     "chEfeito": "nenhum",
+     "chCorC": "#b3151b",
+     "chCard": "nenhum",
+     "lupaR": 7.5,
+     "lupaZ": 2.4,
+     "lupaLayout": "livre",
+     "lupaLado": "direita",
+     "lupaLinha": "misto",
+     "lupas": [
+      {
+       "cat": "Tecido",
+       "title": "Suede",
+       "desc": "Revestimento do assento e encosto",
+       "x": 37.6,
+       "y": 40,
+       "lx": 45.1,
+       "ly": 27.9,
+       "kind": "tecido",
+       "fix": true
+      },
+      {
+       "cat": "Base",
+       "title": "Industrial",
+       "desc": "",
+       "x": 24.9,
+       "y": 79.3,
+       "lx": 32.4,
+       "ly": 89.4,
+       "kind": "base",
+       "fix": true
+      },
+      {
+       "cat": "Estofamento",
+       "title": "Espuma D-23",
+       "desc": "Preenchimento do assento e encosto",
+       "x": 49.6,
+       "y": 53,
+       "lx": 58.1,
+       "ly": 38.8,
+       "kind": "assento",
+       "fix": true
+      }
+     ],
+     "specNum": "2·1",
+     "name": "Aurora",
+     "overline": "Poltrona reclinável",
+     "tagline": "Relaxe com o máximo de conforto ao alcance das suas mãos.",
+     "cta": "Descubra →",
+     "brandOn": false,
+     "brandPos": "tl",
+     "brandColor": "#ffffff",
+     "features": [
+      {
+       "title": "Apoio de cabeça",
+       "desc": "ajuste em 3 posições",
+       "x": 22,
+       "y": 34,
+       "side": "right"
+      },
+      {
+       "title": "Porta-copos",
+       "desc": "praticidade integrada",
+       "x": 22,
+       "y": 56,
+       "side": "right"
+      },
+      {
+       "title": "Couro premium",
+       "desc": "toque macio e durável",
+       "x": 22,
+       "y": 78,
+       "side": "right"
+      }
+     ],
+     "bgFill": ""
+    },
+    "importadoDe": "50376",
+    "porCor": {
+     "Azul Marinho": "_final/detalhe_poltrona_Azul_Marinho_2.png",
+     "Marrom": "_final/detalhe_poltrona_Marrom.png",
+     "Preto": "_final/detalhe_poltrona_Preto.png",
+     "Marrom Rato": "_final/detalhe_poltrona_Marrom_Rato.png",
+     "Grafite": "_final/detalhe_poltrona_Grafite.png",
+     "Cinza": "_final/detalhe_poltrona_Cinza.png"
+    },
+    "porCorFonte": {
+     "Azul Marinho": "_final/reuso37010_poltrona_frente45_Azul-Marinho_v1.jpg",
+     "Marrom": "_final/reuso37010_poltrona_frente45_Marrom_v1.jpg",
+     "Preto": "_final/reuso37010_poltrona_frente45_Preto_v1.jpg",
+     "Marrom Rato": "_final/reuso37010_poltrona_frente45_Marrom-Rato_v1.jpg",
+     "Grafite": "_final/reuso37010_poltrona_frente45_Grafite_v1.jpg",
+     "Cinza": "_final/reuso37010_poltrona_frente45_Cinza_v1.jpg"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "escolhas": {
+  "Bege|ambiente": "Bege_ambiente_run7z33sa_1_v1.png",
+  "Bege|costas": "Bege_costas45_abaixada_v1.png",
+  "Verde|costas": "Verde_costas45_abaixada_v2.png",
+  "Whisky|costas": "Whisky_costas45_abaixada_v2.png"
+ },
+ "final": {
+  "removidos": [
+   "_novas/Bege_costas45_baseMM30_v1.png",
+   "_novas/Verde_costas45_baseMM30_v1.png",
+   "_novas/Whisky_costas45_baseMM30_v1.png"
+  ],
+  "dispensadas": [],
+  "itens": [
+   {
+    "rel": "_novas/Bege_frente45_baseMM30_v1.png",
+    "tipo": "frente45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Bege_costas45_abaixada_v1.png",
+    "tipo": "costas45",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Verde_frente45_baseMM30_v1.png",
+    "tipo": "frente45",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Verde_costas45_abaixada_v2.png",
+    "tipo": "costas45",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Whisky_frente45_baseMM30_v1.png",
+    "tipo": "frente45",
+    "cor": "Whisky"
+   },
+   {
+    "rel": "_novas/Whisky_costas45_abaixada_v2.png",
+    "tipo": "costas45",
+    "cor": "Whisky"
+   },
+   {
+    "rel": "_final/detalhe_Bege.png",
+    "tipo": "detalhe",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_final/detalhe_Verde.png",
+    "tipo": "detalhe",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_final/detalhe_Whisky.png",
+    "tipo": "detalhe",
+    "cor": "Whisky"
+   },
+   {
+    "rel": "_novas/Bege_ambiente_run7z33sa_1_v1.png",
+    "tipo": "ambiente",
+    "cor": "Bege"
+   },
+   {
+    "rel": "_novas/Verde_ambiente_flow2img_xNJOPe_v1.png",
+    "tipo": "ambiente",
+    "cor": "Verde"
+   },
+   {
+    "rel": "_novas/Whisky_ambiente_flow2img_xNJOZi_v1.png",
+    "tipo": "ambiente",
+    "cor": "Whisky"
+   }
+  ]
+ },
+ "etapas": {
+  "ident": "aprovado",
+  "final": "aprovado",
+  "fotos": "aprovado",
+  "cores": "aprovado",
+  "croqui": "aprovado",
+  "detalhes": "aprovado",
+  "ambiente": "aprovado",
+  "fundo": "aprovado"
+ }
+}

@@ -1,0 +1,17 @@
+PROMPT v2 - TROCA DE TECIDO PARA BOUCLE (flow aberto LwxdswO4tg: 1 imagem + 1 prompt, Nano Banana 2.1)
+Rascunho para teste. NAO foi rodado (nenhum credito gasto).
+
+Diferencas para o prompt antigo:
+- generico: nada de "metal frame", "tufting" ou "CGI armchair" (serve para qualquer peca; costura/frame so se existirem);
+- sem notas de iteracao ("Current result has grains too large", "reduce by 80%") que so faziam sentido na conversa original;
+- escala do grao dita em proporcao da peca (nao em "1-2 pixels", o gerador nao mede pixel);
+- cor e grao sao os UNICOS campos a ajustar por tecido (marcados com [ ]);
+- tudo escrito de forma positiva; so 1 bloco curto de "nao mude".
+
+--------------------------------------------------------------------------------
+COLAR NO CAMPO prompt:
+
+Edit the photo: replace only the upholstery fabric of the piece of furniture with a boucle fabric. [COR: ex. warm cream ivory, soft and slightly warm white]
+The boucle is a dense fabric of tiny, tightly packed yarn loops. [GRAO, validado pelo usuario como igual ao tecido real: "The grain is extremely fine, like an eggshell or fine powdered sugar. The surface looks almost smooth at first glance and the texture is only perceptible up close. The grain is uniform in size and density on every surface, with no bumps, lumps or relief, and it is never coarse or irregular. If the grain looks right, make it finer."] The loop size is the same on every surface of the piece and stays small compared with the size of the furniture. Matte finish, no shine. The texture follows the shape of each surface and the folds, and it is brightened and darkened by the existing light exactly like the current fabric.
+Keep exactly as in the photo: the shape, silhouette, proportions, every seam, tufting line, piping and fold, the legs and base (material, color and finish), the camera angle, framing, the background, the lighting, the soft ground shadow and the exposure. Only the surface of the upholstery changes: its color and its texture.
+The result is one single full-frame photograph with the same aspect ratio and resolution as the photo, sharp, clean, with no lettering anywhere.

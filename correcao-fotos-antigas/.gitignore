@@ -1,3 +1,19 @@
 # dados do trabalho (produtos baixados, estado, máscaras) e cópias de segurança locais: não vão para o repositório
 data/
 *.bak*
+
+# chaves e segredos (Gemini etc.): nunca no repositório
+.env
+*.env.local
+
+# cache do Python e temporários
+__pycache__/
+*.pyc
+*.tmp
+node_modules/
+
+# imagens e matrizes das receitas ficam só no computador (centenas de MB); versionar apenas scripts, prompts e registros
+receitas/**/*.jpg
+receitas/**/*.jpeg
+receitas/**/*.png
+receitas/**/*.npy

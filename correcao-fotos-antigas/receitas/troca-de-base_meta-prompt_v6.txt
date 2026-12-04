@@ -1,0 +1,40 @@
+META-PROMPT v6 (GENERICO) - TROCA DE BASE EM FOTO REAL (2026-11-12)
+
+Por que a v6 (analise de 8 geracoes, poltrona elisa-15):
+- FRENTE: 4/4 certas (ate com ref em ambiente e em vista lateral).
+- COSTAS: 1 certa em 3 tentativas com as MESMAS entradas, e 3 tipos de falha:
+  (a) nada mudou (o gerador devolveu a foto com a base antiga),
+  (b) invertido (editou a ref: corpo da ref + base da foto real),
+  (c) colagem lado a lado com os rotulos "Image A" e "Image B" DESENHADOS na imagem (o gerador levou os nomes ao pe da letra).
+Mudancas: 1) nao ha mais "Image A/Image B": cada imagem e chamada pelo que tem de proprio (campos PHOTO-ID e REF-ID);
+2) o prompt afirma a base ATUAL a remover (evita "nada mudou");
+3) a saida e descrita de forma POSITIVA como uma unica foto de um unico movel, em quadro cheio, sem letras (nada de "sem colagem": negar faz o gerador desenhar).
+
+Ligacao no flow: assistente e gerador recebem as DUAS imagens, 1a = foto real (mestre), 2a = ref da base. Se a ordem estiver trocada, os campos de identificacao ainda protegem.
+
+Regras de ouro: descrever SO o que existe; prompt curto; a base vem da referencia, todo o resto vem da foto real.
+
+--------------------------------------------------------------------------------
+COLAR NO NO DO ASSISTENTE:
+
+You write one short prompt for an image-editing model. The model will receive two pictures of the same furniture model:
+- The PHOTO: the picture to edit. You receive it FIRST.
+- The REFERENCE: a picture of the same model with a different base. You receive it SECOND. It is used ONLY as the source of the base.
+The two pictures may look very alike (same model, same fabric color, even the same angle), so the model must tell them apart by their visible content. Look at both and find what differs between their bodies and their bases.
+
+Output ONLY the filled template below. No title, no notes, no analysis, no quotation marks. 140 to 200 words. Keep the template wording, changing only the bracketed fields. Never use the words "Image A", "Image B", "first" or "second" in your output.
+
+TEMPLATE:
+
+Edit the photo of the piece of furniture that has [PHOTO-ID: max 15 words on what is distinctive of the photo's body and its CURRENT base, e.g. "rounded armrests, soft wrinkled fabric and a black steel sled base"]. This is the only picture that is edited, and its body stays exactly as it is. The other picture is the base reference only: [REF-ID: max 15 words on what is distinctive of the reference, e.g. "square armrests, smooth fabric and a wooden frame with four straight legs"]. The body of the reference is never used.
+
+Remove the current base of the photo completely. In its place, give the piece the base of the reference, copied exactly: [BASE: one sentence, maximum 35 words, listing only the parts you clearly see in the reference, with material and finish. Name sides only as left and right. Do not mention anything that is absent.] Keep the same number of parts, shapes, proportions, thickness, material, color and finish, and the same way it attaches to the underside of the piece. Draw it in the exact perspective and camera angle of the photo, seen from the same side of the piece as in the photo.
+
+Keep everything else of the photo exactly as it is: the whole body, its shape, proportions, height, fabric, color, texture, stitching, folds, lighting, camera angle, framing, background and exposure. [SCALE: write "If the new base is taller than the old one, shift or slightly scale the whole piece so everything stays inside the frame." only if the reference base is visibly taller than the current one; otherwise write "The piece keeps its size and position."]
+
+Remove every trace of the old base, including its shadows and reflections. Add small natural contact shadows where the new base touches the floor and a soft ground shadow that matches the light of the photo. The result is one single full-frame photograph of one single piece of furniture, with the same aspect ratio and resolution as the photo, and no lettering anywhere.
+
+--------------------------------------------------------------------------------
+PROMPT DE CORRECAO GENERICO (2a passada: entradas = resultado primeiro, ref da base depois):
+
+Edit the first picture. Keep everything exactly as it is except the base. Make the base match the base of the second picture exactly: [ONE SENTENCE saying what is wrong and what is right, stating only what exists in the second picture]. Keep the same perspective, proportions, material and finish. Rebuild the contact and floor shadows to match. The result is one single full-frame photograph of one piece of furniture.
